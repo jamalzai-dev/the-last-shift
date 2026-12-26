@@ -1,5 +1,16 @@
 # Performance baseline
 
+## Task 005 asset showcase
+
+An automatic Godot 4.8 windowed run used Mobile, Direct3D 12, Iris Xe, 1280 × 720 and VSync. The camera faced the shelf with the cabinet still in view. Each state warmed for roughly one second and ran for eight seconds. Frame intervals came from rendered frames and GPU timings from the viewport.
+
+| Lighting | Average FPS | p95 frame time | Median GPU render time |
+| --- | ---: | ---: | ---: |
+| Inspection lights on, flashlight off | 60.04 | 17.08 ms | 4.18 ms |
+| Inspection lights off, flashlight on | 60.03 | 17.06 ms | 3.19 ms |
+
+Both stationary views reached the display refresh ceiling. The creator passed all 11 showcase checks and reported 60 FPS.
+
 ## Repeat the comparison
 
 1. Run on the same Windows 11 machine for both builds. The Task 001 and Task 002 checkpoints are `c7ac555` and `32335b5`. To repeat the original comparison, create separate worktrees from the project directory using new destination folders.

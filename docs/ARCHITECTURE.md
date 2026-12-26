@@ -1,5 +1,9 @@
 # Architecture
 
+## Production asset review
+
+`scenes/levels/asset_showcase.tscn` instances the existing player and electrical switch alongside `scenes/props/breaker_cabinet.tscn` and `scenes/props/storage_shelf.tscn`. Each wrapper owns a static collision box and an imported GLB child. The wall switch controls the neutral key and fill lights. The [asset pipeline](ASSET_PIPELINE.md) documents source isolation, placement and safe reimport.
+
 ## Scene ownership
 
 - `project.godot` sets the startup scene, window and Input Map.

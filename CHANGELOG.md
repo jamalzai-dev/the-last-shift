@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Task 005
+
+- Added Blender automation, validation, a local Codex skill and an asset showcase for F6.
+- Added the original breaker cabinet and James Ray Cock’s CC0 Steel Frame Shelves 02 with local collision wrappers.
+- Recorded Task 004 creator approval and checkpoint `bbe9606`.
+
 ## Unreleased · Task 004
 
 - Added the camera-mounted F flashlight and an adjoining utility room for darkness and shadow checks.

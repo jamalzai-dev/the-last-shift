@@ -50,3 +50,11 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 ## Task 004 · Creator verification
 
 - [x] The creator passed all 18 checks and reported 60 FPS with the flashlight both off and on. Median GPU render times were 2.44 ms off and 3.09 ms on. No gameplay bugs or repeat Jolt warning were reported. The director approved flashlight functionality and reserved appearance polish for a future lighting pass.
+- [x] Saved Task 004 locally as `bbe9606`.
+
+## Task 005 · Production assets
+
+- [x] Verified Blender 5.3.1, Godot 4.8 Stable and the repository skill. Generated the editable cabinet, checked safe regeneration, verified the licensed 1K shelf files and validated both GLBs in Blender.
+- [x] A fresh copy imported cleanly and both scenes ran for 120 frames. Passed 20 showcase checks including capsule contact, ray hits, texture slots, switch and flashlight. The prior 70 movement, 30 interaction and 35 environmental checks passed with simulated mouse capture and focus.
+- [x] Inspected Godot captures in both lighting states and recorded [graphical measurements](PERFORMANCE.md).
+- [x] The creator passed all 11 showcase checks at 60 FPS and reported no bugs. The neutral-light automated run measured 4.18 ms median GPU time.

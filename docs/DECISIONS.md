@@ -1,5 +1,9 @@
 # Decisions
 
+## Task 005
+
+Use original Blender geometry for the breaker cabinet so the future door has an independent pivot. Use Poly Haven’s licensed 1K glTF for the shelf. Repack the original buffers and JPEGs losslessly. Keep sources outside the Godot scan and commit GLB import settings. Layer simplified collision and future game logic in local prop scenes. A separate showcase runs with F6. See [Asset pipeline](ASSET_PIPELINE.md).
+
 | Topic | Task 001 choice and reason |
 | --- | --- |
 | Target | Windows 11 x64, Intel Core i7-1365U, Intel Iris Xe integrated graphics and 32 GB or more RAM. These are the creator's target specifications. |

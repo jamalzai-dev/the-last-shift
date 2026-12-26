@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/breaker_cabinet.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(0.4, 0.6, 0.152)
+
+[node name="BreakerCabinet" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0, 0.076)
+shape = SubResource("Bounds")

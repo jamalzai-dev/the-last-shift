@@ -6,6 +6,7 @@
 - [x] Task 002 · Camera presentation and performance baseline. Creator playtesting passed at 60 FPS.
 - [x] Task 003 · Reusable interaction and contextual HUD. All 13 creator checks passed at a reported 60 FPS.
 - [x] Task 004 · Flashlight, utility door and electrical controls. The creator passed all 18 checks.
+- [x] Task 005 · Blender workflow and first production assets. All 11 creator checks passed at 60 FPS.
 
 ## Proposed milestones
 

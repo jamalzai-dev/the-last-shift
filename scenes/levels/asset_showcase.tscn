@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/breaker_cabinet.tscn" id="2_box"]
+[ext_resource type="PackedScene" path="res://scenes/props/storage_shelf.tscn" id="3_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/props/electrical_switch.tscn" id="4_switch"]
+[ext_resource type="Material" path="res://assets/materials/inspection_wall.tres" id="5_wall"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.055, 0.062, 0.07, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.68, 0.73, 0.8, 1)
+ambient_light_energy = 0.048
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.32, 0.335, 0.34, 1)
+roughness = 0.87
+
+[sub_resource type="BoxMesh" id="Mesh_Slab"]
+material = SubResource("Concrete")
+size = Vector3(6.4, 0.2, 6.4)
+
+[sub_resource type="BoxShape3D" id="Shape_Slab"]
+size = Vector3(6.4, 0.2, 6.4)
+
+[sub_resource type="BoxMesh" id="Mesh_End"]
+material = ExtResource("5_wall")
+size = Vector3(6.4, 3.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_End"]
+size = Vector3(6.4, 3.2, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_Side"]
+material = ExtResource("5_wall")
+size = Vector3(0.2, 3.2, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_Side"]
+size = Vector3(0.2, 3.2, 6)
+
+[node name="AssetShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Mesh_Slab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Shape_Slab")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.3, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ceiling"]
+mesh = SubResource("Mesh_Slab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("Shape_Slab")
+
+[node name="MountingWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.6, -2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="MountingWall"]
+mesh = SubResource("Mesh_End")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MountingWall"]
+shape = SubResource("Shape_End")
+
+[node name="RearWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.6, 3.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="RearWall"]
+mesh = SubResource("Mesh_End")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RearWall"]
+shape = SubResource("Shape_End")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-3.1, 1.6, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("Mesh_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("Shape_Side")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(3.1, 1.6, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("Mesh_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("Shape_Side")
+
+[node name="BreakerCabinet" parent="." instance=ExtResource("2_box")]
+position = Vector3(-0.78, 1.52, -2.499)
+
+[node name="StorageShelf" parent="." instance=ExtResource("3_shelf")]
+position = Vector3(1.0, 0, -1.35)
+
+[node name="KeyLight" type="SpotLight3D" parent="."]
+position = Vector3(-1.75, 3.05, -0.28)
+rotation = Vector3(-0.78, -0.6, 0)
+light_energy = 3.6
+light_color = Color(1, 0.977, 0.944, 1)
+shadow_enabled = true
+spot_range = 7.0
+spot_attenuation = 1.0
+spot_angle = 62.0
+spot_angle_attenuation = 0.8
+
+[node name="Fill" type="OmniLight3D" parent="."]
+position = Vector3(1.92, 2.45, 0.34)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 1.45
+omni_range = 6.0
+omni_attenuation = 1.0
+
+[node name="LightingSwitch" parent="." node_paths=PackedStringArray("lights") instance=ExtResource("4_switch")]
+position = Vector3(-1.75, 1.4, -2.4675)
+lights = [NodePath("../KeyLight"), NodePath("../Fill")]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0.02, 1.1)

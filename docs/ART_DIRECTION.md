@@ -10,7 +10,11 @@ Contrast a cold, rain-dark forecourt with a slightly warmer fluorescent interior
 
 Check the scene at 720p on Iris Xe before adding expensive effects. Prefer a few purposeful lights, simple materials and limited overlapping shadows.
 
-## Proposed asset workflow
+## Production asset workflow
+
+Task 005 establishes a muted painted-metal enclosure with fine edge wear, a small hazard mark, a keyed latch and restrained surface variation. Evaluate new models against the shelf’s real scale and material response in the [showcase](ASSET_PIPELINE.md).
+
+The director approved the flashlight functionality. A future lighting pass should strengthen the central hotspot, soften peripheral spill and improve the way materials respond to the beam.
 
 The creator reported Blender installed. Verified Blender 5.3.1 with `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe --version`. The test controls use Godot primitives. Future production models can use the [local prop setup](ARCHITECTURE.md).
 

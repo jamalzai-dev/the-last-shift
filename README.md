@@ -10,6 +10,10 @@ A first-person psychological horror game about a rainy overnight shift at an iso
 
 The Windows editor on the development PC is `D:\Softwares\godot\Godot_v4.8-stable_win64.exe`. No plugins are needed.
 
+## Asset showcase · Task 005
+
+Open `scenes/levels/asset_showcase.tscn` and press **F6**. Inspect the cabinet and storage shelf with the existing player. Press **E** on the switch left of the cabinet to toggle the inspection lights. Use **F** for flashlight views. **F5** runs the main test room. See [Asset pipeline](docs/ASSET_PIPELINE.md) for dimensions, commands and checks.
+
 ## Manual playtest for Task 004
 
 1. Run the test room with **F5**. The flashlight starts off. Tap **F** to turn it on, hold it for two seconds and confirm it stays on. Release and tap again. Try **Esc** and **Alt+Tab** while using F or E. Refocus and left-click to recapture the cursor.
