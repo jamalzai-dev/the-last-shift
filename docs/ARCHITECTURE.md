@@ -1,5 +1,22 @@
 # Architecture
 
+## Gas station · Task 006
+
+[GasStation](../scenes/levels/gas_station.tscn) owns WorldEnvironment, one unchanged Player and six [section scenes](../scenes/levels/station/). All sections use station coordinates in metres. The tile surface is Y = 0. The front faces +Z. The player starts at (4.83, 0.02, −1.65) behind checkout.
+
+| Section | Interior or footprint | Contents |
+| --- | --- | --- |
+| Shop | 12 × 9 × 3.2 m | Shell with 0.2 m walls, rear doors at X ±3.3, Checkout with 1.065 m worktop and Lighting |
+| Storefront | Z = 4.6 m | Two glazed spans, central exit, fascia and porch |
+| Storage | 5 × 4 × 3 m | Six shelf wrappers, four cartons and switch |
+| Utility | 3 × 4 × 3 m | Switch and cabinet centered 1.51 m above floor |
+| Forecourt | 18 × 15 m | Paving includes the 1.9 m apron, Canopy has two raised 1.18 × 3.65 m pump sites, Boundary closes the sides and road edge |
+| Roadside | Beyond the playable area | Road, ground, poles and one static treeline mesh |
+
+The two rear rooms open independently off the shop. [StationDoor](../scenes/props/station_door.tscn) inherits the interactive door, fits the threshold to the wall and adds stops and a kick plate. An optional display name identifies the leaf in the existing HUD. The door probe and movement code are unchanged. Static boxes handle contact and block the interaction ray on layer 1.
+
+Render layers 2–5 separate utility, shop, storage and exterior surfaces. Shared props use layer 1. Each rear switch controls the work light, diffuse fill and diffuser. Only the front-east shop spot and storage spot cast fixed shadows. The original flashlight covers all sections.
+
 ## Production asset review
 
 `scenes/levels/asset_showcase.tscn` instances the existing player and electrical switch alongside `scenes/props/breaker_cabinet.tscn` and `scenes/props/storage_shelf.tscn`. Each wrapper owns a static collision box and an imported GLB child. The wall switch controls the neutral key and fill lights. The [asset pipeline](ASSET_PIPELINE.md) documents source isolation, placement and safe reimport.

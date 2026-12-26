@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Task 006
+
+- Verified the Task 005 creator pass and local checkpoint `c2db97a`.
+- Added an F6 nighttime station with checkout, two switched rear rooms, three named doors, storefront glazing and a bounded forecourt. F5 remains the test room.
+- Integrated three CC0 PBR sets and a CC0 carton. Extended model validation and recorded the [source manifest](art_source/third_party/task006.json).
+- Added repeatable station checks, uncapped Iris Xe measurements and [review captures](reviews/task006/README.md).
+
 ## Unreleased · Task 005
 
 - Added Blender automation, validation, a local Codex skill and an asset showcase for F6.

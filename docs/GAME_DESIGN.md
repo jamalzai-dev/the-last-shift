@@ -10,4 +10,4 @@ Build terror through isolation, uncertainty and vulnerability. Give the shift ta
 
 ## Current prototype
 
-The test room establishes human scale, movement, collision and camera comfort. A small utility room tests the flashlight, a physical door and its own light switch. The existing controls still demonstrate interaction in the main room. The station layout, story events, rain and audio remain future work.
+The F6 station starts behind checkout. The counter overlooks the entrance and two pump sites. Checking either rear room takes the attendant out of sight of the forecourt. Both rooms have local lighting and a physical door. The store remains open for shelf and refrigerator layout tests. Shift activities, story events, rain and audio remain future work. F5 retains the movement and interaction test room.

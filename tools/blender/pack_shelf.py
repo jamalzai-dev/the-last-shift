@@ -1,11 +1,15 @@
 """Repack the verified Poly Haven glTF and its three JPEGs without recoding."""
 import json
 import struct
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "art_source/third_party/steel_frame_shelves_02"
-TARGET = ROOT / "assets/models/steel_frame_shelves_02.glb"
+ASSET = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "steel_frame_shelves_02"
+if ASSET not in ("steel_frame_shelves_02", "cardboard_box_01"):
+    raise ValueError("Expected a reviewed Poly Haven model")
+SOURCE = ROOT / "art_source/third_party" / ASSET
+TARGET = ROOT / "assets/models" / (ASSET + ".glb")
 
 
 def read_local(uri):
@@ -21,7 +25,7 @@ def chunk(kind, data, padding):
 
 
 def main():
-    model = json.loads(read_local("steel_frame_shelves_02_1k.gltf"))
+    model = json.loads(read_local(ASSET + "_1k.gltf"))
     buffer, = model["buffers"]
     binary = bytearray(read_local(buffer.pop("uri")))
     if len(binary) != buffer["byteLength"]:

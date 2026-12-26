@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_08/floor_tiles_08_diff_2k.jpg" id="Color"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_08/floor_tiles_08_nor_gl_2k.jpg" id="Normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_08/floor_tiles_08_rough_2k.jpg" id="Roughness"]
+
+[resource]
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Roughness")
+normal_enabled = true
+normal_scale = 0.55
+normal_texture = ExtResource("Normal")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.666667, 0.666667, 0.666667)
+texture_filter = 5

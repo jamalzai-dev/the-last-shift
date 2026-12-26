@@ -1,5 +1,9 @@
 # Decisions
 
+## Task 006
+
+Reuse the verified Task 005 checkpoint `c2db97a`. Source ordinary surfaces and props from licensed collections first. Retain editable Godot modules for architecture and reserve custom modeling for unmet needs. Keep the rear rooms separate so each can go dark independently. The road is scenery and the play limit sits at the asphalt edge. Keep F5 on the test room until creator approval. NORTHLINE is working signage.
+
 ## Task 005
 
 Use original Blender geometry for the breaker cabinet so the future door has an independent pivot. Use Poly Haven’s licensed 1K glTF for the shelf. Repack the original buffers and JPEGs losslessly. Keep sources outside the Godot scan and commit GLB import settings. Layer simplified collision and future game logic in local prop scenes. A separate showcase runs with F6. See [Asset pipeline](ASSET_PIPELINE.md).

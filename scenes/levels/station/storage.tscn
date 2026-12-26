@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/storage_shelf.tscn" id="Shelf"]
+[ext_resource type="PackedScene" path="res://scenes/props/cardboard_box.tscn" id="Carton"]
+[ext_resource type="PackedScene" path="res://scenes/props/electrical_switch.tscn" id="Switch"]
+[ext_resource type="Material" path="res://assets/materials/concrete.tres" id="concrete"]
+[ext_resource type="Material" path="res://assets/materials/station/ceiling.tres" id="Ceiling"]
+[ext_resource type="Material" path="res://assets/materials/station/trim.tres" id="Trim"]
+[ext_resource type="Material" path="res://assets/materials/station/warm.tres" id="Warm"]
+
+[sub_resource type="BoxMesh" id="Mesh_WestBackTray32"]
+material = ExtResource("Trim")
+size = Vector3(1.48, 0.092, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_Floor50"]
+material = ExtResource("concrete")
+size = Vector3(5, 0.2, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_Floor14"]
+size = Vector3(5, 0.2, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_Ceiling51"]
+material = ExtResource("Ceiling")
+size = Vector3(5.4, 0.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="Shape_Ceiling15"]
+size = Vector3(5.4, 0.2, 4.2)
+
+[sub_resource type="BoxMesh" id="Mesh_RearWall52"]
+material = ExtResource("concrete")
+size = Vector3(5.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_RearWall16"]
+size = Vector3(5.4, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_RearSkirt53"]
+material = ExtResource("Trim")
+size = Vector3(5, 0.2, 0.038)
+
+[sub_resource type="BoxMesh" id="Mesh_LeftWall54"]
+material = ExtResource("concrete")
+size = Vector3(0.2, 3, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_LeftWall17"]
+size = Vector3(0.2, 3, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_LeftSkirt55"]
+material = ExtResource("Trim")
+size = Vector3(0.038, 0.2, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_LeftLining56"]
+material = ExtResource("concrete")
+size = Vector3(2, 3, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_Reveal57"]
+material = ExtResource("concrete")
+size = Vector3(1, 0.9, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_WorkDiffuser58"]
+material = ExtResource("Warm")
+size = Vector3(1.41, 0.026, 0.296)
+
+[node name="Storage" type="StaticBody3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(-3.3, -0.1, -6.7)
+layers = 8
+mesh = SubResource("Mesh_Floor50")
+
+[node name="FloorCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-3.3, -0.1, -6.7)
+shape = SubResource("Shape_Floor14")
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+position = Vector3(-3.3, 3.1, -6.7)
+layers = 8
+mesh = SubResource("Mesh_Ceiling51")
+
+[node name="CeilingCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-3.3, 3.1, -6.7)
+shape = SubResource("Shape_Ceiling15")
+
+[node name="RearWall" type="MeshInstance3D" parent="."]
+position = Vector3(-3.3, 1.5, -8.8)
+layers = 8
+mesh = SubResource("Mesh_RearWall52")
+
+[node name="RearWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-3.3, 1.5, -8.8)
+shape = SubResource("Shape_RearWall16")
+
+[node name="RearSkirt" type="MeshInstance3D" parent="."]
+position = Vector3(-3.3, 0.1, -8.681)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_RearSkirt53")
+
+[node name="LeftWall" type="MeshInstance3D" parent="."]
+position = Vector3(-5.9, 1.5, -6.7)
+layers = 8
+mesh = SubResource("Mesh_LeftWall54")
+
+[node name="LeftWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-5.9, 1.5, -6.7)
+shape = SubResource("Shape_LeftWall17")
+
+[node name="LeftSkirt" type="MeshInstance3D" parent="."]
+position = Vector3(-5.781, 0.1, -6.7)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_LeftSkirt55")
+
+[node name="LeftLining" type="MeshInstance3D" parent="."]
+position = Vector3(-4.8, 1.5, -4.71)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_LeftLining56")
+
+[node name="RightWall" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 1.5, -6.7)
+layers = 8
+mesh = SubResource("Mesh_LeftWall54")
+
+[node name="RightWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-0.7, 1.5, -6.7)
+shape = SubResource("Shape_LeftWall17")
+
+[node name="RightSkirt" type="MeshInstance3D" parent="."]
+position = Vector3(-0.819, 0.1, -6.7)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_LeftSkirt55")
+
+[node name="RightLining" type="MeshInstance3D" parent="."]
+position = Vector3(-1.8, 1.5, -4.71)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_LeftLining56")
+
+[node name="Reveal" type="MeshInstance3D" parent="."]
+position = Vector3(-3.3, 2.55, -4.71)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_Reveal57")
+
+[node name="WorkTray" type="MeshInstance3D" parent="."]
+position = Vector3(-3.3, 2.954, -6.69)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackTray32")
+
+[node name="WorkDiffuser" type="MeshInstance3D" parent="."]
+position = Vector3(-3.3, 2.898, -6.69)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_WorkDiffuser58")
+
+[node name="WorkLight" type="SpotLight3D" parent="."]
+position = Vector3(-3.3, 2.83, -6.69)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(1, 0.86, 0.69, 1)
+light_energy = 2.35
+light_cull_mask = 9
+shadow_enabled = true
+spot_range = 5.36
+spot_attenuation = 1.05
+spot_angle = 77
+spot_angle_attenuation = 0.91
+
+[node name="Switch" parent="." node_paths=PackedStringArray("lights", "diffusers") instance=ExtResource("Switch")]
+position = Vector3(-2.39, 1.43, -4.754)
+rotation = Vector3(0, 3.1415927, 0)
+lights = [NodePath("../WorkLight"), NodePath("../Bounce")]
+diffusers = [NodePath("../WorkDiffuser")]
+
+[node name="Rack1" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-5.38, 0, -8.39)
+
+[node name="Rack2" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-4.773, 0, -8.39)
+
+[node name="Rack3" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-4.166, 0, -8.39)
+
+[node name="Rack4" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-3.559, 0, -8.39)
+
+[node name="SideRack1" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-1.125, 0, -7.86)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="SideRack2" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-1.125, 0, -7.25)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="LowerCarton" parent="." instance=ExtResource("Carton")]
+position = Vector3(-4.86, 0, -7.52)
+rotation = Vector3(0, 0.12, 0)
+
+[node name="UpperCarton" parent="." instance=ExtResource("Carton")]
+position = Vector3(-4.86, 0.342, -7.52)
+rotation = Vector3(0, 0.023, 0)
+
+[node name="StockCarton" parent="." instance=ExtResource("Carton")]
+position = Vector3(-5.37, 0, -7.43)
+rotation = Vector3(0, -0.18, 0)
+
+[node name="DeliveryCarton" parent="." instance=ExtResource("Carton")]
+position = Vector3(-1.45, 0, -6.05)
+rotation = Vector3(0, 0.23, 0)
+
+[node name="Bounce" type="OmniLight3D" parent="."]
+position = Vector3(-3.3, 1.76, -6.69)
+light_cull_mask = 9
+light_color = Color(1, 0.88, 0.73, 1)
+light_energy = 0.47
+light_specular = 0.0
+omni_range = 4.5
+omni_attenuation = 0.65

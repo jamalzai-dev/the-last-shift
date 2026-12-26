@@ -1,0 +1,87 @@
+{
+  "license": "CC0-1.0",
+  "assets": {
+    "floor_tiles_08": {
+      "creator": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/floor_tiles_08",
+      "manifest": "https://api.polyhaven.com/files/floor_tiles_08",
+      "license": "https://polyhaven.com/license",
+      "files": {
+        "floor_tiles_08_diff_2k.jpg": {
+          "size": 1781345,
+          "md5": "b9f9b5452409e75fa533a261adb2e226",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floor_tiles_08/floor_tiles_08_diff_2k.jpg"
+        },
+        "floor_tiles_08_nor_gl_2k.jpg": {
+          "size": 1606014,
+          "md5": "eed65d5418cea5b01f65c0d9625f432f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floor_tiles_08/floor_tiles_08_nor_gl_2k.jpg"
+        },
+        "floor_tiles_08_rough_2k.jpg": {
+          "size": 775045,
+          "md5": "56ccca51eb61611af4f10630e490fcb9",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floor_tiles_08/floor_tiles_08_rough_2k.jpg"
+        }
+      }
+    },
+    "cardboard_box_01": {
+      "creator": "Rahul Chaudhary",
+      "source": "https://polyhaven.com/a/cardboard_box_01",
+      "manifest": "https://api.polyhaven.com/files/cardboard_box_01",
+      "license": "https://polyhaven.com/license",
+      "files": {
+        "cardboard_box_01_1k.gltf": {
+          "size": 2903,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/cardboard_box_01/cardboard_box_01_1k.gltf",
+          "md5": "84572b118cc3640acdd9e978869bb3ee"
+        },
+        "textures/cardboard_box_01_arm_1k.jpg": {
+          "size": 398433,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cardboard_box_01/cardboard_box_01_arm_1k.jpg",
+          "md5": "39ea452f95d71ec1362e47dff453c706"
+        },
+        "cardboard_box_01.bin": {
+          "size": 381936,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/cardboard_box_01/cardboard_box_01.bin",
+          "md5": "64bea3a77434981017b8a06da4ccb0df"
+        },
+        "textures/cardboard_box_01_diff_1k.jpg": {
+          "size": 567741,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cardboard_box_01/cardboard_box_01_diff_1k.jpg",
+          "md5": "a306e586325d1759ba3225d2b6ad5121"
+        },
+        "textures/cardboard_box_01_nor_gl_1k.jpg": {
+          "size": 817424,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cardboard_box_01/cardboard_box_01_nor_gl_1k.jpg",
+          "md5": "24768abd73f71cfdd7f5be92b18634a7"
+        }
+      }
+    },
+    "Concrete010": {
+      "creator": "ambientCG",
+      "source": "https://ambientcg.com/view?id=Concrete010",
+      "manifest": "https://ambientcg.com/api/v3/assets?id=Concrete010&include=downloads",
+      "license": "https://docs.ambientcg.com/license/",
+      "files": {
+        "Concrete010_2K-JPG.zip": {
+          "size": 21778377,
+          "url": "https://ambientcg.com/get?file=Concrete010_2K-JPG.zip",
+          "local_sha256": "97779b1dab596bfc4a58c09cd9bcbb9f823c6303b121b18f470acc605e5732d3"
+        }
+      }
+    },
+    "Asphalt001": {
+      "creator": "ambientCG",
+      "source": "https://ambientcg.com/view?id=Asphalt001",
+      "manifest": "https://ambientcg.com/api/v3/assets?id=Asphalt001&include=downloads",
+      "license": "https://docs.ambientcg.com/license/",
+      "files": {
+        "Asphalt001_2K-JPG.zip": {
+          "size": 16378624,
+          "url": "https://ambientcg.com/get?file=Asphalt001_2K-JPG.zip",
+          "local_sha256": "a3c8d259d62ea8a247149ae95d5e823e0d295873ea04a04de8a2588fcfa89b70"
+        }
+      }
+    }
+  }
+}

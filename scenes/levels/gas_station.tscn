@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/levels/station/shop.tscn" id="Shop"]
+[ext_resource type="PackedScene" path="res://scenes/levels/station/storefront.tscn" id="Storefront"]
+[ext_resource type="PackedScene" path="res://scenes/levels/station/storage.tscn" id="Storage"]
+[ext_resource type="PackedScene" path="res://scenes/levels/station/utility.tscn" id="Utility"]
+[ext_resource type="PackedScene" path="res://scenes/levels/station/forecourt.tscn" id="Forecourt"]
+[ext_resource type="PackedScene" path="res://scenes/levels/station/roadside.tscn" id="Roadside"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Dusk"]
+sky_top_color = Color(0.015, 0.027, 0.064, 1)
+sky_horizon_color = Color(0.109, 0.155, 0.22, 1)
+sky_curve = 0.42
+ground_horizon_color = Color(0.109, 0.155, 0.22, 1)
+ground_bottom_color = Color(0.014, 0.017, 0.02, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Dusk")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Midnight"]
+background_mode = 2
+sky = SubResource("Sky")
+background_color = Color(0.063, 0.098, 0.155, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.66, 0.86, 1)
+ambient_light_energy = 0.085
+tonemap_mode = 2
+
+[node name="GasStation" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Midnight")
+
+[node name="Player" parent="." instance=ExtResource("Player")]
+position = Vector3(4.83, 0.02, -1.65)
+rotation = Vector3(0, 2.41, 0)
+
+[node name="Shop" parent="." instance=ExtResource("Shop")]
+
+[node name="Storefront" parent="." instance=ExtResource("Storefront")]
+
+[node name="Storage" parent="." instance=ExtResource("Storage")]
+
+[node name="Utility" parent="." instance=ExtResource("Utility")]
+
+[node name="Forecourt" parent="." instance=ExtResource("Forecourt")]
+
+[node name="Roadside" parent="." instance=ExtResource("Roadside")]

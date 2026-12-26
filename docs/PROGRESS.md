@@ -58,3 +58,17 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 - [x] A fresh copy imported cleanly and both scenes ran for 120 frames. Passed 20 showcase checks including capsule contact, ray hits, texture slots, switch and flashlight. The prior 70 movement, 30 interaction and 35 environmental checks passed with simulated mouse capture and focus.
 - [x] Inspected Godot captures in both lighting states and recorded [graphical measurements](PERFORMANCE.md).
 - [x] The creator passed all 11 showcase checks at 60 FPS and reported no bugs. The neutral-light automated run measured 4.18 ms median GPU time.
+- [x] Verified the existing local Task 005 checkpoint `c2db97a` above `bbe9606`.
+
+## Task 006 · Station implementation and automated checks
+
+- [x] Verified four existing CC0 source sets, runtime JPEGs, model bounds, UVs, normals, texture slots and [license records](ASSET_LICENSES.md). No substitutions.
+- [x] Assembled the F6 station, checkout spawn, rear rooms, glass frontage, forecourt, road limits, three doors and two local circuits. Preserved F5, player and flashlight settings.
+- [x] Project and fresh-copy imports, nine parser checks and 120-frame startups of the test room, asset showcase and station passed without reported errors or warnings.
+- [x] Passed 235 headless assertions with simulated mouse capture and focus. The [station suite](../tools/station_review.gd) passed 81, movement and camera 70, interaction 30, environmental systems 35 and showcase 19. The available showcase script emitted 19 passes in this run. The Task 005 report recorded 20.
+- [x] Inspected [seven player-height views](../reviews/task006/README.md) and measured [uncapped performance](PERFORMANCE.md) at 1280 × 720. Final averages ranged from 100.29 to 165.33 FPS.
+- [x] Checked 99 local Markdown references and 10 distinct external links. All resolved.
+
+## Task 006 · Creator review
+
+- [x] The creator approved Task 006 and reported the result was fine. No individual manual results or new FPS measurements were supplied.

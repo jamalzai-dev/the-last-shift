@@ -1,0 +1,774 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/station_door.tscn" id="Door"]
+[ext_resource type="Material" path="res://assets/materials/ceramic_tile.tres" id="ceramic_tile"]
+[ext_resource type="Material" path="res://assets/materials/station/ceiling.tres" id="Ceiling"]
+[ext_resource type="Material" path="res://assets/materials/station/enamel.tres" id="Enamel"]
+[ext_resource type="Material" path="res://assets/materials/station/trim.tres" id="Trim"]
+[ext_resource type="Material" path="res://assets/materials/station/rubber.tres" id="Rubber"]
+[ext_resource type="Material" path="res://assets/materials/station/steel.tres" id="Steel"]
+[ext_resource type="Material" path="res://assets/materials/station/red.tres" id="Red"]
+[ext_resource type="Material" path="res://assets/materials/station/tube.tres" id="Tube"]
+
+[sub_resource type="StandardMaterial3D" id="Ivory"]
+albedo_color = Color(0.76, 0.78, 0.74, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Laminate"]
+albedo_color = Color(0.45, 0.49, 0.46, 1)
+roughness = 0.34
+
+[sub_resource type="BoxMesh" id="Mesh_Tiles0"]
+material = ExtResource("ceramic_tile")
+size = Vector3(12, 0.2, 9)
+
+[sub_resource type="BoxShape3D" id="Shape_Tiles0"]
+size = Vector3(12, 0.2, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_Ceiling1"]
+material = ExtResource("Ceiling")
+size = Vector3(12.4, 0.2, 9.4)
+
+[sub_resource type="BoxShape3D" id="Shape_Ceiling1"]
+size = Vector3(12.4, 0.2, 9.4)
+
+[sub_resource type="BoxMesh" id="Mesh_WestWall2"]
+material = SubResource("Ivory")
+size = Vector3(0.2, 3.2, 9)
+
+[sub_resource type="BoxShape3D" id="Shape_WestWall2"]
+size = Vector3(0.2, 3.2, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_WestSkirt3"]
+material = ExtResource("Trim")
+size = Vector3(0.024, 0.144, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_WestPanel4"]
+material = ExtResource("Enamel")
+size = Vector3(0.024, 0.83, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_WestRail5"]
+material = ExtResource("Steel")
+size = Vector3(0.024, 0.09, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_WestLine6"]
+material = ExtResource("Red")
+size = Vector3(0.024, 0.095, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_WestBand7"]
+material = ExtResource("Enamel")
+size = Vector3(0.024, 0.36, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_BackWest8"]
+material = SubResource("Ivory")
+size = Vector3(2.4, 3.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_BackWest3"]
+size = Vector3(2.4, 3.2, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_SideWestSkirt9"]
+material = ExtResource("Trim")
+size = Vector3(2.1, 0.144, 0.026)
+
+[sub_resource type="BoxMesh" id="Mesh_RearWestPanel10"]
+material = ExtResource("Enamel")
+size = Vector3(2.1, 0.83, 0.026)
+
+[sub_resource type="BoxMesh" id="Mesh_RearWestRail11"]
+material = ExtResource("Steel")
+size = Vector3(2.1, 0.09, 0.026)
+
+[sub_resource type="BoxMesh" id="Mesh_BackCenter12"]
+material = SubResource("Ivory")
+size = Vector3(5.6, 3.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_BackCenter4"]
+size = Vector3(5.6, 3.2, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_RearCenterSkirt13"]
+material = ExtResource("Trim")
+size = Vector3(5.42, 0.144, 0.026)
+
+[sub_resource type="BoxMesh" id="Mesh_RearCenterPanel14"]
+material = ExtResource("Enamel")
+size = Vector3(5.42, 0.83, 0.026)
+
+[sub_resource type="BoxMesh" id="Mesh_RearCenterRail15"]
+material = ExtResource("Steel")
+size = Vector3(5.42, 0.09, 0.026)
+
+[sub_resource type="BoxMesh" id="Mesh_Band16"]
+material = ExtResource("Enamel")
+size = Vector3(11.97, 0.36, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_Line17"]
+material = ExtResource("Red")
+size = Vector3(11.97, 0.095, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_StorageLintel18"]
+material = SubResource("Ivory")
+size = Vector3(1, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_StorageLintel5"]
+size = Vector3(1, 1.1, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_StorageSign19"]
+material = ExtResource("Trim")
+size = Vector3(1.2, 0.246, 0.066)
+
+[sub_resource type="BoxMesh" id="Mesh_Runner120"]
+material = SubResource("Laminate")
+size = Vector3(0.019, 0.014, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_Crossbar121"]
+material = SubResource("Laminate")
+size = Vector3(12, 0.014, 0.017)
+
+[sub_resource type="BoxMesh" id="Mesh_LongBase22"]
+material = ExtResource("Enamel")
+size = Vector3(0.76, 0.97, 3.65)
+
+[sub_resource type="BoxShape3D" id="Shape_LongBase6"]
+size = Vector3(0.76, 0.97, 3.65)
+
+[sub_resource type="BoxMesh" id="Mesh_LongFoot23"]
+material = ExtResource("Rubber")
+size = Vector3(0.78, 0.16, 3.67)
+
+[sub_resource type="BoxMesh" id="Mesh_LongTop24"]
+material = SubResource("Laminate")
+size = Vector3(0.84, 0.08, 3.73)
+
+[sub_resource type="BoxShape3D" id="Shape_LongTop7"]
+size = Vector3(0.84, 0.08, 3.73)
+
+[sub_resource type="BoxMesh" id="Mesh_LongStripe25"]
+material = ExtResource("Red")
+size = Vector3(0.774, 0.045, 3.664)
+
+[sub_resource type="BoxMesh" id="Mesh_ReturnBase26"]
+material = ExtResource("Enamel")
+size = Vector3(2.24, 0.97, 0.76)
+
+[sub_resource type="BoxShape3D" id="Shape_ReturnBase8"]
+size = Vector3(2.24, 0.97, 0.76)
+
+[sub_resource type="BoxMesh" id="Mesh_ReturnFoot27"]
+material = ExtResource("Rubber")
+size = Vector3(2.23, 0.16, 0.78)
+
+[sub_resource type="BoxMesh" id="Mesh_ReturnTop28"]
+material = SubResource("Laminate")
+size = Vector3(2.22, 0.08, 0.84)
+
+[sub_resource type="BoxShape3D" id="Shape_ReturnTop9"]
+size = Vector3(2.22, 0.08, 0.84)
+
+[sub_resource type="BoxMesh" id="Mesh_ReturnStripe29"]
+material = ExtResource("Red")
+size = Vector3(2.233, 0.045, 0.774)
+
+[sub_resource type="BoxMesh" id="Mesh_CounterMat30"]
+material = ExtResource("Trim")
+size = Vector3(0.6, 0.01, 0.86)
+
+[sub_resource type="BoxMesh" id="Mesh_TillPad31"]
+material = ExtResource("Trim")
+size = Vector3(0.84, 0.01, 0.58)
+
+[sub_resource type="BoxMesh" id="Mesh_WestBackTray32"]
+material = ExtResource("Trim")
+size = Vector3(1.48, 0.092, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_WestBackDiffuser33"]
+material = ExtResource("Tube")
+size = Vector3(1.41, 0.026, 0.296)
+
+[node name="Shop" type="Node3D"]
+
+[node name="Shell" type="StaticBody3D" parent="."]
+
+[node name="Tiles" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.1, 0)
+layers = 4
+mesh = SubResource("Mesh_Tiles0")
+
+[node name="TilesCollision" type="CollisionShape3D" parent="Shell"]
+position = Vector3(0, -0.1, 0)
+shape = SubResource("Shape_Tiles0")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.3, 0)
+layers = 4
+mesh = SubResource("Mesh_Ceiling1")
+
+[node name="CeilingCollision" type="CollisionShape3D" parent="Shell"]
+position = Vector3(0, 3.3, 0)
+shape = SubResource("Shape_Ceiling1")
+
+[node name="WestWall" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-6.1, 1.6, 0)
+layers = 4
+mesh = SubResource("Mesh_WestWall2")
+
+[node name="WestWallCollision" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-6.1, 1.6, 0)
+shape = SubResource("Shape_WestWall2")
+
+[node name="SideWestSkirt" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.988, 0.072, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestSkirt3")
+
+[node name="WestPanel" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.988, 0.56, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestPanel4")
+
+[node name="WestRail" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.988, 1.024, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestRail5")
+
+[node name="WestLine" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.988, 2.6, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestLine6")
+
+[node name="WestBand" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.988, 2.83, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBand7")
+
+[node name="EastWall" type="MeshInstance3D" parent="Shell"]
+position = Vector3(6.1, 1.6, 0)
+layers = 4
+mesh = SubResource("Mesh_WestWall2")
+
+[node name="EastWallCollision" type="CollisionShape3D" parent="Shell"]
+position = Vector3(6.1, 1.6, 0)
+shape = SubResource("Shape_WestWall2")
+
+[node name="EastSkirt" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5.988, 0.072, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestSkirt3")
+
+[node name="EastPanel" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5.988, 0.56, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestPanel4")
+
+[node name="EastRail" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5.988, 1.024, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestRail5")
+
+[node name="EastLine" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5.988, 2.6, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestLine6")
+
+[node name="EastBand" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5.988, 2.83, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBand7")
+
+[node name="BackWest" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5, 1.6, -4.6)
+layers = 4
+mesh = SubResource("Mesh_BackWest8")
+
+[node name="BackWestCollision" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-5, 1.6, -4.6)
+shape = SubResource("Shape_BackWest3")
+
+[node name="RearWestSkirt" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5, 0.072, -4.487)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_SideWestSkirt9")
+
+[node name="RearWestPanel" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5, 0.56, -4.487)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_RearWestPanel10")
+
+[node name="RearWestRail" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5, 1.024, -4.487)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_RearWestRail11")
+
+[node name="BackCenter" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 1.6, -4.6)
+layers = 4
+mesh = SubResource("Mesh_BackCenter12")
+
+[node name="BackCenterCollision" type="CollisionShape3D" parent="Shell"]
+position = Vector3(0, 1.6, -4.6)
+shape = SubResource("Shape_BackCenter4")
+
+[node name="RearCenterSkirt" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 0.072, -4.487)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_RearCenterSkirt13")
+
+[node name="RearCenterPanel" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 0.56, -4.487)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_RearCenterPanel14")
+
+[node name="RearCenterRail" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 1.024, -4.487)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_RearCenterRail15")
+
+[node name="BackEast" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5, 1.6, -4.6)
+layers = 4
+mesh = SubResource("Mesh_BackWest8")
+
+[node name="BackEastCollision" type="CollisionShape3D" parent="Shell"]
+position = Vector3(5, 1.6, -4.6)
+shape = SubResource("Shape_BackWest3")
+
+[node name="RearEastSkirt" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5, 0.072, -4.487)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_SideWestSkirt9")
+
+[node name="RearEastPanel" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5, 0.56, -4.487)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_RearWestPanel10")
+
+[node name="RearEastRail" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5, 1.024, -4.487)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_RearWestRail11")
+
+[node name="Band" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 2.83, -4.48)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Band16")
+
+[node name="Line" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 2.6, -4.48)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Line17")
+
+[node name="StorageLintel" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.3, 2.65, -4.6)
+layers = 4
+mesh = SubResource("Mesh_StorageLintel18")
+
+[node name="StorageLintelCollision" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-3.3, 2.65, -4.6)
+shape = SubResource("Shape_StorageLintel5")
+
+[node name="StorageSign" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.3, 2.36, -4.467)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_StorageSign19")
+
+[node name="StorageTitle" type="Label3D" parent="Shell"]
+position = Vector3(-3.3, 2.36, -4.429)
+layers = 4
+pixel_size = 0.00153
+double_sided = false
+modulate = Color(0.96, 0.98, 0.94, 1)
+text = "STOCKROOM"
+font_size = 96
+outline_size = 0
+
+[node name="StorageDoor" parent="Shell" instance=ExtResource("Door")]
+position = Vector3(-3.3, 0, -4.6)
+display_name = "Stockroom door"
+
+[node name="UtilityLintel" type="MeshInstance3D" parent="Shell"]
+position = Vector3(3.3, 2.65, -4.6)
+layers = 4
+mesh = SubResource("Mesh_StorageLintel18")
+
+[node name="UtilityLintelCollision" type="CollisionShape3D" parent="Shell"]
+position = Vector3(3.3, 2.65, -4.6)
+shape = SubResource("Shape_StorageLintel5")
+
+[node name="UtilitySign" type="MeshInstance3D" parent="Shell"]
+position = Vector3(3.3, 2.36, -4.467)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_StorageSign19")
+
+[node name="UtilityTitle" type="Label3D" parent="Shell"]
+position = Vector3(3.3, 2.36, -4.429)
+layers = 4
+pixel_size = 0.00153
+double_sided = false
+modulate = Color(0.96, 0.98, 0.94, 1)
+text = "ELECTRICAL"
+font_size = 96
+outline_size = 0
+
+[node name="UtilityDoor" parent="Shell" instance=ExtResource("Door")]
+position = Vector3(3.3, 0, -4.6)
+display_name = "Utility room door"
+
+[node name="Runner1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.8, 3.193, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Runner120")
+
+[node name="Runner2" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.6, 3.193, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Runner120")
+
+[node name="Runner3" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 3.193, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Runner120")
+
+[node name="Runner4" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.2, 3.193, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Runner120")
+
+[node name="Runner5" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Runner120")
+
+[node name="Runner6" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.2, 3.193, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Runner120")
+
+[node name="Runner7" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 3.193, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Runner120")
+
+[node name="Runner8" type="MeshInstance3D" parent="Shell"]
+position = Vector3(3.6, 3.193, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Runner120")
+
+[node name="Runner9" type="MeshInstance3D" parent="Shell"]
+position = Vector3(4.8, 3.193, 0)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Runner120")
+
+[node name="Crossbar1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, -3.9)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar2" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, -3.3)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar3" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, -2.7)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar4" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, -2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar5" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, -1.5)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar6" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, -0.9)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar7" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, -0.3)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar8" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, 0.3)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar9" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, 0.9)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, 1.5)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, 2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar12" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, 2.7)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar13" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, 3.3)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Crossbar14" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.191, 3.9)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_Crossbar121")
+
+[node name="Checkout" type="StaticBody3D" parent="."]
+
+[node name="LongBase" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(3.34, 0.51, -1.34)
+layers = 4
+mesh = SubResource("Mesh_LongBase22")
+
+[node name="LongBaseCollision" type="CollisionShape3D" parent="Checkout"]
+position = Vector3(3.34, 0.51, -1.34)
+shape = SubResource("Shape_LongBase6")
+
+[node name="LongFoot" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(3.34, 0.08, -1.34)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_LongFoot23")
+
+[node name="LongTop" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(3.34, 1.025, -1.34)
+layers = 4
+mesh = SubResource("Mesh_LongTop24")
+
+[node name="LongTopCollision" type="CollisionShape3D" parent="Checkout"]
+position = Vector3(3.34, 1.025, -1.34)
+shape = SubResource("Shape_LongTop7")
+
+[node name="LongStripe" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(3.34, 0.89, -1.34)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_LongStripe25")
+
+[node name="ReturnBase" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(4.84, 0.51, 0.105)
+layers = 4
+mesh = SubResource("Mesh_ReturnBase26")
+
+[node name="ReturnBaseCollision" type="CollisionShape3D" parent="Checkout"]
+position = Vector3(4.84, 0.51, 0.105)
+shape = SubResource("Shape_ReturnBase8")
+
+[node name="ReturnFoot" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(4.845, 0.08, 0.105)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_ReturnFoot27")
+
+[node name="ReturnTop" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(4.87, 1.025, 0.105)
+layers = 4
+mesh = SubResource("Mesh_ReturnTop28")
+
+[node name="ReturnTopCollision" type="CollisionShape3D" parent="Checkout"]
+position = Vector3(4.87, 1.025, 0.105)
+shape = SubResource("Shape_ReturnTop9")
+
+[node name="ReturnStripe" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(4.8435, 0.89, 0.105)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_ReturnStripe29")
+
+[node name="CounterMat" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(3.34, 1.07, -1.43)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_CounterMat30")
+
+[node name="TillPad" type="MeshInstance3D" parent="Checkout"]
+position = Vector3(4.45, 1.07, 0.114)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_TillPad31")
+
+[node name="Service" type="Label3D" parent="Checkout"]
+position = Vector3(4.83, 0.58, 0.5)
+layers = 4
+pixel_size = 0.0025
+double_sided = false
+modulate = Color(0.96, 0.98, 0.94, 1)
+text = "CHECKOUT"
+font_size = 96
+outline_size = 0
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="WestBackTray" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(-3, 3.154, -2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackTray32")
+
+[node name="WestBackDiffuser" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(-3, 3.098, -2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackDiffuser33")
+
+[node name="WestBack" type="SpotLight3D" parent="Lighting"]
+position = Vector3(-3, 3.03, -2.1)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(0.89, 0.955, 1, 1)
+light_energy = 2.6
+light_cull_mask = 4
+shadow_enabled = false
+spot_range = 6.6
+spot_attenuation = 1.05
+spot_angle = 78
+spot_angle_attenuation = 0.91
+
+[node name="WestFrontTray" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(-3, 3.154, 2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackTray32")
+
+[node name="WestFrontDiffuser" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(-3, 3.098, 2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackDiffuser33")
+
+[node name="WestFront" type="SpotLight3D" parent="Lighting"]
+position = Vector3(-3, 3.03, 2.1)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(0.89, 0.955, 1, 1)
+light_energy = 2.6
+light_cull_mask = 5
+shadow_enabled = false
+spot_range = 6.6
+spot_attenuation = 1.05
+spot_angle = 78
+spot_angle_attenuation = 0.91
+
+[node name="EastBackTray" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(3, 3.154, -2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackTray32")
+
+[node name="EastBackDiffuser" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(3, 3.098, -2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackDiffuser33")
+
+[node name="EastBack" type="SpotLight3D" parent="Lighting"]
+position = Vector3(3, 3.03, -2.1)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(0.89, 0.955, 1, 1)
+light_energy = 2.6
+light_cull_mask = 4
+shadow_enabled = false
+spot_range = 6.6
+spot_attenuation = 1.05
+spot_angle = 78
+spot_angle_attenuation = 0.91
+
+[node name="EastFrontTray" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(3, 3.154, 2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackTray32")
+
+[node name="EastFrontDiffuser" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(3, 3.098, 2.1)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackDiffuser33")
+
+[node name="EastFront" type="SpotLight3D" parent="Lighting"]
+position = Vector3(3, 3.03, 2.1)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(0.89, 0.955, 1, 1)
+light_energy = 2.6
+light_cull_mask = 5
+shadow_enabled = true
+spot_range = 6.6
+spot_attenuation = 1.05
+spot_angle = 78
+spot_angle_attenuation = 0.91
+
+[node name="WestFill" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-3, 1.76, 0)
+light_cull_mask = 5
+light_color = Color(0.87, 0.93, 1, 1)
+light_energy = 0.53
+light_specular = 0.0
+omni_range = 6.85
+omni_attenuation = 0.65
+
+[node name="EastFill" type="OmniLight3D" parent="Lighting"]
+position = Vector3(3, 1.76, 0)
+light_cull_mask = 5
+light_color = Color(0.87, 0.93, 1, 1)
+light_energy = 0.53
+light_specular = 0.0
+omni_range = 6.85
+omni_attenuation = 0.65

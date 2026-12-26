@@ -4,7 +4,11 @@
 
 Use a simple room to judge scale and visibility. The grey floor, pale walls, muted green paint and dark baseboards mark the room boundaries. The low ochre crate breaks up the grey fixtures. Two ceiling lights provide cool and warm pools of light. Only the west light casts shadows. Ambient light keeps corners readable.
 
-## Proposed station
+## Station · Task 006
+
+Temporary NORTHLINE signs, deep teal enamel, a thin red stripe and numbered pump sites tie the checkout view to the exterior. Cooler shop lighting frames the warmer rear rooms. The silhouette beyond the road is a distance placeholder. Review the [player-height captures](../reviews/task006/README.md) before choosing production fixtures or adding wear.
+
+## Later lighting and atmosphere
 
 Contrast a cold, rain-dark forecourt with a slightly warmer fluorescent interior. Let practical lighting guide attention. Use wear, damp surfaces and signs of interrupted routines to suggest who was here. Keep routes and useful objects legible in shadow.
 

@@ -11,6 +11,7 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 BUDGETS = {
+    "cardboard_box_01": ((0.387, 0.516, 0.3418), 17000),
     "breaker_cabinet": ((0.4, 0.152, 0.6), 5000),
     "steel_frame_shelves_02": ((0.5933, 0.5024, 2.1416), 5000),
 }

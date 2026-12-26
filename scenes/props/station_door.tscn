@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/interactive_door.tscn" id="Door"]
+[ext_resource type="Material" path="res://assets/materials/station/trim.tres" id="Trim"]
+[ext_resource type="Material" path="res://assets/materials/station/steel.tres" id="Steel"]
+
+[sub_resource type="BoxMesh" id="Stop"]
+material = ExtResource("Trim")
+size = Vector3(0.076, 2.07, 0.055)
+
+[sub_resource type="BoxShape3D" id="StopShape"]
+size = Vector3(0.076, 2.07, 0.055)
+
+[sub_resource type="BoxMesh" id="Head"]
+material = ExtResource("Trim")
+size = Vector3(1.012, 0.03, 0.055)
+
+[sub_resource type="BoxMesh" id="Threshold"]
+material = ExtResource("Steel")
+size = Vector3(1, 0.06, 0.2)
+
+[sub_resource type="BoxMesh" id="KickPlate"]
+material = ExtResource("Steel")
+size = Vector3(0.87, 0.195, 0.06)
+
+[node name="StationDoor" instance=ExtResource("Door")]
+
+[node name="Mesh" parent="Frame/Threshold" index="0"]
+mesh = SubResource("Threshold")
+
+[node name="KickPlate" type="MeshInstance3D" parent="Hinge/Visuals"]
+position = Vector3(0.44, 0.143, 0)
+mesh = SubResource("KickPlate")
+
+[node name="Stops" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, -0.068)
+
+[node name="Left" type="MeshInstance3D" parent="Stops"]
+position = Vector3(-0.468, 1.035, 0)
+mesh = SubResource("Stop")
+
+[node name="LeftCollision" type="CollisionShape3D" parent="Stops"]
+position = Vector3(-0.468, 1.035, 0)
+shape = SubResource("StopShape")
+
+[node name="Right" type="MeshInstance3D" parent="Stops"]
+position = Vector3(0.468, 1.035, 0)
+mesh = SubResource("Stop")
+
+[node name="RightCollision" type="CollisionShape3D" parent="Stops"]
+position = Vector3(0.468, 1.035, 0)
+shape = SubResource("StopShape")
+
+[node name="Head" type="MeshInstance3D" parent="Stops"]
+position = Vector3(0, 2.085, 0)
+mesh = SubResource("Head")

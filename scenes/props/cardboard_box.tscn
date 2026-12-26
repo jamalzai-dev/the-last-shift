@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/cardboard_box_01.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(0.387, 0.342, 0.516)
+
+[node name="CardboardBox" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+position = Vector3(-0.001, 0.0068, -0.03285)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.171, 0)
+shape = SubResource("Bounds")

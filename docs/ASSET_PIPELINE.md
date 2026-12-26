@@ -1,5 +1,12 @@
 # Blender to Godot
 
+## Station acquisition and materials
+
+1. Check existing sources first. For common assets, verify the official item, creator and redistribution terms. Use the project User-Agent `The Last Shift/0.006 (Godot project; asset verification)` with Poly Haven's info and files endpoints. Select the exact variants from the official manifests. Use ambientCG's assets API with downloads included. Save only missing files under `art_source/third_party/<id>/`. Keep [provenance](../art_source/third_party/task006.json) with the originals.
+2. All eight Poly Haven files matched published sizes and MD5 values. Both 2K-JPG ZIPs matched ambientCG's published sizes. Its API provided no digest. Local SHA-256 values identify the checked copies. Validate member paths, expanded size and CRC before reading only the intended JPEGs. Compare the runtime copies byte for byte. Leave other package contents inside the archive.
+3. Use [ceramic tile](../assets/materials/ceramic_tile.tres), [concrete](../assets/materials/concrete.tres) and [asphalt](../assets/materials/asphalt.tres) as shared StandardMaterial3D resources. Albedo is sRGB. Normals use linear OpenGL +Y without inversion. Linear roughness uses red directly. Use VRAM compression, mipmaps, anisotropic filtering and world triplanar mapping. Tile repeats every 1.5 m per source metadata. Concrete repeats every 2 m. The 2048 × 1475 asphalt repeats at 2 × 1.44 m to preserve aspect. Both ambientCG scales are estimates. The other maps are 2048².
+4. Repack the verified carton using [the existing packer](../tools/blender/README.md). Its binary mesh URL mentions 4K but all three embedded JPEGs are 1024². Preserve supplied color, OpenGL normal and packed roughness/metallic bindings. The [wrapper](../scenes/props/cardboard_box.tscn) recenters the Y-up geometry and raises it 6.8 mm for floor contact. Its single collision box is 0.387 × 0.342 × 0.516 m. Four instances share the mesh and Godot-generated LODs. Recheck cost before stocking large quantities.
+
 ## Source and runtime boundaries
 
 - Use an original model for a distinctive silhouette or a future moving part. For a common fixture, verify the creator, official source, file sizes, license and redistribution terms before downloading. Record each asset in [Asset licenses](ASSET_LICENSES.md).
@@ -13,10 +20,11 @@
 | --- | ---: | --- | ---: | ---: | --- |
 | Breaker cabinet | 1,966,107 / 2,076,948 | 0.400 × 0.600 × 0.1515 m | 3,706 | 2 / 4 | 768 × 1024 base color and packed metallic/roughness |
 | Steel Frame Shelves 02 | 540,263 / 539,428 | 0.5933 × 2.1416 × 0.5024 m | 4,348 | 1 / 1 | 1024² diffuse, OpenGL normal and ARM |
+| Cardboard Box 01 | 2,168,437 / 2,167,560 | 0.3870 × 0.3418 × 0.5159 m | 16,952 | 1 / 1 | 1024² diffuse, OpenGL normal and ARM |
 
 - The cabinet’s back center is at the wall. Its separate `CabinetDoor` pivot is at the left hinge. A box 0.4 × 0.6 × 0.152 m encloses the static prop. Revisit collision when the door becomes movable. The enamel uses embedded color and roughness variation. The exporter reports a shared sampler warning for packed channels. Both use the same image settings, and Godot loaded both channels. A second build matched the first within 0.00000006 m in vertex position, with identical image bytes.
 - The shelf retains its source orientation with Y up, horizontal width along X and open faces along Z. The wrapper raises the floor-centered model 1.07 mm to place its feet at floor level. One 0.594 × 2.142 × 0.503 m box blocks the whole rack, including the spaces between shelves. The supplied glTF binds the ARM map to metallic and roughness. Its red AO channel has no separate occlusion binding.
-- Both models fit this review’s 5,000-triangle budget per prop. Budget repeated props against measured scene cost.
+- The cabinet and shelf fit the original 5,000-triangle review budget. The carton uses a separate 17,000-triangle validation limit. Its local imported scene measured 3,501,571 bytes.
 
 ## Reproduce and inspect
 

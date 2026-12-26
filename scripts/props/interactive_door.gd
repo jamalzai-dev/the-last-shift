@@ -10,6 +10,7 @@ signal obstruction_changed(is_obstructed: bool)
 @export_enum("Into room:1", "Out of room:-1") var opening_direction: int = 1
 @export_range(0.7, 2.0, 0.05, "suffix:s") var swing_duration: float = 0.85
 @export var starts_locked: bool = false
+@export var display_name: String = ""
 @export_flags_3d_physics var obstruction_mask: int = 1
 @export var open_sound: AudioStream
 @export var close_sound: AudioStream
@@ -34,6 +35,8 @@ var _query := PhysicsShapeQueryParameters3D.new()
 
 
 func _ready() -> void:
+	if not display_name.is_empty():
+		component.display_name = display_name
 	var box: BoxShape3D = shape.shape
 	_reach = Vector2(absf(shape.position.x) + box.size.x * 0.5,
 		absf(shape.position.z) + box.size.z * 0.5)

@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/asphalt.tres" id="asphalt"]
+[ext_resource type="ArrayMesh" path="res://assets/models/roadside_silhouette.res" id="Treeline"]
+[ext_resource type="Material" path="res://assets/materials/station/paint.tres" id="Paint"]
+[ext_resource type="Material" path="res://assets/materials/station/safety.tres" id="Safety"]
+
+[sub_resource type="StandardMaterial3D" id="Horizon"]
+shading_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="StandardMaterial3D" id="Night"]
+albedo_color = Color(0.017, 0.029, 0.044, 1)
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.017, 0.029, 0.044, 1)
+emission_energy_multiplier = 0.64
+
+[sub_resource type="BoxMesh" id="Mesh_Ground90"]
+material = SubResource("Night")
+size = Vector3(130, 0.3, 130)
+
+[sub_resource type="BoxMesh" id="Mesh_Road91"]
+material = ExtResource("asphalt")
+size = Vector3(105, 0.2, 8.34)
+
+[sub_resource type="BoxMesh" id="Mesh_Shoulder192"]
+material = ExtResource("Paint")
+size = Vector3(105, 0.008, 0.125)
+
+[sub_resource type="BoxMesh" id="Mesh_Median193"]
+material = ExtResource("Safety")
+size = Vector3(105, 0.008, 0.096)
+
+[sub_resource type="BoxMesh" id="Mesh_Pole194"]
+material = SubResource("Night")
+size = Vector3(0.215, 8.1, 0.215)
+
+[sub_resource type="BoxMesh" id="Mesh_Arm195"]
+material = SubResource("Night")
+size = Vector3(0.154, 0.154, 2.46)
+
+[node name="Roadside" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.395, 0)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Ground90")
+
+[node name="Road" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.127, 23.87)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Road91")
+
+[node name="Shoulder1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.022, 20.15)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Shoulder192")
+
+[node name="Median1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.022, 23.765)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Median193")
+
+[node name="Pole1" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 3.8, 28.5)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Pole194")
+
+[node name="Arm1" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 7.39, 28.5)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Arm195")
+
+[node name="Shoulder3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.022, 27.59)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Shoulder192")
+
+[node name="Median3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.022, 23.975)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Median193")
+
+[node name="Pole3" type="MeshInstance3D" parent="."]
+position = Vector3(13, 3.8, 28.5)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Pole194")
+
+[node name="Arm3" type="MeshInstance3D" parent="."]
+position = Vector3(13, 7.39, 28.5)
+layers = 16
+cast_shadow = 0
+mesh = SubResource("Mesh_Arm195")
+
+[node name="Treeline" type="MeshInstance3D" parent="."]
+layers = 16
+cast_shadow = 0
+mesh = ExtResource("Treeline")
+material_override = SubResource("Horizon")

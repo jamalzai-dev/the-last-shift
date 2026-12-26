@@ -1,5 +1,20 @@
 # Asset licenses
 
+## Task 006 station
+
+All four third-party assets use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/) permit modification, commercial use and redistribution including raw assets. These credits are voluntary. The ambientCG pages credit the collection, operated by [Lennart Demes](https://docs.ambientcg.com/legal/), without separate artist bylines.
+
+| Official asset | Credit | Source bytes | Runtime files and bytes |
+| --- | --- | ---: | --- |
+| [Floor Tiles 08](https://polyhaven.com/a/floor_tiles_08) | Rob Tuytel | 4,162,404 | `assets/textures/floor_tiles_08/` · 4,162,404 |
+| [Concrete 010](https://ambientcg.com/view?id=Concrete010) | ambientCG | 21,778,377 | `assets/textures/Concrete010/` · 11,231,634 |
+| [Asphalt 001](https://ambientcg.com/view?id=Asphalt001) | ambientCG | 16,378,624 | `assets/textures/Asphalt001/` · 8,947,288 |
+| [Cardboard Box 01](https://polyhaven.com/a/cardboard_box_01) | Rahul Chaudhary | 2,168,437 | `assets/models/cardboard_box_01.glb` · 2,167,560 |
+
+The [source manifest](../art_source/third_party/task006.json) lists exact URLs, identifiers, sizes and checksums. Original files live beside it in the corresponding ID folders. The nine runtime JPEGs match their source bytes. The carton was repacked losslessly. Runtime sizes here exclude Godot's generated cache. All source files were present and verified locally. No substitutes or purchases.
+
+The station architecture, NORTHLINE placeholder lettering, lighting, prop wrappers and `assets/models/roadside_silhouette.res` are original project work using Godot primitives, Label3D and a static 2,450-triangle silhouette. No external font or vegetation package is bundled.
+
 ## Task 005 models
 
 - **Breaker cabinet**. Original project model and enamel maps authored for The Last Shift by Codex using the repository’s [Blender generator](../tools/blender/generate_breaker_cabinet.py). Editable source in `art_source/original/breaker_cabinet.blend`. Runtime file in `assets/models/breaker_cabinet.glb`. All geometry, markings and materials were constructed locally.

@@ -1,5 +1,32 @@
 # Performance baseline
 
+## Task 006 station
+
+Godot 4.8 Stable, Windows, Intel Iris Xe, Mobile / Direct3D 12, real 1280 × 720 window. The [review script](../tools/station_review.gd) disabled VSync for this process and confirmed mode 0. It timed post-draw frame intervals and measured viewport CPU and GPU render time. Each view warmed for 65 physics ticks and sampled five seconds. Walking followed a 70-tick door opening. Sprinting sampled 4.8 seconds to stay inside the route.
+
+| View or route | Avg FPS | Frame p95 / max ms | Median CPU / GPU render ms |
+| --- | ---: | ---: | ---: |
+| Checkout | 100.29 | 11.42 / 12.24 | 1.02 / 7.54 |
+| Toward entrance | 122.81 | 9.61 / 11.48 | 0.96 / 5.93 |
+| Through glass | 107.44 | 10.56 / 12.32 | 0.84 / 7.08 |
+| Rear doors | 118.31 | 9.70 / 10.98 | 0.97 / 6.31 |
+| Storage | 127.17 | 9.51 / 12.44 | 0.55 / 5.61 |
+| Utility lit | 156.10 | 7.79 / 8.57 | 0.56 / 4.39 |
+| Utility dark with flashlight | 165.33 | 7.47 / 8.52 | 0.56 / 4.08 |
+| Exterior toward shop | 157.46 | 7.84 / 9.94 | 1.19 / 4.37 |
+| Walk out, 13.78 m | 139.67 | 9.69 / 10.52 | 0.67 / 5.78 |
+| Sprint in, 21.08 m | 129.99 | 10.83 / 13.62 | 0.76 / 6.12 |
+
+The final samples stayed under 16.67 ms. A preliminary pass before correcting asphalt scale saw isolated maxima of 30.29 ms at checkout and 26.42 ms outside. Their cause is unknown. The samples establish short-run headroom. Longer play, physical controls and stutter perception still need creator review. The two utility views differ in distance and lighting, so their difference cannot isolate flashlight cost.
+
+From the project root with [the Godot path](../AGENTS.md) set, run the following commands. The last one replaces the local review PNGs.
+
+```powershell
+& $godot --headless --path . --script res://tools/station_review.gd
+& $godot --path . --script res://tools/station_review.gd -- measure
+& $godot --path . --script res://tools/station_review.gd -- capture
+```
+
 ## Task 005 asset showcase
 
 An automatic Godot 4.8 windowed run used Mobile, Direct3D 12, Iris Xe, 1280 × 720 and VSync. The camera faced the shelf with the cabinet still in view. Each state warmed for roughly one second and ran for eight seconds. Frame intervals came from rendered frames and GPU timings from the viewport.

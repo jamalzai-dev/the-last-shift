@@ -1,6 +1,16 @@
 # The Last Shift
 
-A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station. The prototype tests movement, contextual interaction and flashlight visibility in a test room and adjoining utility room.
+A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station. The first playable station uses a dry nighttime setting.
+
+## Playtest the station · Task 006
+
+Open [gas_station.tscn](scenes/levels/gas_station.tscn) in Godot 4.8 Stable and press **F6**. **F5** still starts the test room. See the [review and screenshots](reviews/task006/README.md).
+
+1. Look toward the windows from behind checkout. Turn toward the rear doors and leave through the gap behind the long counter. Check WASD, mouse look, Shift sprint, braking and camera comfort.
+2. Aim at each rear door from about 1 m away. Verify the name and **E** prompt. Push against the closed door, step back, open it and walk through. Try closing while in its path. Check **Obstructed** and step clear to resume.
+3. Look back at the wall beside each doorway. Press **E** on the switch. Only that room and its fixture should change. Use **F** to inspect the shelves, cartons and electrical cabinet in darkness. Restore both lights.
+4. Open the door under EXIT. Walk to the canopy and sprint back. Test windows, wheel stops, pump islands, guardrails and the road limit. Check for snags, floating props, visible seams, light leaks and prompts through walls.
+5. Check FPS at 1280 × 720 inside, outside and with the beam on. Try Esc and left-click to recapture. Stop with **F8**. Record comfort, stalls and issues in [Progress](docs/PROGRESS.md) and [Bugs](docs/BUGS.md).
 
 ## Run the prototype
 
