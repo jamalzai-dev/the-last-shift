@@ -1,6 +1,6 @@
 # The Last Shift
 
-A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station. The current prototype tests movement, camera comfort and two interactive wall controls in a 10 × 8 × 3 m room.
+A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station. The prototype tests movement, contextual interaction and flashlight visibility in a test room and adjoining utility room.
 
 ## Run the prototype
 
@@ -10,10 +10,19 @@ A first-person psychological horror game about a rainy overnight shift at an iso
 
 The Windows editor on the development PC is `D:\Softwares\godot\Godot_v4.8-stable_win64.exe`. No plugins are needed.
 
-## Manual playtest for Task 003
+## Manual playtest for Task 004
+
+1. Run the test room with **F5**. The flashlight starts off. Tap **F** to turn it on, hold it for two seconds and confirm it stays on. Release and tap again. Try **Esc** and **Alt+Tab** while using F or E. Refocus and left-click to recapture the cursor.
+2. Walk toward the far wall. The utility door is left of the old wall controls. At about 1.5 m, aim at the leaf and check **Open door**. Back past 2 m and try E. Walk into the closed door to check collision, then open it and walk through. Aim at the open leaf to see **Close door**.
+3. Stand just inside and near the center of the doorway. Aim at the open leaf to your side and press **E**. It should advance toward you, pause at **Obstructed**, and finish when you move clear. Tap E during the swing to check that the animation stays consistent.
+4. Inside, turn back toward the doorway. Aim at the switch beside it and press **E**. The room light and indicator should go off while the main room stays lit. Use **F** to inspect the rear wall, floor and props. Check shadows and aim near a closed door or wall seam to check for visible light leakage. Use the switch again to restore the light.
+5. Stop with **F8**. Open `scenes/levels/test_room.tscn`, select **UtilityDoor**, and enable **Starts Locked** in the Inspector. Run again and verify **Locked** at the door, including after E. Stop and restore the checkbox.
+6. Retest the original switch and button, sprint, mouse look and HUD. Watch the editor FPS monitor while walking through the doorway with the flashlight on. Record feel, shadow quality and performance in [Progress](docs/PROGRESS.md).
+
+## Task 003 regression checks
 
 1. Press **F5**. From spawn, walk straight between the counter and crate until you are about 1.5 m from the far wall. Aim the dot slightly down at the left switch.
-2. Look for **ELECTRICAL SWITCH** above **E  Toggle light**. Hold **E** for two seconds. The rocker, green indicator and left ceiling light should change once. The right light stays on. Release E and press again to restore the light.
+2. Look for **ELECTRICAL SWITCH** above **E  Turn light off**. Hold **E** for two seconds. The rocker, green indicator and left ceiling light should change once. The right light stays on. Release E and press again to restore the light.
 3. Aim at the red button to the right. Check **TEST BUTTON** above **E  Press button**. Press E twice, releasing between presses. The indicator should go from amber to green and back, and the cap should move.
 4. Aim between the controls and step back beyond 2 m. At each point check the prompt fades away and E has no effect. Move closer and sweep the dot between the controls to check for stale text or flicker.
 5. Aim at a control, press **Esc**, then E. Left-click to resume. Repeat after switching away with **Alt+Tab** and back. Check that E works only with the game focused and the cursor captured.

@@ -37,3 +37,14 @@ Both copies ran on an Intel Core i7-1365U with Intel Iris Xe (driver `32.0.101.7
 | Task 002 moving | 60.04 | 16.65 / 17.34 / 24.31 | 1 | 0.23 / 0.31 | 3.80 / 4.46 |
 
 Frame intervals came from real elapsed time between process frames. CPU and GPU timings came from Godot's viewport render measurements. Both builds reached the VSync ceiling in this room. Median GPU timings were higher in the Task 002 run, and one paired run cannot isolate the cause or establish the uncapped frame rate. Visible stutter and comfort remain pending desktop observation.
+
+## Task 004 graphical spot check
+
+Godot 4.8 Stable rendered the dark utility room from its open doorway at 1280 × 720 on Intel Iris Xe with Mobile, Direct3D 12 and VSync. The stationary harness warmed each state for roughly one second and measured eight seconds of real frames.
+
+| Flashlight | Average FPS | p95 frame interval | Median GPU render |
+| --- | ---: | ---: | ---: |
+| Off | 60.04 | 17.16 ms | 2.44 ms |
+| On | 60.04 | 17.11 ms | 3.09 ms |
+
+Both samples reached the refresh ceiling. This is a short, stationary measurement. Walking, door movement and visible stutter still need a creator playtest.

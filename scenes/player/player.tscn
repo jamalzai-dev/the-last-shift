@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bhblmew7bm4w6" path="res://scripts/player/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" uid="uid://dh5tq8gmhkb85" path="res://scripts/interaction/player_interactor.gd" id="2_interactor"]
 [ext_resource type="PackedScene" uid="uid://cw7xou1jn2dob" path="res://scenes/ui/gameplay_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/player/flashlight.tscn" id="4_flashlight"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.32
@@ -30,6 +31,9 @@ target_position = Vector3(0, 0, -2)
 hit_from_inside = true
 script = ExtResource("2_interactor")
 player = NodePath("../../../..")
+
+[node name="Flashlight" parent="Head/CameraEffects/Camera3D" node_paths=PackedStringArray("input_gate") instance=ExtResource("4_flashlight")]
+input_gate = NodePath("../PlayerInteractor")
 
 [node name="GameplayHUD" parent="." instance=ExtResource("3_hud")]
 

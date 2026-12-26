@@ -15,3 +15,7 @@ No creator decision blocks Task 001. Review the proposed visual direction and la
 ## Task 002
 
 Keep camera bob and lean on a presentation pivot. Let the player disable that motion independently of sprint FOV. Retain the room lighting and project graphics settings for a matched before-and-after comparison. The local Task 001 checkpoint is `c7ac555`. See the [benchmark procedure](PERFORMANCE.md).
+
+## Task 004
+
+The creator-approved Task 003 checkpoint is `7833ca8`. Use a single shadowed camera spotlight and scope the utility room’s ambient response locally. Keep the ceiling light in the utility room unshadowed and restricted to its surfaces. Check the moving door’s swept envelope before committing each motion step. A blocked door resumes when the sweep clears, and a lock can engage only when shut.

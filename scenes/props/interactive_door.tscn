@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/interactive_door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://ba71djl87gbx5" path="res://scripts/interaction/interactable.gd" id="2_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Trim"]
+albedo_color = Color(0.23, 0.27, 0.27, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="Leaf"]
+albedo_color = Color(0.36, 0.41, 0.405, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.52, 0.55, 0.53, 1)
+roughness = 0.84
+metallic = 0.55
+
+[sub_resource type="BoxMesh" id="Mesh_Jamb"]
+material = SubResource("Trim")
+size = Vector3(0.084, 2.17, 0.256)
+
+[sub_resource type="BoxShape3D" id="Shape_Jamb"]
+size = Vector3(0.084, 2.17, 0.256)
+
+[sub_resource type="BoxMesh" id="Mesh_Header"]
+material = SubResource("Trim")
+size = Vector3(1.18, 0.086, 0.256)
+
+[sub_resource type="BoxShape3D" id="Shape_Header"]
+size = Vector3(1.18, 0.086, 0.256)
+
+[sub_resource type="BoxMesh" id="Mesh_Threshold"]
+material = SubResource("Steel")
+size = Vector3(1.02, 0.06, 0.22)
+
+[sub_resource type="BoxShape3D" id="Shape_Threshold"]
+size = Vector3(1.02, 0.06, 0.22)
+
+[sub_resource type="BoxMesh" id="Mesh_Door"]
+material = SubResource("Leaf")
+size = Vector3(0.92, 2.062, 0.056)
+
+[sub_resource type="BoxShape3D" id="Shape_Door"]
+size = Vector3(0.92, 2.062, 0.056)
+
+[sub_resource type="BoxMesh" id="Mesh_Plate"]
+material = SubResource("Steel")
+size = Vector3(0.075, 0.19, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_Handle"]
+material = SubResource("Steel")
+size = Vector3(0.135, 0.025, 0.037)
+
+[sub_resource type="BoxMesh" id="Mesh_Hinge"]
+material = SubResource("Steel")
+size = Vector3(0.035, 0.12, 0.044)
+
+[node name="InteractiveDoor" type="Node3D"]
+process_physics_priority = 10
+script = ExtResource("1_door")
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="LeftJamb" type="StaticBody3D" parent="Frame"]
+position = Vector3(-0.548, 1.085, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Frame/LeftJamb"]
+mesh = SubResource("Mesh_Jamb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Frame/LeftJamb"]
+shape = SubResource("Shape_Jamb")
+
+[node name="RightJamb" type="StaticBody3D" parent="Frame"]
+position = Vector3(0.548, 1.085, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Frame/RightJamb"]
+mesh = SubResource("Mesh_Jamb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Frame/RightJamb"]
+shape = SubResource("Shape_Jamb")
+
+[node name="Header" type="StaticBody3D" parent="Frame"]
+position = Vector3(0, 2.143, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Frame/Header"]
+mesh = SubResource("Mesh_Header")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Frame/Header"]
+shape = SubResource("Shape_Header")
+
+[node name="Threshold" type="StaticBody3D" parent="Frame"]
+position = Vector3(0, -0.03, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Frame/Threshold"]
+mesh = SubResource("Mesh_Threshold")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Frame/Threshold"]
+shape = SubResource("Shape_Threshold")
+
+[node name="Hinge" type="AnimatableBody3D" parent="."]
+position = Vector3(-0.44, 0, -0.15)
+sync_to_physics = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge"]
+position = Vector3(0.44, 1.047, 0)
+shape = SubResource("Shape_Door")
+
+[node name="Interactable" type="Node" parent="Hinge"]
+script = ExtResource("2_interactable")
+display_name = "Utility room door"
+action_text = "Open door"
+
+[node name="Visuals" type="Node3D" parent="Hinge"]
+
+[node name="Leaf" type="MeshInstance3D" parent="Hinge/Visuals"]
+position = Vector3(0.44, 1.047, 0)
+mesh = SubResource("Mesh_Door")
+
+[node name="FrontPlate" type="MeshInstance3D" parent="Hinge/Visuals"]
+position = Vector3(0.815, 1.02, 0.034)
+mesh = SubResource("Mesh_Plate")
+
+[node name="BackPlate" type="MeshInstance3D" parent="Hinge/Visuals"]
+position = Vector3(0.815, 1.02, -0.034)
+mesh = SubResource("Mesh_Plate")
+
+[node name="FrontHandle" type="MeshInstance3D" parent="Hinge/Visuals"]
+position = Vector3(0.778, 1.035, 0.057)
+mesh = SubResource("Mesh_Handle")
+
+[node name="BackHandle" type="MeshInstance3D" parent="Hinge/Visuals"]
+position = Vector3(0.778, 1.035, -0.057)
+mesh = SubResource("Mesh_Handle")
+
+[node name="UpperHinge" type="MeshInstance3D" parent="Hinge/Visuals"]
+position = Vector3(0.013, 1.76, 0.026)
+mesh = SubResource("Mesh_Hinge")
+
+[node name="LowerHinge" type="MeshInstance3D" parent="Hinge/Visuals"]
+position = Vector3(0.013, 0.31, 0.026)
+mesh = SubResource("Mesh_Hinge")
+
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1, 0)
+max_distance = 12.0
+
+[connection signal="interacted" from="Hinge/Interactable" to="." method="_on_interacted"]

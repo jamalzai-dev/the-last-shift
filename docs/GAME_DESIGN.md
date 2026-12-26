@@ -10,4 +10,4 @@ Build terror through isolation, uncertainty and vulnerability. Give the shift ta
 
 ## Current prototype
 
-The test room establishes human scale, movement, collision and camera comfort. Two wall controls demonstrate contextual interaction. The station layout, story events, rain and audio remain future work.
+The test room establishes human scale, movement, collision and camera comfort. A small utility room tests the flashlight, a physical door and its own light switch. The existing controls still demonstrate interaction in the main room. The station layout, story events, rain and audio remain future work.

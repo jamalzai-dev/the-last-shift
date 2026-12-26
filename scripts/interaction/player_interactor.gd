@@ -29,13 +29,13 @@ func _ready() -> void:
 	get_window().focus_exited.connect(_clear_target)
 
 
-func _can_target() -> bool:
+func accepts_gameplay_input() -> bool:
 	return gameplay_input_enabled and camera.current and get_window().has_focus() \
 		and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and player.can_process()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"interact") and _can_target() and is_instance_valid(target):
+	if event.is_action_pressed(&"interact") and accepts_gameplay_input() and is_instance_valid(target):
 		# Remember which object was displayed. A new hit must match it before activation.
 		pending_target = target
 	elif event.is_action_pressed(&"ui_cancel"):
@@ -43,7 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not _can_target():
+	if not accepts_gameplay_input():
 		_clear_target()
 		return
 

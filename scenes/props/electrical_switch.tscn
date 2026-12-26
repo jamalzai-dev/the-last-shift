@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ba71djl87gbx5" path="res://scripts/interaction/interactable.gd" id="1_component"]
+[ext_resource type="Script" path="res://scripts/props/electrical_switch.gd" id="2_switch"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Case"]
+albedo_color = Color(0.25, 0.29, 0.29, 1)
+roughness = 0.64
+
+[sub_resource type="StandardMaterial3D" id="Mat_Plate"]
+albedo_color = Color(0.68, 0.685, 0.62, 1)
+roughness = 0.64
+
+[sub_resource type="StandardMaterial3D" id="Mat_Black"]
+albedo_color = Color(0.08, 0.1, 0.11, 1)
+roughness = 0.64
+
+[sub_resource type="StandardMaterial3D" id="Mat_Metal"]
+albedo_color = Color(0.46, 0.49, 0.47, 1)
+roughness = 0.64
+
+[sub_resource type="StandardMaterial3D" id="Mat_Rocker"]
+albedo_color = Color(0.89, 0.87, 0.79, 1)
+roughness = 0.64
+
+[sub_resource type="StandardMaterial3D" id="Mat_Green"]
+albedo_color = Color(0.2, 0.95, 0.58, 1)
+roughness = 0.64
+emission_enabled = true
+emission = Color(0.2, 0.95, 0.58, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="Mesh_Case"]
+material = SubResource("Mat_Case")
+size = Vector3(0.24, 0.34, 0.065)
+
+[sub_resource type="BoxMesh" id="Mesh_Plate"]
+material = SubResource("Mat_Plate")
+size = Vector3(0.223, 0.323, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_Bezel"]
+material = SubResource("Mat_Black")
+size = Vector3(0.131, 0.177, 0.032)
+
+[sub_resource type="BoxMesh" id="Mesh_Rocker"]
+material = SubResource("Mat_Rocker")
+size = Vector3(0.111, 0.155, 0.032)
+
+[sub_resource type="BoxMesh" id="Mesh_Line"]
+material = SubResource("Mat_Black")
+size = Vector3(0.009, 0.025, 0.003)
+
+[sub_resource type="BoxMesh" id="Mesh_LampSocket"]
+material = SubResource("Mat_Black")
+size = Vector3(0.086, 0.032, 0.014)
+
+[sub_resource type="BoxMesh" id="Mesh_Lamp"]
+material = SubResource("Mat_Green")
+size = Vector3(0.067, 0.015, 0.008)
+
+[sub_resource type="CylinderMesh" id="Mesh_Screw"]
+material = SubResource("Mat_Metal")
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.006
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxShape3D" id="Shape_control"]
+size = Vector3(0.24, 0.34, 0.142)
+
+[node name="ElectricalSwitch" type="StaticBody3D"]
+script = ExtResource("2_switch")
+lit_material = SubResource("Mat_Green")
+unlit_material = SubResource("Mat_Case")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("1_component")
+display_name = "Electrical switch"
+action_text = "Turn light off"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0, 0.0385)
+shape = SubResource("Shape_control")
+
+[node name="Case" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_Case")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.0385)
+mesh = SubResource("Mesh_Plate")
+
+[node name="Screw1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.087, 0.135, 0.045)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Mesh_Screw")
+
+[node name="Screw2" type="MeshInstance3D" parent="."]
+position = Vector3(0.087, 0.135, 0.045)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Mesh_Screw")
+
+[node name="Screw3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.087, -0.135, 0.045)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Mesh_Screw")
+
+[node name="Screw4" type="MeshInstance3D" parent="."]
+position = Vector3(0.087, -0.135, 0.045)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Mesh_Screw")
+
+[node name="Socket" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.111, 0.05)
+mesh = SubResource("Mesh_LampSocket")
+
+[node name="Indicator" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.111, 0.058)
+mesh = SubResource("Mesh_Lamp")
+
+[node name="Bezel" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.026, 0.058)
+mesh = SubResource("Mesh_Bezel")
+
+[node name="Rocker" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.026, 0.078)
+rotation = Vector3(-0.23, 0, 0)
+mesh = SubResource("Mesh_Rocker")
+
+[node name="Mark" type="MeshInstance3D" parent="Rocker"]
+position = Vector3(0, 0.045, 0.016)
+mesh = SubResource("Mesh_Line")
+
+[node name="SwitchSound" type="AudioStreamPlayer3D" parent="."]
+max_distance = 8.0
+
+[connection signal="interacted" from="Interactable" to="." method="_toggle"]

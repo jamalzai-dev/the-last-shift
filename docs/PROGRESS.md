@@ -38,5 +38,15 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 ## Task 003 · Creator verification
 
 - [x] The creator passed all 13 manual acceptance tests and reported 60 FPS with no bugs or additional observations. The interaction system, HUD, switch, button, movement, camera and collision worked as expected.
+- [x] Saved the creator-approved implementation as local checkpoint `7833ca8`.
 
-Follow the [playtest steps](../README.md). Record the machine, outcome and any issues before marking these complete.
+## Task 004 · Implementation and automated checks
+
+- [x] Added a camera flashlight, a hinged door, a reusable switch and a 3 × 4 × 3 m utility room. Added empty audio hooks for future sound production.
+- [x] Clean import, eight GDScript parser checks and 120-frame startup passed in a fresh project copy.
+- [x] Normal-speed headless checks exercised flashlight input and state, door swing and synchronized collision, access and obstruction, locking, switch feedback and missing light references. The 70 movement and camera checks and 30 interaction and HUD checks passed. Tests used simulated mouse capture and focus. The earlier Jolt job-capacity warning did not recur.
+- [x] Inspected 1280 × 720 graphical captures and measured about 60 FPS with and without the flashlight in a short stationary Iris Xe run. See [the spot check](PERFORMANCE.md).
+
+## Task 004 · Creator verification
+
+- [x] The creator passed all 18 checks and reported 60 FPS with the flashlight both off and on. Median GPU render times were 2.44 ms off and 3.09 ms on. No gameplay bugs or repeat Jolt warning were reported. The director approved flashlight functionality and reserved appearance polish for a future lighting pass.

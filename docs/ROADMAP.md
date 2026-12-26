@@ -4,7 +4,8 @@
 
 - [x] Task 001 · Project foundation and first-person prototype. Implementation and automated checks complete.
 - [x] Task 002 · Camera presentation and performance baseline. Creator playtesting passed at 60 FPS.
-- [~] Task 003 · Reusable interaction and contextual HUD. Creator verification remains open in [Progress](PROGRESS.md).
+- [x] Task 003 · Reusable interaction and contextual HUD. All 13 creator checks passed at a reported 60 FPS.
+- [x] Task 004 · Flashlight, utility door and electrical controls. The creator passed all 18 checks.
 
 ## Proposed milestones
 

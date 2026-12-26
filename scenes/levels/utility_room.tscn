@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/electrical_switch.tscn" id="1_switch"]
+
+[sub_resource type="StandardMaterial3D" id="Wall"]
+albedo_color = Color(0.51, 0.54, 0.49, 1)
+roughness = 0.84
+disable_ambient_light = true
+
+[sub_resource type="StandardMaterial3D" id="Floor"]
+albedo_color = Color(0.34, 0.36, 0.35, 1)
+roughness = 0.84
+disable_ambient_light = true
+
+[sub_resource type="StandardMaterial3D" id="Storage"]
+albedo_color = Color(0.50, 0.40, 0.30, 1)
+roughness = 0.84
+disable_ambient_light = true
+
+[sub_resource type="StandardMaterial3D" id="Shelf"]
+albedo_color = Color(0.42, 0.46, 0.44, 1)
+roughness = 0.84
+disable_ambient_light = true
+
+[sub_resource type="StandardMaterial3D" id="Diffuser"]
+albedo_color = Color(0.78, 0.8, 0.76, 1)
+roughness = 0.84
+disable_ambient_light = true
+emission_enabled = true
+emission = Color(0.62, 0.61, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+material = SubResource("Floor")
+size = Vector3(3.2, 0.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(3.2, 0.2, 4.2)
+
+[sub_resource type="BoxMesh" id="Mesh_Ceiling"]
+material = SubResource("Wall")
+size = Vector3(3.4, 0.2, 4.4)
+
+[sub_resource type="BoxShape3D" id="Shape_Ceiling"]
+size = Vector3(3.4, 0.2, 4.4)
+
+[sub_resource type="BoxMesh" id="Mesh_End"]
+material = SubResource("Wall")
+size = Vector3(3.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_End"]
+size = Vector3(3.4, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_Side"]
+material = SubResource("Wall")
+size = Vector3(0.2, 3, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_Side"]
+size = Vector3(0.2, 3, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_Storage"]
+material = SubResource("Storage")
+size = Vector3(0.62, 0.81, 0.58)
+
+[sub_resource type="BoxShape3D" id="Shape_Storage"]
+size = Vector3(0.62, 0.81, 0.58)
+
+[sub_resource type="BoxMesh" id="Mesh_Shelf"]
+material = SubResource("Shelf")
+size = Vector3(0.58, 1.31, 0.62)
+
+[sub_resource type="BoxShape3D" id="Shape_Shelf"]
+size = Vector3(0.58, 1.31, 0.62)
+
+[sub_resource type="BoxMesh" id="Mesh_Fixture"]
+material = SubResource("Shelf")
+size = Vector3(1.05, 0.085, 0.32)
+
+[sub_resource type="BoxMesh" id="Mesh_Diffuser"]
+material = SubResource("Diffuser")
+size = Vector3(0.92, 0.026, 0.25)
+
+[node name="UtilityRoom" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, -2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+layers = 2
+mesh = SubResource("Mesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Shape_Floor")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.1, -2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ceiling"]
+layers = 2
+mesh = SubResource("Mesh_Ceiling")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("Shape_Ceiling")
+
+[node name="RearWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.5, -4.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="RearWall"]
+layers = 2
+mesh = SubResource("Mesh_End")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RearWall"]
+shape = SubResource("Shape_End")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-1.6, 1.5, -2)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall"]
+layers = 2
+mesh = SubResource("Mesh_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("Shape_Side")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(1.6, 1.5, -2)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall"]
+layers = 2
+mesh = SubResource("Mesh_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("Shape_Side")
+
+[node name="Crate" type="StaticBody3D" parent="."]
+position = Vector3(0.82, 0.405, -2.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Crate"]
+layers = 2
+mesh = SubResource("Mesh_Storage")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crate"]
+shape = SubResource("Shape_Storage")
+
+[node name="StorageCabinet" type="StaticBody3D" parent="."]
+position = Vector3(-0.87, 0.655, -3.35)
+
+[node name="Mesh" type="MeshInstance3D" parent="StorageCabinet"]
+layers = 2
+mesh = SubResource("Mesh_Shelf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StorageCabinet"]
+shape = SubResource("Shape_Shelf")
+
+[node name="Fixture" type="MeshInstance3D" parent="."]
+layers = 2
+position = Vector3(0, 2.9575, -2.22)
+mesh = SubResource("Mesh_Fixture")
+
+[node name="Diffuser" type="MeshInstance3D" parent="Fixture"]
+layers = 2
+position = Vector3(0, -0.0555, 0)
+mesh = SubResource("Mesh_Diffuser")
+
+[node name="RoomLight" type="SpotLight3D" parent="Fixture"]
+position = Vector3(0, -0.11, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 2.1
+light_cull_mask = 2
+spot_range = 5.0
+spot_angle = 65.0
+spot_angle_attenuation = 0.8
+
+[node name="RoomSwitch" parent="." node_paths=PackedStringArray("lights", "diffusers") instance=ExtResource("1_switch")]
+position = Vector3(0.86, 1.48, -0.033)
+rotation = Vector3(0, 3.14159265, 0)
+lights = [NodePath("../Fixture/RoomLight")]
+diffusers = [NodePath("../Fixture/Diffuser")]

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Task 004
+
+- Added the camera-mounted F flashlight and an adjoining utility room for darkness and shadow checks.
+- Added a reusable hinged door with a swept obstruction check, lock support and contextual prompts.
+- Extracted the electrical switch into a reusable prop and connected both room circuits.
+- Prepared optional audio hooks, kept the test button and saved the creator-approved Task 003 checkpoint.
+
 ## Unreleased · Task 003
 
 - Added a reusable interaction component and a 2 m camera ray with first-hit blocking, focus checks and single-press E activation.

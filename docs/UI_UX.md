@@ -8,6 +8,7 @@ The prototype opens directly into first person with the cursor captured. A small
 | Hold Shift while moving | Sprint until released |
 | Mouse | Turn and look up or down |
 | E | Activate the targeted object once per press |
+| F | Toggle the flashlight once per press |
 | Esc or loss of application focus | Release the cursor, stop looking and ease to a halt |
 | Left-click in the game | Capture the cursor and resume control |
 
@@ -19,3 +20,4 @@ Releasing the cursor leaves physics running. Walking and sprinting have distinct
 - The prompt sits at 79% of screen height. The uppercase object name uses muted `#A0A5A3` at 13 px. The action uses off-white `#E8E6DF` at 19 px beside a 26 px outlined E keycap. Sizes refer to 1280 × 720.
 - A reversible 150 ms fade eases short misses at target edges. Switching directly between targets replaces the text immediately. The HUD processes animation only during fades.
 - The shared `scenes/ui/gameplay_theme.tres` temporarily uses installed Segoe UI, then Arial and Godot’s fallback. Future screens can reuse the theme. Update the keycap alongside the binding if input remapping is introduced.
+- The door prompt follows its state. **Open door**, **Close door**, **Opening…**, **Closing…**, **Locked** or **Obstructed** appears on the targeted leaf. Electrical switches show **Turn light on** or **Turn light off**. The flashlight communicates its state through the beam.
