@@ -1,0 +1,13 @@
+# Decisions
+
+| Topic | Task 001 choice and reason |
+| --- | --- |
+| Target | Windows 11 x64, Intel Core i7-1365U, Intel Iris Xe integrated graphics and 32 GB or more RAM. These are the creator's target specifications. |
+| Engine | Godot 4.8 Stable with typed GDScript and the existing Jolt Physics configuration. Keep default gravity (9.8 m/s²) and the 60 Hz physics tick. |
+| Rendering | Keep Mobile with Direct3D 12 on Windows. Begin windowed at 1280 × 720. Aim for a stable 60 FPS where practical. Test Compatibility if Mobile has issues on the target device. |
+| Scaling | Measure first. If GPU time is high, compare shadow cost and lower 3D resolution before increasing scene detail. No quality menu in this prototype. |
+| Structure | Run the test room directly. Keep materials and primitive geometry local to the scene. Add shared assets and folders when needed. |
+| Controls | Hold Shift to sprint. Esc releases the cursor and left-click recaptures it. Suspend movement input while the cursor is free. |
+| Budget | $0. Use built-in features and original or appropriately licensed assets. |
+
+No creator decision blocks Task 001. Review the proposed visual direction and later milestones before station production.
