@@ -9,3 +9,11 @@ Use a simple room to judge scale and visibility. The grey floor, pale walls, mut
 Contrast a cold, rain-dark forecourt with a slightly warmer fluorescent interior. Let practical lighting guide attention. Use wear, damp surfaces and signs of interrupted routines to suggest who was here. Keep routes and useful objects legible in shadow.
 
 Check the scene at 720p on Iris Xe before adding expensive effects. Prefer a few purposeful lights, simple materials and limited overlapping shadows.
+
+## Proposed asset workflow
+
+1. Block out reusable wall, door, floor and fixture modules at believable scale. Agree on dimensions and a small set of materials before adding detail.
+2. Make original models or select realistically proportioned, licensed pre-built assets. Use Blender when modeling or cleanup is needed, and prefer GLB/glTF for exchange.
+3. Check scale, pivots, consistent materials, mesh complexity, texture size and collision shapes in Godot. Reuse modules and verify the result on Iris Xe.
+4. Where supported, use AI-generated raster images for suitable textures, decals, signs, packaging or UI. Keep imagery consistent with the realistic setting and check terms before use.
+5. Record asset origin, rights and modification details before inclusion. Use free tools and assets with verifiable sources and avoid unauthorized dependencies. Follow the [asset records](ASSET_LICENSES.md).

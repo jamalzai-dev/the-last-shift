@@ -10,4 +10,6 @@ The prototype opens directly into first person with the cursor captured. There i
 | Esc or loss of application focus | Release the cursor, stop looking and ease to a halt |
 | Left-click in the game | Capture the cursor and resume control |
 
-Releasing the cursor leaves physics running. The camera has no head bob, roll or sprint FOV effect. Tune comfort in the [player Inspector](ARCHITECTURE.md). For future UI, favor readable text at 720p and short prompts only where an action is available.
+Releasing the cursor leaves physics running. Walking and sprinting have distinct step rhythms, strafing adds a slight lean, and sprinting widens the FOV. The view settles when movement stops. The player Inspector lets the creator disable camera motion and sprint FOV independently. See the [tuning defaults](ARCHITECTURE.md).
+
+For future UI, favor a polished, legible presentation at 720p and short prompts where an action is available. Offer camera comfort settings alongside sensitivity and FOV when a settings screen is built.

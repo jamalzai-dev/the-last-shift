@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Task 002
+
+- Added subtle grounded head bob, strafe lean and a smooth sprint FOV transition to the player.
+- Added Inspector controls for camera comfort and independently disabling sprint FOV.
+- Saved the Task 001 checkpoint locally and documented regression testing, graphical benchmarking and the proposed horror and asset workflow.
+
 ## Unreleased · Task 001
 
 - Added a reusable first-person player with adjustable walking, sprinting, mouse sensitivity and field of view.

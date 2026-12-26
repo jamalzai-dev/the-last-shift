@@ -6,6 +6,8 @@ The player works an overnight shift alone at an isolated roadside gas station du
 
 Aim for 15–20 minutes of first-person psychological horror. Environmental storytelling and scripted events carry the experience. Keep the scope small enough to polish on a $0 budget. Exclude combat, multiplayer, complex inventory and advanced enemy AI.
 
-## Task 001
+Build terror through isolation, uncertainty and vulnerability. Give the shift tangible responsibilities and let escalating threats disrupt them. Use deliberate horror events with setup and consequence. Reserve jump scares for moments that earn them. Use realistic environments, controlled lighting and spatial audio to let players notice and interpret changes.
 
-The test room establishes human scale, movement and collision. The station layout, story events, interactions, rain and audio remain future work.
+## Current prototype
+
+The test room establishes human scale, movement, collision and camera comfort. The station layout, story events, interactions, rain and audio remain future work.

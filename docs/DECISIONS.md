@@ -11,3 +11,7 @@
 | Budget | $0. Use built-in features and original or appropriately licensed assets. |
 
 No creator decision blocks Task 001. Review the proposed visual direction and later milestones before station production.
+
+## Task 002
+
+Keep camera bob and lean on a presentation pivot. Let the player disable that motion independently of sprint FOV. Retain the room lighting and project graphics settings for a matched before-and-after comparison. The local Task 001 checkpoint is `c7ac555`. See the [benchmark procedure](PERFORMANCE.md).
