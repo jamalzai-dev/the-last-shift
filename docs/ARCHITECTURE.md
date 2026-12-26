@@ -28,3 +28,20 @@ Open the player scene and select **Player**. In the Inspector, **Movement** sets
 Disable **Camera Motion Enabled** or set **Camera Motion Intensity** to 0 for a neutral offset and roll. Set **Sprint FOV Increase** to 0 to keep the base FOV. The two controls are independent.
 
 The physical W, A, S, D and Shift keys map to `move_forward`, `move_left`, `move_back`, `move_right` and `sprint` in **Project Settings → Input Map**.
+
+## Interaction
+
+`Player/Head/CameraEffects/Camera3D/PlayerInteractor` is a RayCast3D pointing down the camera’s local −Z axis. The player scene connects its `prompt_changed` signal to the sibling of Head, `Player/GameplayHUD`. The player controller continues to own movement and aiming.
+
+- **Collision**. Keep solid world geometry, blocking objects and interactive bodies on physics layer 1. The ray uses mask 1, excludes the player and accepts only the first body hit. This includes walls and disabled props. Areas are ignored.
+- **Targeting**. Set **Interaction Distance** on PlayerInteractor, initially 2 m. Automatic ray updates are off because the script calls `force_raycast_update()` once per active physics tick after player movement. Capture, focus, the active camera and **Gameplay Input Enabled** gate targeting.
+- **Activation**. The physical E key maps to `interact`. A non-repeating press records the current component. The next physics hit must still resolve to that component within range. The component checks eligibility again and emits `interacted(player)` on success.
+- **Presentation**. The HUD receives the current name and action only when they change. Empty text dismisses the prompt. The prop handles its own response independently.
+
+### Reuse on a prop
+
+1. Put a mesh or an instanced GLB under a local prop root. Give it a physics body with a simple collision shape.
+2. Add a Node named `Interactable` as a child of the body or a shared prop ancestor. Attach `scripts/interaction/interactable.gd`. The nearest component on the hit branch wins.
+3. Set **Display Name**, **Action Text** and **Enabled**. Connect `interacted` to the prop response. For additional conditions, extend `Interactable` and include `super.can_interact(player)` in the eligibility check.
+
+The sample `scenes/props/test_controls.tscn` contains two independent StaticBody3D nodes with components. Their signals call `scripts/props/test_controls.gd`. The room supplies the west light and diffuser references. The button changes an existing material override and cap position. Replace the primitive visuals later while retaining the local collision and signal setup.

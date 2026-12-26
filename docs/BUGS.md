@@ -1,5 +1,11 @@
 # Bugs
 
-The Task 002 automated checks found no open parser, resource, startup or collision defects. Desktop input, camera comfort and rendered lighting remain on the [manual checklist](PROGRESS.md). See the [performance procedure](PERFORMANCE.md) for graphical measurements.
+## Intermittent mouse look
+
+The creator reports that camera movement now works on both the laptop touchpad and touchscreen. The earlier intermittent issue is no longer reproducible. The root cause remains unconfirmed.
+
+## Jolt job warning during automated tests
+
+Some accelerated Task 003 headless movement runs reported that Jolt exceeded its job capacity. All assertions passed. The creator reported no corresponding problem during the normal Task 003 playtest.
 
 When reporting an issue, include the Godot version, renderer, hardware, steps to reproduce, expected and actual behavior, and any debugger output. Record the fix and retest result before closing it.

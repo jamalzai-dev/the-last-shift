@@ -1,15 +1,21 @@
 # UI and controls
 
-The prototype opens directly into first person with the cursor captured. There is no HUD, menu, crosshair or interaction prompt.
+The prototype opens directly into first person with the cursor captured. A small center dot becomes brighter over a valid target. The contextual prompt appears near the lower center.
 
 | Input | Expected response |
 | --- | --- |
 | W / A / S / D | Walk forward, left, backward or right relative to body facing |
 | Hold Shift while moving | Sprint until released |
 | Mouse | Turn and look up or down |
+| E | Activate the targeted object once per press |
 | Esc or loss of application focus | Release the cursor, stop looking and ease to a halt |
 | Left-click in the game | Capture the cursor and resume control |
 
 Releasing the cursor leaves physics running. Walking and sprinting have distinct step rhythms, strafing adds a slight lean, and sprinting widens the FOV. The view settles when movement stops. The player Inspector lets the creator disable camera motion and sprint FOV independently. See the [tuning defaults](ARCHITECTURE.md).
 
-For future UI, favor a polished, legible presentation at 720p and short prompts where an action is available. Offer camera comfort settings alongside sensitivity and FOV when a settings screen is built.
+## Gameplay HUD
+
+- `scenes/ui/gameplay_hud.tscn` uses a CanvasLayer with anchored controls. Every Control ignores pointer input. The 4 px dot at 720p has Inspector settings for visibility and idle opacity (55% by default, rising to 95% on focus).
+- The prompt sits at 79% of screen height. The uppercase object name uses muted `#A0A5A3` at 13 px. The action uses off-white `#E8E6DF` at 19 px beside a 26 px outlined E keycap. Sizes refer to 1280 × 720.
+- A reversible 150 ms fade eases short misses at target edges. Switching directly between targets replaces the text immediately. The HUD processes animation only during fades.
+- The shared `scenes/ui/gameplay_theme.tres` temporarily uses installed Segoe UI, then Arial and Godot’s fallback. Future screens can reuse the theme. Update the keycap alongside the binding if input remapping is introduced.

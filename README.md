@@ -1,6 +1,6 @@
 # The Last Shift
 
-A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station. The current build is a silent prototype for movement and camera comfort in a 10 × 8 × 3 m test room.
+A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station. The current prototype tests movement, camera comfort and two interactive wall controls in a 10 × 8 × 3 m room.
 
 ## Run the prototype
 
@@ -10,7 +10,18 @@ A first-person psychological horror game about a rainy overnight shift at an iso
 
 The Windows editor on the development PC is `D:\Softwares\godot\Godot_v4.8-stable_win64.exe`. No plugins are needed.
 
-## Manual playtest for Task 002
+## Manual playtest for Task 003
+
+1. Press **F5**. From spawn, walk straight between the counter and crate until you are about 1.5 m from the far wall. Aim the dot slightly down at the left switch.
+2. Look for **ELECTRICAL SWITCH** above **E  Toggle light**. Hold **E** for two seconds. The rocker, green indicator and left ceiling light should change once. The right light stays on. Release E and press again to restore the light.
+3. Aim at the red button to the right. Check **TEST BUTTON** above **E  Press button**. Press E twice, releasing between presses. The indicator should go from amber to green and back, and the cap should move.
+4. Aim between the controls and step back beyond 2 m. At each point check the prompt fades away and E has no effect. Move closer and sweep the dot between the controls to check for stale text or flicker.
+5. Aim at a control, press **Esc**, then E. Left-click to resume. Repeat after switching away with **Alt+Tab** and back. Check that E works only with the game focused and the cursor captured.
+6. Try looking around with the touchpad and touchscreen. Check HUD readability at 1280 × 720, 1920 × 1080 and a narrower window. Watch FPS and frame pacing while moving and toggling the light. Stop with **F8**.
+
+Record results in [Progress](docs/PROGRESS.md) and any reproducible issues in [Bugs](docs/BUGS.md).
+
+## Movement regression checks
 
 | Step | What to check |
 | --- | --- |

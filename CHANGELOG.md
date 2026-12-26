@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Task 003
+
+- Added a reusable interaction component and a 2 m camera ray with first-hit blocking, focus checks and single-press E activation.
+- Added a center dot and fading contextual prompt with a shared theme.
+- Added temporary wall controls for the west ceiling light and a two-state indicator.
+- Recorded creator playtesting of Tasks 001 and 002 at 60 FPS and verified the installed Blender version.
+
 ## Unreleased · Task 002
 
 - Added subtle grounded head bob, strafe lean and a smooth sprint FOV transition to the player.

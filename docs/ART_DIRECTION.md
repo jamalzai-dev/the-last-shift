@@ -12,6 +12,8 @@ Check the scene at 720p on Iris Xe before adding expensive effects. Prefer a few
 
 ## Proposed asset workflow
 
+The creator reported Blender installed. Verified Blender 5.3.1 with `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe --version`. The test controls use Godot primitives. Future production models can use the [local prop setup](ARCHITECTURE.md).
+
 1. Block out reusable wall, door, floor and fixture modules at believable scale. Agree on dimensions and a small set of materials before adding detail.
 2. Make original models or select realistically proportioned, licensed pre-built assets. Use Blender when modeling or cleanup is needed, and prefer GLB/glTF for exchange.
 3. Check scale, pivots, consistent materials, mesh complexity, texture size and collision shapes in Godot. Reuse modules and verify the result on Iris Xe.

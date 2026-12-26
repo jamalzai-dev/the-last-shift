@@ -2,10 +2,11 @@
 
 ## Repeat the comparison
 
-1. Run on the same Windows 11 machine for both builds. Use the saved Task 001 checkpoint `c7ac555` in a separate folder and the Task 002 project in its working folder. A separate worktree leaves the current project files in place. Run this from the project directory with a new destination.
+1. Run on the same Windows 11 machine for both builds. The Task 001 and Task 002 checkpoints are `c7ac555` and `32335b5`. To repeat the original comparison, create separate worktrees from the project directory using new destination folders.
 
    ```powershell
    & 'C:\Program Files\Git\cmd\git.exe' worktree add --detach '../the-last-shift-task001' c7ac555
+   & 'C:\Program Files\Git\cmd\git.exe' worktree add --detach '../the-last-shift-task002' 32335b5
    ```
 
 2. Open only the build under test in Godot 4.8 Stable. Use F5 in a floating game window at 1280 × 720 and confirm that both runs use Mobile, Direct3D 12 and the same VSync, Windows power mode, screen refresh rate and editor settings. Keep other GPU-heavy work closed. Record the active adapter and driver.

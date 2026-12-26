@@ -23,11 +23,20 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 - [x] Updated the horror direction and proposed asset workflow. Added the [performance test procedure](PERFORMANCE.md).
 - [x] Ran matched 60-second idle and moving graphical samples on Iris Xe at 1280 × 720. Both builds averaged about 60 FPS with VSync. Recorded frame intervals and CPU/GPU render timings in the [benchmark results](PERFORMANCE.md).
 
-## Desktop acceptance
+## Tasks 001 and 002 · Creator playtest
 
-- [ ] Open the project in the Windows editor and run with F5.
-- [ ] Check physical keyboard and mouse input, focus changes and collisions in play.
-- [ ] Assess camera comfort, including the motion and FOV controls.
-- [ ] Inspect visibility and shadows, and observe visible stutter while playing.
+- [x] The creator reported successful playtests at 60 FPS. Movement, acceleration, sprinting, collision, head bob, sway, FOV and motion accessibility felt good. The creator confirmed camera movement on the touchpad and touchscreen. The earlier intermittent look issue has stopped reproducing. Its cause remains unknown.
+
+## Task 003 · Implementation and automated checks
+
+- [x] Saved Task 002 as local checkpoint `32335b5`. Verified Godot 4.8 Stable and Blender 5.3.1.
+- [x] Added reusable E interaction, a 2 m camera ray, contextual HUD and two temporary test controls.
+- [x] A clean import, script checks and 120-frame startup passed. The temporary suites passed 68 movement and 30 interaction checks at each fixed rate of 60 and 120 FPS. The interaction suite also passed in a fresh copy.
+- [x] Tested the physical key mapping with synthetic input, held-key suppression, range, first-hit blocking, focus and capture gates, disabled and removed targets, both control responses, HUD state and pointer pass-through configuration. Tests simulated OS mouse capture and window focus.
+- [x] Checked graphical captures and HUD bounds at 1280 × 720, 1920 × 1080 and 1024 × 768 on Mobile / Direct3D 12. See [Bugs](BUGS.md) for the intermittent Jolt warning during accelerated headless tests.
+
+## Task 003 · Creator verification
+
+- [x] The creator passed all 13 manual acceptance tests and reported 60 FPS with no bugs or additional observations. The interaction system, HUD, switch, button, movement, camera and collision worked as expected.
 
 Follow the [playtest steps](../README.md). Record the machine, outcome and any issues before marking these complete.
