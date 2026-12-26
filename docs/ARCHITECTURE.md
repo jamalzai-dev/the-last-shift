@@ -1,8 +1,8 @@
 # Architecture
 
-## Gas station · Task 006
+## Gas station · Tasks 006–007
 
-[GasStation](../scenes/levels/gas_station.tscn) owns WorldEnvironment, one unchanged Player and six [section scenes](../scenes/levels/station/). All sections use station coordinates in metres. The tile surface is Y = 0. The front faces +Z. The player starts at (4.83, 0.02, −1.65) behind checkout.
+[GasStation](../scenes/levels/gas_station.tscn) is the F5 entry point. It owns WorldEnvironment, one unchanged Player and nine [section scenes](../scenes/levels/station/). All sections use station coordinates in metres. The tile surface is Y = 0. The front faces +Z. The player starts at (4.83, 0.02, −1.65) behind checkout.
 
 | Section | Interior or footprint | Contents |
 | --- | --- | --- |
@@ -12,6 +12,11 @@
 | Utility | 3 × 4 × 3 m | Switch and cabinet centered 1.51 m above floor |
 | Forecourt | 18 × 15 m | Paving includes the 1.9 m apron, Canopy has two raised 1.18 × 3.65 m pump sites, Boundary closes the sides and road edge |
 | Roadside | Beyond the playable area | Road, ground, poles and one static treeline mesh |
+| Retail | Three runs of 3, 3 and 2 bays | Four clear passages from west to east measure 1.21, 1.17, 1.19 and 1.33 m. The shortened east run keeps the view to EXIT open. |
+| Workstation | Y = 1.075 m on the mats | Stable paths `Workstation/Register` and `Workstation/Telephone` are static bodies. Receipts, clipboard and pencil are visual details. |
+| Dispensers | X ±3.53, Y 0.196, Z 14.135 m | WestPump and EastPump face the center lane. The canopy lights include prop layer 1. |
+
+[Gondolas](../scenes/props/gondola.tscn) have one collider each. [Stock placement](../scripts/props/stock_shelves.gd) reads four shared package meshes on startup, uses an Inspector layout number and emits 29 MultiMesh batches across eight bays. Stock appears at run time. Price text culls at 3.5 m. Packages have no individual scripts, shadows, physics or interaction. The cooler uses five front glass panes, emissive strips and no added lights.
 
 The two rear rooms open independently off the shop. [StationDoor](../scenes/props/station_door.tscn) inherits the interactive door, fits the threshold to the wall and adds stops and a kick plate. An optional display name identifies the leaf in the existing HUD. The door probe and movement code are unchanged. Static boxes handle contact and block the interaction ray on layer 1.
 

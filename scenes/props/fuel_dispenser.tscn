@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/modern-fuel-pump.glb" id="Model"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/pump_display.tscn" id="Display"]
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(1.248, 1.898, 0.556)
+
+[node name="FuelDispenser" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+position = Vector3(0, 0.9507, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.949, 0)
+shape = SubResource("Bounds")
+
+[node name="Front" parent="." instance=ExtResource("Display")]
+
+[node name="Back" parent="." instance=ExtResource("Display")]
+rotation = Vector3(0, 3.14159265, 0)

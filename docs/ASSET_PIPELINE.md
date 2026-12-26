@@ -1,5 +1,20 @@
 # Blender to Godot
 
+## Task 007 asset preparation
+
+The [source record](ASSET_LICENSES.md) lists sizes and creators. Measurements are local width × height × depth in metres after placement scaling. Counts exclude wrapper details. The triangle counts cover one complete instance at full runtime detail.
+
+| Model | Dimensions | Triangles / materials | Preparation |
+| --- | --- | ---: | --- |
+| Register | 0.600 × 0.621 × 0.441 | 9,927 / 2 | Closed the separate drawer, packed both 2K PBR sets, centered on the till mat. |
+| Food | Carton height 0.238, cans 0.119 and 0.148, tin 0.027 | 1,216 / 1 | Kept separate package meshes with shared 1K color, normal and ARM maps. |
+| Gondola | 1.300 × 1.800 × 0.982 | 720 / 1 | Removed built-in block stock, merged frame parts and converted millimetres to Y-up metres. Uses muted vertex colors and a rough metal finish without UV maps. |
+| Cooler | 3.750 × 2.100 × 1.014 | 26,748 / 3 | Decoded Meshopt geometry, expanded quantized attributes and transcoded KTX2 to PNG. Color is 1216 × 736, data maps 608 × 368. Replaced transmission with single-sided alpha glass and reduced LED emission. |
+| Phone | 0.256 × 0.168 × 0.218 | 19,174 / 1 | Original 2K PBR GLB at 0.135 scale with rubber base. |
+| Dispenser | 1.248 × 1.898 × 0.555 | 19,486 / 1 | Original 2K PBR GLB on each island. Static readouts on both faces, with the modeled service side toward the driving lane. |
+
+The local [packer](../tools/blender/pack_shelf.py) accepts `-- CashRegister_01` and `-- long_life_food`. Reviewed [stock index data](../art_source/original/stock_indices.json) keeps the original UVs, normals and positions. Meshoptimizer 1.1.1 reduced the three tin meshes using UV weights 0.12, relative error limit 0.013 and a 240-triangle target. The four meshes now use 116, 490, 370 and 240 triangles. Locally cached Meshoptimizer and Three.js 0.187.0 Basis transcoder were used offline for conversion only. No runtime dependency or Blender re-export is needed.
+
 ## Station acquisition and materials
 
 1. Check existing sources first. For common assets, verify the official item, creator and redistribution terms. Use the project User-Agent `The Last Shift/0.006 (Godot project; asset verification)` with Poly Haven's info and files endpoints. Select the exact variants from the official manifests. Use ambientCG's assets API with downloads included. Save only missing files under `art_source/third_party/<id>/`. Keep [provenance](../art_source/third_party/task006.json) with the originals.
@@ -12,7 +27,7 @@
 - Use an original model for a distinctive silhouette or a future moving part. For a common fixture, verify the creator, official source, file sizes, license and redistribution terms before downloading. Record each asset in [Asset licenses](ASSET_LICENSES.md).
 - Keep editable sources in `art_source/original/` and verified downloads in `art_source/third_party/`. The `.gdignore` files in `art_source/` and `tools/` exclude source files and automation from Godot’s resource scan. Exclude these paths from any future custom export filters that package raw files.
 - Use `assets/models/` for runtime GLBs and their tracked `.import` settings. Godot 4.8’s embedded image handling mode 2 keeps the textures compressed inside the imported resource. Put reusable Godot materials in `assets/materials/` and reserve `assets/textures/` for shared external maps.
-- Use metric Blender geometry, unit scale, Z up and front toward −Y on the cabinet. Export Y up to Godot, where the cabinet faces +Z. The main scene remains the gameplay test room.
+- Use metric Blender geometry, unit scale, Z up and front toward −Y on the cabinet. Export Y up to Godot, where the cabinet faces +Z. The gas station is the main scene.
 
 ## Model review
 
@@ -30,7 +45,7 @@
 
 1. Run the [Blender commands](../tools/blender/README.md). Use a new staging directory to review generated revisions. Check the editable source, then read the exported GLB back into Blender. Include clean normals, valid UVs and only exportable PBR inputs.
 2. Import the project in Godot 4.8 Stable. Keep model instances under their local StaticBody3D wrappers in `scenes/props/`. Use the wrapper for placement, simplified collision and any future interaction components. Changes inside imported nodes may be lost on reimport.
-3. Open [asset_showcase.tscn](../scenes/levels/asset_showcase.tscn) and press **F6**. Walk toward the cabinet on the left and around the rack on the right. Inspect the seam, hardware, wood grain, metal reflections, collision and floor contact. Aim at the wall switch left of the cabinet and press **E** to toggle both inspection lights. Press **F** to compare flashlight response. Use **F8** to stop and **F5** to run the gameplay test room.
+3. Open [asset_showcase.tscn](../scenes/levels/asset_showcase.tscn) and press **F6**. Walk toward the cabinet on the left and around the rack on the right. Inspect the seam, hardware, wood grain, metal reflections, collision and floor contact. Aim at the wall switch left of the cabinet and press **E** to toggle both inspection lights. Press **F** to compare flashlight response. Use **F8** to stop and **F5** to run the station.
 4. Measure graphical frame intervals and viewport GPU time in matched views. Record the hardware, resolution, sample length and lighting in [Performance](PERFORMANCE.md). Keep creator acceptance in [Progress](PROGRESS.md).
 
 ## Codex skill

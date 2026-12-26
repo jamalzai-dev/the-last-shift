@@ -1,5 +1,22 @@
 # Asset licenses
 
+## Task 007 furnishings
+
+All six assets are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Their publishers permit commercial game use, modification and redistribution without required credit. The [file manifest](../art_source/third_party/task007.json) records the selected official URLs, sizes and hashes. No purchase, training or AI generation was involved in preparing these files.
+
+| Source and creator | Original format | Source bytes | Runtime GLB under `assets/models/` | GLB bytes |
+| --- | --- | ---: | --- | ---: |
+| [Cash Register 01](https://polyhaven.com/a/CashRegister_01) · Joe Seabuhr | glTF + bin + 6 JPEGs | 2,362,607 | CashRegister_01 | 2,360,660 |
+| [Long Life Food](https://polyhaven.com/a/long_life_food) · Mia Pecina Zorko | glTF + bin + 3 JPEGs | 2,031,907 | long_life_food | 2,008,444 |
+| [Gondola shelf](https://kernelcad.com/catalog/retail-store/gondola-shelf/) · kernelCAD | GLB | 357,512 | gondola | 80,912 |
+| [Glass Door Fridge Row](https://tevy.dev/models/glass-door-fridge-row) · tevy | LOD0 GLB | 593,900 | drinks_fridge | 1,899,688 |
+| [Office Desk Phone](https://mint.gg/free-3d-models/office-desk-phone) · Mint | GLB | 1,344,776 | office-desk-phone | 1,344,776 |
+| [Modern Fuel Pump](https://mint.gg/free-3d-models/modern-fuel-pump) · Mint | GLB | 1,469,728 | modern-fuel-pump | 1,469,728 |
+
+The [Poly Haven license](https://polyhaven.com/license) covers the first two. The other publishers state CC0 on each listing. All 13 Poly Haven files matched official sizes and MD5 values. The tevy SHA-256 and kernelCAD download path hash matched. Mint provided rounded sizes, so its SHA-256 values are local records. The unchanged Mint GLBs serve as their own originals. Other originals live under `art_source/third_party/` by ID or publisher. See [preparation notes](ASSET_PIPELINE.md).
+
+**Unavailable downloads.** Innerscene lists [telephone](https://www.innerscene.com/tools/library/3d-parts/corded-landline-telephone-2ee93bae), [cooler](https://www.innerscene.com/tools/library/3d-parts/double-glass-door-beverage-cooler-d8290fa0), [gondola](https://www.innerscene.com/tools/library/3d-parts/aisle-retail-gondola-a38545f7) and [pump](https://www.innerscene.com/tools/library/3d-parts/fuel-dispenser-multi-product-4-nozzles-each-side-30d1405a) as original CC0 GLBs under its [library terms](https://www.innerscene.com/tools/library/terms). Downloads returned bulk-download warning models with mismatched sizes and hashes. No Innerscene model was retained. The placards, paper props, NORTHLINE lettering and display panels are original station details.
+
 ## Task 006 station
 
 All four third-party assets use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/) permit modification, commercial use and redistribution including raw assets. These credits are voluntary. The ambientCG pages credit the collection, operated by [Lennart Demes](https://docs.ambientcg.com/legal/), without separate artist bylines.

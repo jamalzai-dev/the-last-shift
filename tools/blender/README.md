@@ -13,6 +13,6 @@ $revision = Join-Path $env:TEMP ('Cabinet review ' + [guid]::NewGuid())
 ```
 
 - The cabinet generator uses millimetres for fabrication details and stores metres in Blender. The default output root is the project. It refuses existing source or runtime files. Use a fresh review folder for every revision. Compare both staged files before deliberately promoting them. Preserve hand edits separately.
-- The packer defaults to the shelf. Pass `-- cardboard_box_01` for the carton. It packs the verified 1K files into a single GLB and refuses to replace a different file.
-- The validator reads all three shipped GLBs by default or specific GLB paths after `--`. It checks mesh data, normals, UVs, embedded resources, image dimensions and model-specific metric and triangle budgets. A failed command exits nonzero. Review warnings and run the [Godot checks](../../docs/ASSET_PIPELINE.md) after material changes.
+- The packer defaults to the shelf. Other arguments after `--` are `cardboard_box_01`, `CashRegister_01` and `long_life_food`. It refuses to replace a different file. The register uses 2K, the other models use 1K.
+- The validator defaults to the cabinet, shelf and carton. Supply specific textured GLB paths after `--` to check additional models. It checks mesh data, normals, UVs, embedded resources, image dimensions and configured budgets. Use the [Godot checks](../../docs/ASSET_PIPELINE.md) for vertex-colored and untextured surfaces.
 - Query the installed exporter before using a new option with `& $blender -b --factory-startup --python-exit-code 1 --python-expr "import bpy; print(list(bpy.ops.export_scene.gltf.get_rna_type().properties.keys()))"`.

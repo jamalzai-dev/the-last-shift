@@ -328,7 +328,7 @@ layers = 16
 pixel_size = 0.0057
 double_sided = false
 modulate = Color(0.96, 0.98, 0.94, 1)
-text = "N O R T H L I N E"
+text = "NORTHLINE"
 font_size = 96
 outline_size = 0
 
@@ -338,7 +338,7 @@ layers = 16
 pixel_size = 0.0031
 double_sided = false
 modulate = Color(0.96, 0.98, 0.94, 1)
-text = "24   HOURS"
+text = "OPEN   24 H"
 font_size = 96
 outline_size = 0
 
@@ -348,7 +348,7 @@ layers = 16
 pixel_size = 0.0031
 double_sided = false
 modulate = Color(0.96, 0.98, 0.94, 1)
-text = "M A R K E T"
+text = "FOOD   MART"
 font_size = 96
 outline_size = 0
 

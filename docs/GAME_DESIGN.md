@@ -10,4 +10,4 @@ Build terror through isolation, uncertainty and vulnerability. Give the shift ta
 
 ## Current prototype
 
-The F6 station starts behind checkout. The counter overlooks the entrance and two pump sites. Checking either rear room takes the attendant out of sight of the forecourt. Both rooms have local lighting and a physical door. The store remains open for shelf and refrigerator layout tests. Shift activities, story events, rain and audio remain future work. F5 retains the movement and interaction test room.
+F5 starts behind checkout with the telephone and till within reach. Three stocked runs and a drinks cooler create short sightlines while the window still overlooks the two pumps. Both rear rooms have a physical door and local lighting. The new merchandise, phone and equipment are static. Shift activities, story events, rain and audio remain future work.

@@ -1,0 +1,174 @@
+{
+  "license": "CC0-1.0",
+  "assets": {
+    "CashRegister_01": {
+      "creator": "Joe Seabuhr",
+      "source": "https://polyhaven.com/a/CashRegister_01",
+      "manifest": "https://api.polyhaven.com/files/CashRegister_01",
+      "files": {
+        "textures/CashRegister_01_glass_arm_2k.jpg": {
+          "size": 202947,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/CashRegister_01/CashRegister_01_glass_arm_2k.jpg",
+          "md5": "00d52b0709445dad680b9568731a4075"
+        },
+        "CashRegister_01.bin": {
+          "size": 356396,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/CashRegister_01/CashRegister_01.bin",
+          "md5": "49c3cfeaf3b53d89cadab7875ffbd28a"
+        },
+        "textures/CashRegister_01_diff_2k.jpg": {
+          "size": 400846,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/CashRegister_01/CashRegister_01_diff_2k.jpg",
+          "md5": "8171ef1f26724ab891ffce1894d50283"
+        },
+        "textures/CashRegister_01_nor_gl_2k.jpg": {
+          "size": 414931,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/CashRegister_01/CashRegister_01_nor_gl_2k.jpg",
+          "md5": "917ba485b1629cd64478f955bcce9375"
+        },
+        "textures/CashRegister_01_arm_2k.jpg": {
+          "size": 626244,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/CashRegister_01/CashRegister_01_arm_2k.jpg",
+          "md5": "5d0feba6337dc463633d9ccd2c3c344d"
+        },
+        "textures/CashRegister_01_glass_nor_gl_2k.jpg": {
+          "size": 66229,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/CashRegister_01/CashRegister_01_glass_nor_gl_2k.jpg",
+          "md5": "88c76297e561700f3a87fb7eb12438e7"
+        },
+        "textures/CashRegister_01_glass_diff_2k.jpg": {
+          "size": 288714,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/CashRegister_01/CashRegister_01_glass_diff_2k.jpg",
+          "md5": "d79f87843aad7ce79c0dbf6162d448ea"
+        },
+        "CashRegister_01_2k.gltf": {
+          "size": 6300,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/CashRegister_01/CashRegister_01_2k.gltf",
+          "md5": "bf674ab218a199becaec24283992bdb1"
+        }
+      },
+      "runtime": {
+        "file": "assets/models/CashRegister_01.glb",
+        "size": 2360660,
+        "triangles": 9927,
+        "materials": 2
+      }
+    },
+    "long_life_food": {
+      "creator": "Mia Pecina Zorko",
+      "source": "https://polyhaven.com/a/long_life_food",
+      "manifest": "https://api.polyhaven.com/files/long_life_food",
+      "files": {
+        "textures/long_life_food_nor_gl_1k.jpg": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/long_life_food/long_life_food_nor_gl_1k.jpg",
+          "md5": "230043dc547be2c3be0d7895f317d36e",
+          "size": 296773
+        },
+        "textures/long_life_food_diff_1k.jpg": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/long_life_food/long_life_food_diff_1k.jpg",
+          "md5": "572a480d7cf1b01e99c7b98dd21969dd",
+          "size": 715844
+        },
+        "textures/long_life_food_arm_1k.jpg": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/long_life_food/long_life_food_arm_1k.jpg",
+          "md5": "417d9dc995b0aa98d18d8ff742a3ee6f",
+          "size": 853256
+        },
+        "long_life_food.bin": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/long_life_food/long_life_food.bin",
+          "md5": "c2920566fe14cea54121ba23450af26b",
+          "size": 158640
+        },
+        "long_life_food_1k.gltf": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/long_life_food/long_life_food_1k.gltf",
+          "md5": "fbdae30e5d57523abf1582a9c794ee79",
+          "size": 7394
+        }
+      },
+      "runtime": {
+        "file": "assets/models/long_life_food.glb",
+        "size": 2008444,
+        "triangles": 1216,
+        "materials": 1
+      }
+    },
+    "gondola": {
+      "creator": "kernelCAD",
+      "source": "https://kernelcad.com/catalog/retail-store/gondola-shelf/",
+      "file": "art_source/third_party/kernelcad/gondola-shelf.glb",
+      "url": "https://mesh.kernelcad.com/catalog-downloads/e53fcd3c9140632400e3b502f66c66524a7a8122abbd2cf319ba97ac348f483b/retail-store/gondola-shelf/gondola-shelf.glb",
+      "size": 357512,
+      "sha256": "e53fcd3c9140632400e3b502f66c66524a7a8122abbd2cf319ba97ac348f483b",
+      "runtime": {
+        "file": "assets/models/gondola.glb",
+        "size": 80912,
+        "triangles": 720,
+        "materials": 1
+      }
+    },
+    "drinks_fridge": {
+      "creator": "tevy",
+      "source": "https://tevy.dev/models/glass-door-fridge-row",
+      "file": "art_source/third_party/tevy/glass-door-fridge-row.glb",
+      "url": "https://tevy.dev/models/glass-door-fridge-row/v1/lod0.glb",
+      "size": 593900,
+      "sha256": "04857f55ff84366eb6c3ea21cf4ddbd956e364f17a1615183331833e26abbab9",
+      "runtime": {
+        "file": "assets/models/drinks_fridge.glb",
+        "size": 1899688,
+        "triangles": 26748,
+        "materials": 3
+      }
+    },
+    "modern-fuel-pump": {
+      "creator": "Mint",
+      "source": "https://mint.gg/free-3d-models/modern-fuel-pump",
+      "file": "assets/models/modern-fuel-pump.glb",
+      "url": "https://mint.gg/free-3d-models/download/modern-fuel-pump.glb",
+      "size": 1469728,
+      "local_sha256": "fc0617989d38458220b414d6606cbea9b19709bf613a22eb6b59c69491838140",
+      "runtime": {
+        "file": "assets/models/modern-fuel-pump.glb",
+        "size": 1469728,
+        "triangles": 19486,
+        "materials": 1
+      }
+    },
+    "office-desk-phone": {
+      "creator": "Mint",
+      "source": "https://mint.gg/free-3d-models/office-desk-phone",
+      "file": "assets/models/office-desk-phone.glb",
+      "url": "https://mint.gg/free-3d-models/download/office-desk-phone.glb",
+      "size": 1344776,
+      "local_sha256": "2d67e91dc84f3db0e5573028cfabe173f88f734ab29838c92b3dcdd42fe3af86",
+      "runtime": {
+        "file": "assets/models/office-desk-phone.glb",
+        "size": 1344776,
+        "triangles": 19174,
+        "materials": 1
+      }
+    }
+  },
+  "blocked_innerscene_listings": [
+    {
+      "source": "https://www.innerscene.com/tools/library/3d-parts/aisle-retail-gondola-a38545f7",
+      "size": 1606392,
+      "sha256": "7987f9eefd31dcf055f491563a1f372ff044681a22edaedef897f20f2f76cb91"
+    },
+    {
+      "source": "https://www.innerscene.com/tools/library/3d-parts/corded-landline-telephone-2ee93bae",
+      "size": 5416092,
+      "sha256": "7d7974fb3ebd7c4782c8a4c9ee2c7e79a36b2b2ea8225e283002329476d8f95b"
+    },
+    {
+      "source": "https://www.innerscene.com/tools/library/3d-parts/double-glass-door-beverage-cooler-d8290fa0",
+      "size": 5849680,
+      "sha256": "e9eca98bab80f124feebfee899a76c7a15c9d72c981619a4ff0e21cba5ca0116"
+    },
+    {
+      "source": "https://www.innerscene.com/tools/library/3d-parts/fuel-dispenser-multi-product-4-nozzles-each-side-30d1405a",
+      "size": 434424,
+      "sha256": "91de7eec18192b2122d9fb668a8c79204e61eba7f1806b583a59cb14fe73e07a"
+    }
+  ]
+}

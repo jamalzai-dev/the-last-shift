@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/CashRegister_01.glb" id="Model"]
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(0.601, 0.622, 0.441)
+
+[node name="CashRegister" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+position = Vector3(-0.075, -0.00218, -0.04685)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.311, 0)
+shape = SubResource("Bounds")
+
+[node name="CashRegister_01_body" parent="Model" index="0"]
+layers = 4
+
+[node name="CashRegister_011_drawer" parent="Model" index="1"]
+layers = 4
+
+[editable path="Model"]

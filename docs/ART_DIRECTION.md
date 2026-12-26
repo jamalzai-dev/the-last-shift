@@ -14,6 +14,10 @@ Contrast a cold, rain-dark forecourt with a slightly warmer fluorescent interior
 
 Check the scene at 720p on Iris Xe before adding expensive effects. Prefer a few purposeful lights, simple materials and limited overlapping shadows.
 
+## Furnishing · Task 007
+
+The mechanical till, desk phone, shift clipboard and printed specials suggest an older independent business. Use the teal fascia and warm price cards to organize the three runs. Keep the original night lighting and the checkout view to the pumps. The four repeated pantry packages and simplified pump and phone details are the main close-up limitations. See the [shelf and counter views](../reviews/task007/README.md).
+
 ## Production asset workflow
 
 Task 005 establishes a muted painted-metal enclosure with fine edge wear, a small hazard mark, a keyed latch and restrained surface variation. Evaluate new models against the shelf’s real scale and material response in the [showcase](ASSET_PIPELINE.md).

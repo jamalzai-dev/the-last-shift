@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/station/trim.tres" id="Trim"]
+[ext_resource type="Material" path="res://assets/materials/station/enamel.tres" id="Panel"]
+[ext_resource type="Material" path="res://assets/materials/station/red.tres" id="Red"]
+
+[sub_resource type="BoxMesh" id="Case"]
+material = ExtResource("Trim")
+size = Vector3(0.752, 0.435, 0.039)
+
+[sub_resource type="BoxMesh" id="Grade"]
+material = ExtResource("Panel")
+size = Vector3(0.75, 0.161, 0.04)
+
+[sub_resource type="BoxMesh" id="Line"]
+material = ExtResource("Red")
+size = Vector3(0.75, 0.015, 0.041)
+
+[node name="PumpDisplay" type="Node3D"]
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.61, 0.214)
+layers = 16
+mesh = SubResource("Case")
+
+[node name="Readout" type="Label3D" parent="."]
+position = Vector3(0, 1.61, 0.235)
+double_sided = false
+pixel_size = 0.00132
+modulate = Color(0.66, 0.91, 0.78, 1)
+text = "SALE        0.00\nLITRES      0.00"
+font_size = 64
+outline_size = 0
+
+[node name="Grade" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.029, 0.236)
+layers = 16
+mesh = SubResource("Grade")
+
+[node name="Stripe" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.948, 0.236)
+layers = 16
+mesh = SubResource("Line")
+
+[node name="Nameplate" type="Label3D" parent="."]
+position = Vector3(0, 1.029, 0.258)
+double_sided = false
+pixel_size = 0.001
+text = "NORTHLINE   /   95"
+font_size = 64
+outline_size = 0

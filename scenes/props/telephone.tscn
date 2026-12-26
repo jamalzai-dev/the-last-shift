@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/office-desk-phone.glb" id="Model"]
+
+[ext_resource type="Material" path="res://assets/materials/station/rubber.tres" id="Rubber"]
+
+[sub_resource type="BoxMesh" id="Foot"]
+material = ExtResource("Rubber")
+size = Vector3(0.17, 0.034, 0.135)
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(0.256, 0.168, 0.219)
+
+[node name="Telephone" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+position = Vector3(-0.00025, 0.083, 0.00015)
+scale = Vector3(0.135, 0.135, 0.135)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.084, 0)
+shape = SubResource("Bounds")
+
+[node name="Mesh" parent="Model" index="0"]
+layers = 4
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0.03, 0.017, 0.013)
+layers = 4
+mesh = SubResource("Foot")
+
+[editable path="Model"]

@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/register.tscn" id="register"]
+[ext_resource type="PackedScene" path="res://scenes/props/telephone.tscn" id="telephone"]
+[ext_resource type="Material" path="res://assets/materials/station/steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/materials/station/rubber.tres" id="rubber"]
+[ext_resource type="Material" path="res://assets/materials/station/paint.tres" id="paint"]
+[ext_resource type="Material" path="res://assets/materials/station/safety.tres" id="safety"]
+
+[sub_resource type="BoxMesh" id="Clipboard"]
+material = ExtResource("rubber")
+size = Vector3(0.264, 0.014, 0.35)
+
+[sub_resource type="BoxMesh" id="Instructions"]
+material = ExtResource("paint")
+size = Vector3(0.23, 0.002, 0.31)
+
+[sub_resource type="BoxMesh" id="BinderClip"]
+material = ExtResource("steel")
+size = Vector3(0.086, 0.008, 0.033)
+
+[sub_resource type="BoxMesh" id="Pencil"]
+material = ExtResource("safety")
+size = Vector3(0.009, 0.01, 0.177)
+
+[sub_resource type="BoxMesh" id="Eraser"]
+material = ExtResource("rubber")
+size = Vector3(0.011, 0.011, 0.018)
+
+[sub_resource type="BoxMesh" id="Slip0"]
+material = ExtResource("paint")
+size = Vector3(0.079, 0.002, 0.158)
+
+[sub_resource type="BoxMesh" id="Slip1"]
+material = ExtResource("paint")
+size = Vector3(0.079, 0.002, 0.158)
+
+[sub_resource type="BoxMesh" id="Slip2"]
+material = ExtResource("paint")
+size = Vector3(0.079, 0.002, 0.158)
+
+[node name="Workstation" type="Node3D"]
+
+[node name="Register" parent="." instance=ExtResource("register")]
+position = Vector3(3.34, 1.075, -1.43)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Telephone" parent="." instance=ExtResource("telephone")]
+position = Vector3(4.24, 1.075, 0.09)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Clipboard" type="MeshInstance3D" parent="."]
+position = Vector3(4.69, 1.082, 0.098)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("Clipboard")
+
+[node name="Instructions" type="MeshInstance3D" parent="."]
+position = Vector3(4.69, 1.09, 0.098)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("Instructions")
+
+[node name="BinderClip" type="MeshInstance3D" parent="."]
+position = Vector3(4.69, 1.094, 0.25)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("BinderClip")
+
+[node name="Heading" type="Label3D" parent="."]
+position = Vector3(4.69, 1.092, 0.198)
+rotation = Vector3(-1.5707963, 3.14159265, 0)
+layers = 4
+pixel_size = 0.000205
+double_sided = false
+modulate = Color(0.02, 0.08, 0.08, 1)
+text = "NORTHLINE   /   NIGHT SHIFT"
+font_size = 64
+outline_size = 0
+
+[node name="Notes" type="Label3D" parent="."]
+position = Vector3(4.69, 1.092, 0.077)
+rotation = Vector3(-1.5707963, 3.14159265, 0)
+layers = 4
+pixel_size = 0.000179
+double_sided = false
+modulate = Color(0.05, 0.08, 0.08, 1)
+text = "Check till float\n\nFace up shelves\n\nLog cooler temp.\n\nCount deliveries\n\nSign handover"
+font_size = 64
+outline_size = 0
+
+[node name="Pencil" type="MeshInstance3D" parent="."]
+position = Vector3(4.852, 1.08, 0.1)
+rotation = Vector3(0, -0.13, 0)
+layers = 4
+mesh = SubResource("Pencil")
+
+[node name="Eraser" type="MeshInstance3D" parent="."]
+position = Vector3(4.862, 1.08, 0.017)
+rotation = Vector3(0, -0.13, 0)
+layers = 4
+mesh = SubResource("Eraser")
+
+[node name="Slip0" type="MeshInstance3D" parent="."]
+position = Vector3(3.49, 1.066, -0.81)
+rotation = Vector3(0, 0.0, 0)
+layers = 4
+mesh = SubResource("Slip0")
+
+[node name="Slip1" type="MeshInstance3D" parent="."]
+position = Vector3(3.5090000000000003, 1.068, -0.791)
+rotation = Vector3(0, 0.12, 0)
+layers = 4
+mesh = SubResource("Slip1")
+
+[node name="Slip2" type="MeshInstance3D" parent="."]
+position = Vector3(3.528, 1.07, -0.772)
+rotation = Vector3(0, 0.24, 0)
+layers = 4
+mesh = SubResource("Slip2")
+
+[node name="Receipt" type="Label3D" parent="."]
+position = Vector3(3.528, 1.072, -0.772)
+rotation = Vector3(-1.5707963, 0.24, 0)
+layers = 4
+pixel_size = 0.00015
+double_sided = false
+modulate = Color(0.09, 0.09, 0.09, 1)
+text = "NORTHLINE\n- - - - - - - -\n 1   2.49\n 2   1.29\n 1   1.99\n- - - - - - - -\nTOTAL   7.06"
+font_size = 64
+outline_size = 0

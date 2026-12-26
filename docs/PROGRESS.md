@@ -72,3 +72,18 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 ## Task 006 · Creator review
 
 - [x] The creator approved Task 006 and reported the result was fine. No individual manual results or new FPS measurements were supplied.
+- [x] Saved the approved station as local checkpoint `febda24`. Left the pre-existing E/F key serialization change outside the commit.
+
+## Task 007 · Furnishing and automated review
+
+- [x] Verified six CC0 models. Four [substitutions](ASSET_LICENSES.md) followed blocked Innerscene downloads.
+- [x] Built three runs with 1,017 packages, a stocked cooler, checkout workstation and two dispensers. Verified station startup before changing F5. Both F6 development scenes remain.
+- [x] Clean import, ten GDScript checks and three 120-frame scene launches passed. The corrected station harness passed 136 headless checks at a fixed 60 FPS. Existing movement/camera, interaction, environment and showcase scripts passed 70, 30, 35 and 19 respectively. See [count investigation](BUGS.md).
+- [x] The graphical placement suite passed 50 checks including transforms across all eight bays. Some checks overlap the headless suite. Inspected [12 captures](../reviews/task007/README.md) and recorded [uncapped measurements](PERFORMANCE.md).
+- [x] Verified 139 local Markdown references and 21 distinct external links. Both new Poly Haven repacks reproduced the runtime files.
+
+## Task 007 · Creator playtest
+
+- [x] Creator reported 13 of 14 checks passed, 60 FPS and no observations.
+- [ ] “No new errors or graphical glitches occur” was unchecked. Creator confirmation remains pending.
+- [x] Follow-up on the furnished build found no reproducible defect. Graphical F5-equivalent startup, 13 player views including both glass types and a 144-check graphical traversal with simulated focus and capture passed on Mobile / D3D12 without logged warnings or errors. This checkpoint records the reviewed working state.

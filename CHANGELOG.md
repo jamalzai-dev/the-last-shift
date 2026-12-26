@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Task 007
+
+- Recorded creator approval of Task 006 and local checkpoint `febda24`. F5 now runs the gas station. The test room and showcase remain available with F6.
+- Furnished the shop, workstation, stockroom and forecourt with six CC0 models. Added reusable collision wrappers, static merchandise batches and fictional signage.
+- Expanded the [station checks](tools/station_review.gd), documented the showcase count and captured the [furnishing review](reviews/task007/README.md).
+
 ## Unreleased · Task 006
 
 - Verified the Task 005 creator pass and local checkpoint `c2db97a`.

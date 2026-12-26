@@ -202,12 +202,11 @@ position = Vector3(-4.86, 0.342, -7.52)
 rotation = Vector3(0, 0.023, 0)
 
 [node name="StockCarton" parent="." instance=ExtResource("Carton")]
-position = Vector3(-5.37, 0, -7.43)
-rotation = Vector3(0, -0.18, 0)
+position = Vector3(-4.166, 1.1281, -8.39)
+rotation = Vector3(0, 1.5707963, 0)
 
 [node name="DeliveryCarton" parent="." instance=ExtResource("Carton")]
-position = Vector3(-1.45, 0, -6.05)
-rotation = Vector3(0, 0.23, 0)
+position = Vector3(-1.125, 0.6213, -7.25)
 
 [node name="Bounce" type="OmniLight3D" parent="."]
 position = Vector3(-3.3, 1.76, -6.69)

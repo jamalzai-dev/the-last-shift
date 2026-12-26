@@ -1,5 +1,28 @@
 # Performance baseline
 
+## Task 007 furnished station
+
+Godot 4.8 Stable, Windows, Iris Xe, Mobile / D3D12. The [review script](../tools/station_review.gd) checked 1280 × 720 per sample, confirmed VSync mode 0 and recorded real post-draw intervals. Viewport CPU and GPU times measure rendering. Same warm-up and duration as Task 006 below. Movement endpoints confirmed a 13.78 m walk and 21.08 m sprint through the entrance.
+
+| View or route | Task 006 original FPS | Task 007 FPS | Median CPU / GPU ms | Frame p95 / p99 / max ms |
+| --- | ---: | ---: | ---: | ---: |
+| Checkout | 100.29 | 84.81 | 1.33 / 9.65 | 13.54 / 14.64 / 15.50 |
+| Aisles | — | 88.40 | 1.34 / 9.46 | 12.65 / 13.31 / 13.78 |
+| Stock close-up | — | 81.03 | 1.23 / 10.77 | 13.83 / 14.26 / 14.38 |
+| Cooler | — | 120.39 | 0.92 / 6.56 | 9.46 / 9.81 / 10.17 |
+| Storage | 127.17 | 185.29 | 0.53 / 3.81 | 6.69 / 7.05 / 7.58 |
+| Dark utility with beam | 165.33 | 212.66 | 0.52 / 3.08 | 5.97 / 6.39 / 7.82 |
+| Forecourt | 157.46 | 152.34 | 1.47 / 4.72 | 7.79 / 8.35 / 8.79 |
+| Through glass | 107.44 | 137.38 | 0.89 / 5.40 | 8.50 / 9.05 / 9.46 |
+| Walk out | 139.67 | 152.30 | 0.81 / 4.80 | 12.36 / 13.63 / 13.87 |
+| Sprint in | 129.99 | 117.99 | 1.37 / 6.75 | 12.06 / 13.11 / 13.67 |
+
+Checkout GPU median rose from the recorded 7.54 to 9.65 ms. The final run stayed under 16.67 ms, with the least margin at checkout and near merchandise. Initial full-detail checkout measured 12.02 ms GPU and an aisle frame reached 21.55 ms. Reduced tin geometry before the final run. A preliminary movement sample failed to travel and is excluded. Simulating focus loss consistently in the harness fixed both routes.
+
+Timing varied substantially. A repeat of the archived Task 006 build immediately before the final run averaged 234.38 FPS at checkout (2.04 ms GPU), 399.94 in storage, 448.67 with the beam, 239.46 outside, 315.04 walking and 253.41 sprinting. Its longest frame was 35.60 ms in storage. A separate optimized Task 007 pass reached 210.53 FPS at checkout and had a 16.72 ms exterior spike. Power state and background load were uncontrolled. These short samples cannot isolate the exact furnishing cost or guarantee sustained performance.
+
+Run the commands below for Task 007. Also run `& $godot --path . --script res://tools/station_review.gd -- placement` to verify real MultiMesh transforms. Use the Task 006 checkpoint for the original capture set.
+
 ## Task 006 station
 
 Godot 4.8 Stable, Windows, Intel Iris Xe, Mobile / Direct3D 12, real 1280 × 720 window. The [review script](../tools/station_review.gd) disabled VSync for this process and confirmed mode 0. It timed post-draw frame intervals and measured viewport CPU and GPU render time. Each view warmed for 65 physics ticks and sampled five seconds. Walking followed a 70-tick door opening. Sprinting sampled 4.8 seconds to stay inside the route.

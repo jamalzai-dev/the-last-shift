@@ -1,6 +1,6 @@
 extends SceneTree
 
-const TARGET_PATH := "res://reviews/task006/"
+const TARGET_PATH := "res://reviews/task007/"
 
 var scene: Node3D
 var player: CharacterBody3D
@@ -32,6 +32,7 @@ func setup() -> void:
 	# Simulate only the OS mouse and focus gates in memory. Preserve physical key mapping.
 	var controller := GDScript.new()
 	controller.source_code = player.get_script().source_code.replace("Input.mouse_mode", "sim_mode") + "\nvar sim_mode: int = 0\n"
+	controller.source_code = controller.source_code.replace("func _notification(", "func simulated_notification(")
 	check(controller.reload() == OK, "simulate OS mouse mode")
 	player.set_script(controller)
 	var script := GDScript.new()
@@ -73,6 +74,7 @@ func capture(filename: String) -> void:
 
 
 func sample(label: String, duration_usec: int = 5000000) -> void:
+	check(root.get_texture().get_size() == Vector2(1280, 720), label + " output size")
 	var intervals: Array[float] = []
 	var cpu: Array[float] = []
 	var gpu: Array[float] = []
@@ -92,7 +94,7 @@ func sample(label: String, duration_usec: int = 5000000) -> void:
 	gpu.sort()
 	cpu.sort()
 	print(label, " avg FPS=", snappedf(intervals.size() * 1000000.0 / total_usec, 0.01),
-		" frame p95=", snappedf(intervals[int(intervals.size() * 0.95)], 0.01), " max=", snappedf(intervals.back(), 0.01),
+		" frame p95=", snappedf(intervals[int(intervals.size() * 0.95)], 0.01), " p99=", snappedf(intervals[int(intervals.size() * 0.99)], 0.01), " max=", snappedf(intervals.back(), 0.01),
 		" ms, GPU median=", snappedf(gpu[gpu.size() >> 1], 0.01), " CPU median=", snappedf(cpu[cpu.size() >> 1], 0.01), " ms")
 
 
@@ -106,12 +108,17 @@ func review(measure: bool) -> void:
 
 	for view in [
 		["checkout", player.position, Vector3(-0.1, 1.13, 3.9)],
-		["entrance", Vector3(-2.92, 0, -3.62), Vector3(1.61, 1.31, 3.45)],
+		["aisles", Vector3(-2.08, 0, 3.87), Vector3(-1.55, 1.04, 0.2)],
+		["stock", Vector3(-2.15, 0, 0.82), Vector3(-1.51, 1.22, -0.27)],
+		["cooler", Vector3(-4.13, 0, 2.89), Vector3(-5.34, 1.18, 0.59)],
+		["counter", Vector3(4.86, 0, -1.57), Vector3(3.79, 1.19, -0.64)],
+		["phone", Vector3(4.53, 0, -0.82), Vector3(4.45, 1.12, 0.14)],
+		["pump", Vector3(-0.96, 0, 15.51), Vector3(-3.53, 1.25, 13.77)],
 		["storage", Vector3(-2.34, 0, -5.33), Vector3(-3.62, 1.09, -8.28)],
 		["utility", Vector3(2.57, 0, -5.48), Vector3(3.33, 1.41, -8.66)],
 		["flashlight", Vector3(2.96, 0, -6.11), Vector3(3.29, 1.49, -8.65)],
 		["exterior", Vector3(-8.12, 0, 19.02), Vector3(-1.0, 3.22, 10.82)],
-		["rear", Vector3(-0.3, 0, 3.4), Vector3(0, 1.6, -4.5)],
+		["rear", Vector3(0.0, 0, -2.91), Vector3(0, 1.34, 3.65)],
 		["windows", Vector3(-2.49, 0, 2.68), Vector3(0.2, 1.22, 13.51)]
 	]:
 		var label: String = view[0]
@@ -119,6 +126,8 @@ func review(measure: bool) -> void:
 		torch.set_power(label == "flashlight")
 		player.position = view[1]
 		aim(view[2])
+		if measure and label in ["rear", "phone", "counter", "pump", "utility"]:
+			continue
 		if measure:
 			await ticks(65)
 			await sample(label)
@@ -150,12 +159,16 @@ func run() -> void:
 	setup()
 	torch = cam.get_node("Flashlight")
 	var args := OS.get_cmdline_user_args()
-	if "measure" in args or "capture" in args:
+	if "measure" in args or "capture" in args or "placement" in args:
 		if DisplayServer.get_name() == "headless":
 			printerr("Capture and measurement require a graphical display.")
 			quit(1)
 			return
-		await review("measure" in args)
+		if "placement" in args:
+			await RenderingServer.frame_post_draw
+			check_furnishings()
+		else:
+			await review("measure" in args)
 	else:
 		await tests()
 	print("DONE errors=", failures)
@@ -178,9 +191,21 @@ func tests() -> void:
 	check(cardboard.albedo_texture and cardboard.normal_texture and cardboard.roughness_texture, "carton PBR")
 	var bounds: AABB = carton.global_transform * carton.get_aabb()
 	check(absf(bounds.position.y) < 0.002 and absf(bounds.size.y - 0.342) < 0.002, "carton floor contact")
+	check(ProjectSettings.get_setting("application/run/main_scene") == scene.scene_file_path, "station is F5")
+	check_furnishings()
 	await walk_to(Vector3(4.83, 0, -3.85))
 	await walk_to(Vector3(0, 0, -3.85))
 	await walk_to(Vector3(0, 0, 0))
+	for x: float in [-4.31, -2.15, 0.0, 2.24]:
+		await stand(Vector3(x, 0, -3.05), Vector3(x, 1.65, 3))
+		await walk_to(Vector3(x, 0, 2.38))
+		aim(Vector3(x, 1.65, -3))
+		Input.action_press("sprint")
+		Input.action_press("move_forward")
+		await ticks(76)
+		check(player.position.z < -2.38 and player.is_on_floor() and player.sprinting, "sprint aisle " + str(x))
+		Input.action_release("sprint")
+		Input.action_release("move_forward")
 	for path: String in ["Shop/Shell/UtilityDoor", "Shop/Shell/StorageDoor", "Storefront/Entrance"]:
 		await test_door(scene.get_node(path))
 	for room: String in ["Storage", "Utility"]:
@@ -200,13 +225,19 @@ func tests() -> void:
 		check(switch.powered and switch.lights[0].visible and switch.lights[1].visible and not torch.visible, "restored")
 	for probe in [
 		[Vector3(4.8, 1, -1), Vector3(2, 1, -1), "Shop/Checkout"],
-		[Vector3(0, 1, 0), Vector3(-7, 1, 0), "Shop/Shell"],
+		[Vector3(0, 1, -3), Vector3(-7, 1, -3), "Shop/Shell"],
 		[Vector3(0, 1, 0), Vector3(0, 4, 0), "Shop/Shell"],
 		[Vector3(2, 1, 3), Vector3(2, 1, 6), "Storefront"],
 		[Vector3(-4.86, 0.2, -6.5), Vector3(-4.86, 0.2, -8), "Storage/LowerCarton"],
 		[Vector3(-3.56, 1, -6.5), Vector3(-3.56, 1, -8.6), "Storage/Rack4"],
 		[Vector3(3.29, 1.51, -7), Vector3(3.29, 1.51, -9), "Utility/Cabinet"],
-		[Vector3(2, 1, 12.97), Vector3(4, 1, 12.97), "Forecourt/Canopy"]
+		[Vector3(2, 1, 12.97), Vector3(4, 1, 12.97), "Forecourt/Canopy"],
+		[Vector3(-4.3, 1, 0), Vector3(-6, 1, 0), "Retail/Cooler"],
+		[Vector3(0, 1, 0), Vector3(-2, 1, 0), "Retail/Bay22"],
+		[Vector3(4.83, 1.65, -1.65), Vector3(4.24, 1.14, 0.09), "Workstation/Telephone"],
+		[Vector3(4.83, 1.65, -1.65), Vector3(3.34, 1.35, -1.43), "Workstation/Register"],
+		[Vector3(2, 1, 14.135), Vector3(4, 1, 14.135), "Dispensers/EastPump"],
+		[Vector3(-2, 1, 14.135), Vector3(-4, 1, 14.135), "Dispensers/WestPump"]
 	]:
 		var query := PhysicsRayQueryParameters3D.create(probe[0], probe[1])
 		var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
@@ -215,6 +246,54 @@ func tests() -> void:
 		await blocked(Vector3(side * 7.6, 0, 12), Vector3(side, 0, 0))
 		await blocked(Vector3(side * 7.6, 0, 6), Vector3.FORWARD)
 	await blocked(Vector3(0, 0, 18), Vector3.BACK)
+
+
+func check_furnishings() -> void:
+	# The dummy renderer returns identity for every MultiMesh transform.
+	var graphical := DisplayServer.get_name() != "headless"
+	var items := 0
+	var triangles := 0
+	var batches := 0
+	var bays := scene.get_node("Retail").find_children("Bay*", "StaticBody3D")
+	check(bays.size() == 8, "retail runs")
+	for bay: StaticBody3D in bays:
+		var placed := 0
+		var seated := true
+		for goods: MultiMeshInstance3D in bay.find_children("*", "MultiMeshInstance3D", true, false):
+			var batch := goods.multimesh
+			batches += 1
+			placed += batch.instance_count
+			triangles += batch.mesh.get_faces().size() / 3 * batch.instance_count
+			if not graphical:
+				continue
+			for i in batch.instance_count:
+				var box: AABB = batch.get_instance_transform(i) * batch.mesh.get_aabb()
+				var on_shelf := false
+				for y: float in [0.14, 0.52, 0.9, 1.28]:
+					var lift := box.position.y - y
+					if absf(lift) < 0.001 or (goods.name == "sardines" and lift >= 0 and lift < 0.084):
+						on_shelf = true
+				seated = seated and on_shelf and absf(box.get_center().x) + box.size.x / 2 < 0.59
+		check(placed > 35, str(bay.name) + " stocked")
+		if graphical:
+			check(seated, str(bay.name) + " stock placement")
+		items += placed
+	print(items, " products in ", batches, " batches, ", triangles, " full-detail triangles")
+	for path: String in ["Retail/Cooler", "Retail/Bay11", "Workstation/Register",
+			"Workstation/Telephone", "Dispensers/EastPump", "Dispensers/WestPump"]:
+		var prop: StaticBody3D = scene.get_node(path)
+		var collider: CollisionShape3D = prop.get_node("CollisionShape3D")
+		var size: Vector3 = collider.shape.size
+		var bounds := AABB()
+		for mesh: MeshInstance3D in prop.get_node("Model").find_children("*", "MeshInstance3D", true, false):
+			var relative := prop.global_transform.affine_inverse() * mesh.global_transform
+			var box := relative * mesh.get_aabb()
+			bounds = bounds.merge(box) if bounds.has_volume() else box
+			check(mesh.get_active_material(0) != null, path + " material " + str(mesh.name))
+		check(bounds.size.distance_to(size) < 0.003 and bounds.get_center().distance_to(collider.position) < 0.002,
+				path + " aligned bounds")
+		var height := 1.075 if path.begins_with("Workstation") else (0.196 if path.begins_with("Dispensers") else 0.0)
+		check(absf(prop.global_position.y + bounds.position.y - height) < 0.001, path + " base contact")
 
 
 func press(code: Key) -> void:

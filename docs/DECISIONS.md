@@ -1,5 +1,9 @@
 # Decisions
 
+## Task 007
+
+Creator approval of the Task 006 station permits the F5 switch. Keep both test scenes on F6. Honor the Innerscene download restriction and use four verified CC0 alternatives. Keep one five-door refrigerated bank to suit the west wall. Use reduced shelf meshes with shared textures and original scale for the till. The phone and pump use their original GLBs directly. [Asset records](ASSET_LICENSES.md)
+
 ## Task 006
 
 Reuse the verified Task 005 checkpoint `c2db97a`. Source ordinary surfaces and props from licensed collections first. Retain editable Godot modules for architecture and reserve custom modeling for unmet needs. Keep the rear rooms separate so each can go dark independently. The road is scenery and the play limit sits at the asphalt edge. Keep F5 on the test room until creator approval. NORTHLINE is working signage.

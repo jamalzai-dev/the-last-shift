@@ -2,11 +2,11 @@
 
 A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station. The first playable station uses a dry nighttime setting.
 
-## Playtest the station · Task 006
+## Playtest the furnished station · Task 007
 
-Open [gas_station.tscn](scenes/levels/gas_station.tscn) in Godot 4.8 Stable and press **F6**. **F5** still starts the test room. See the [review and screenshots](reviews/task006/README.md).
+Press **F5** in Godot 4.8 Stable to run [gas_station.tscn](scenes/levels/gas_station.tscn). Open the [test room](scenes/levels/test_room.tscn) or [asset showcase](scenes/levels/asset_showcase.tscn) and press **F6** for development checks. See the [furnishing review](reviews/task007/README.md).
 
-1. Look toward the windows from behind checkout. Turn toward the rear doors and leave through the gap behind the long counter. Check WASD, mouse look, Shift sprint, braking and camera comfort.
+1. Check the register, phone, receipts, shift sheet and view of the pumps from checkout. Leave through the rear counter gap. Walk and Shift-sprint down all four passages, including beside the cooler. Inspect glass, stock, price cards and shelf contact. The new fixtures are static.
 2. Aim at each rear door from about 1 m away. Verify the name and **E** prompt. Push against the closed door, step back, open it and walk through. Try closing while in its path. Check **Obstructed** and step clear to resume.
 3. Look back at the wall beside each doorway. Press **E** on the switch. Only that room and its fixture should change. Use **F** to inspect the shelves, cartons and electrical cabinet in darkness. Restore both lights.
 4. Open the door under EXIT. Walk to the canopy and sprint back. Test windows, wheel stops, pump islands, guardrails and the road limit. Check for snags, floating props, visible seams, light leaks and prompts through walls.
@@ -22,11 +22,11 @@ The Windows editor on the development PC is `D:\Softwares\godot\Godot_v4.8-stabl
 
 ## Asset showcase · Task 005
 
-Open `scenes/levels/asset_showcase.tscn` and press **F6**. Inspect the cabinet and storage shelf with the existing player. Press **E** on the switch left of the cabinet to toggle the inspection lights. Use **F** for flashlight views. **F5** runs the main test room. See [Asset pipeline](docs/ASSET_PIPELINE.md) for dimensions, commands and checks.
+Open `scenes/levels/asset_showcase.tscn` and press **F6**. Inspect the cabinet and storage shelf with the existing player. Press **E** on the switch left of the cabinet to toggle the inspection lights. Use **F** for flashlight views. See [Asset pipeline](docs/ASSET_PIPELINE.md) for dimensions, commands and checks.
 
 ## Manual playtest for Task 004
 
-1. Run the test room with **F5**. The flashlight starts off. Tap **F** to turn it on, hold it for two seconds and confirm it stays on. Release and tap again. Try **Esc** and **Alt+Tab** while using F or E. Refocus and left-click to recapture the cursor.
+1. Open the test room and press **F6**. The flashlight starts off. Tap **F** to turn it on, hold it for two seconds and confirm it stays on. Release and tap again. Try **Esc** and **Alt+Tab** while using F or E. Refocus and left-click to recapture the cursor.
 2. Walk toward the far wall. The utility door is left of the old wall controls. At about 1.5 m, aim at the leaf and check **Open door**. Back past 2 m and try E. Walk into the closed door to check collision, then open it and walk through. Aim at the open leaf to see **Close door**.
 3. Stand just inside and near the center of the doorway. Aim at the open leaf to your side and press **E**. It should advance toward you, pause at **Obstructed**, and finish when you move clear. Tap E during the swing to check that the animation stays consistent.
 4. Inside, turn back toward the doorway. Aim at the switch beside it and press **E**. The room light and indicator should go off while the main room stays lit. Use **F** to inspect the rear wall, floor and props. Check shadows and aim near a closed door or wall seam to check for visible light leakage. Use the switch again to restore the light.
@@ -35,7 +35,7 @@ Open `scenes/levels/asset_showcase.tscn` and press **F6**. Inspect the cabinet a
 
 ## Task 003 regression checks
 
-1. Press **F5**. From spawn, walk straight between the counter and crate until you are about 1.5 m from the far wall. Aim the dot slightly down at the left switch.
+1. Run the test room with **F6**. From spawn, walk straight between the counter and crate until you are about 1.5 m from the far wall. Aim the dot slightly down at the left switch.
 2. Look for **ELECTRICAL SWITCH** above **E  Turn light off**. Hold **E** for two seconds. The rocker, green indicator and left ceiling light should change once. The right light stays on. Release E and press again to restore the light.
 3. Aim at the red button to the right. Check **TEST BUTTON** above **E  Press button**. Press E twice, releasing between presses. The indicator should go from amber to green and back, and the cap should move.
 4. Aim between the controls and step back beyond 2 m. At each point check the prompt fades away and E has no effect. Move closer and sweep the dot between the controls to check for stale text or flicker.

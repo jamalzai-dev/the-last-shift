@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/drinks_fridge.glb" id="Model"]
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(3.75, 2.1, 1.014)
+
+[node name="BeverageCooler" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+position = Vector3(0, 2.8e-05, -0.047)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.05, 0)
+shape = SubResource("Bounds")

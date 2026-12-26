@@ -1,0 +1,304 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/gondola.tscn" id="gondola"]
+[ext_resource type="PackedScene" path="res://scenes/props/beverage_cooler.tscn" id="beverage_cooler"]
+[ext_resource type="Material" path="res://assets/materials/station/enamel.tres" id="enamel"]
+[ext_resource type="Material" path="res://assets/materials/station/red.tres" id="red"]
+[ext_resource type="Material" path="res://assets/materials/station/steel.tres" id="steel"]
+
+[sub_resource type="BoxMesh" id="CoolerHeader"]
+material = ExtResource("enamel")
+size = Vector3(0.18, 0.24, 3.75)
+
+[sub_resource type="BoxMesh" id="EndPanel0"]
+material = ExtResource("steel")
+size = Vector3(0.805, 1.42, 0.018)
+
+[sub_resource type="BoxMesh" id="AisleSign0"]
+material = ExtResource("enamel")
+size = Vector3(0.83, 0.28, 0.045)
+
+[sub_resource type="BoxMesh" id="Trim0"]
+material = ExtResource("red")
+size = Vector3(0.83, 0.018, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.86, 0.78, 0.56, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Placard"]
+material = SubResource("Paper")
+size = Vector3(0.45, 0.542, 0.01)
+
+[node name="Retail" type="Node3D"]
+
+[node name="Cooler" parent="." instance=ExtResource("beverage_cooler")]
+position = Vector3(-5.43, 0, -0.27)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="CoolerHeader" type="MeshInstance3D" parent="."]
+position = Vector3(-5.06, 2.22, -0.27)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("CoolerHeader")
+
+[node name="ColdDrinks" type="Label3D" parent="."]
+position = Vector3(-4.966, 2.22, -0.27)
+rotation = Vector3(0, 1.5707963, 0)
+layers = 4
+pixel_size = 0.0028
+double_sided = false
+modulate = Color(0.94, 0.93, 0.84, 1)
+text = "C O L D    D R I N K S"
+font_size = 64
+outline_size = 0
+
+[node name="Bay11" parent="." instance=ExtResource("gondola")]
+position = Vector3(-3.22, 0, -1.64)
+rotation = Vector3(0, 1.5707963, 0)
+layout = 0
+
+[node name="Bay12" parent="." instance=ExtResource("gondola")]
+position = Vector3(-3.22, 0, -0.33)
+rotation = Vector3(0, 1.5707963, 0)
+layout = 1
+
+[node name="Bay13" parent="." instance=ExtResource("gondola")]
+position = Vector3(-3.22, 0, 0.98)
+rotation = Vector3(0, 1.5707963, 0)
+layout = 2
+
+[node name="EndPanel0" type="MeshInstance3D" parent="."]
+position = Vector3(-3.22, 0.845, 1.637)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("EndPanel0")
+
+[node name="AisleSign0" type="MeshInstance3D" parent="."]
+position = Vector3(-3.22, 1.62, 1.651)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("AisleSign0")
+
+[node name="Trim0" type="MeshInstance3D" parent="."]
+position = Vector3(-3.22, 1.487, 1.676)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("Trim0")
+
+[node name="Category0" type="Label3D" parent="."]
+position = Vector3(-3.22, 1.625, 1.677)
+rotation = Vector3(0, 0, 0)
+layers = 4
+pixel_size = 0.00155
+double_sided = false
+modulate = Color(0.94, 0.93, 0.84, 1)
+text = "01   PANTRY"
+font_size = 64
+outline_size = 0
+
+[node name="Bay21" parent="." instance=ExtResource("gondola")]
+position = Vector3(-1.07, 0, -1.64)
+rotation = Vector3(0, 1.5707963, 0)
+layout = 3
+
+[node name="Bay22" parent="." instance=ExtResource("gondola")]
+position = Vector3(-1.07, 0, -0.33)
+rotation = Vector3(0, 1.5707963, 0)
+layout = 4
+
+[node name="Bay23" parent="." instance=ExtResource("gondola")]
+position = Vector3(-1.07, 0, 0.98)
+rotation = Vector3(0, 1.5707963, 0)
+layout = 5
+
+[node name="EndPanel1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.07, 0.845, 1.637)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("EndPanel0")
+
+[node name="AisleSign1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.07, 1.62, 1.651)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("AisleSign0")
+
+[node name="Trim1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.07, 1.487, 1.676)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("Trim0")
+
+[node name="Category1" type="Label3D" parent="."]
+position = Vector3(-1.07, 1.625, 1.677)
+rotation = Vector3(0, 0, 0)
+layers = 4
+pixel_size = 0.00155
+double_sided = false
+modulate = Color(0.94, 0.93, 0.84, 1)
+text = "02   GROCERY"
+font_size = 64
+outline_size = 0
+
+[node name="Bay31" parent="." instance=ExtResource("gondola")]
+position = Vector3(1.1, 0, -1.64)
+rotation = Vector3(0, 1.5707963, 0)
+layout = 6
+
+[node name="Bay32" parent="." instance=ExtResource("gondola")]
+position = Vector3(1.1, 0, -0.33)
+rotation = Vector3(0, 1.5707963, 0)
+layout = 7
+
+[node name="EndPanel2" type="MeshInstance3D" parent="."]
+position = Vector3(1.1, 0.845, 0.327)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("EndPanel0")
+
+[node name="AisleSign2" type="MeshInstance3D" parent="."]
+position = Vector3(1.1, 1.62, 0.341)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("AisleSign0")
+
+[node name="Trim2" type="MeshInstance3D" parent="."]
+position = Vector3(1.1, 1.487, 0.366)
+rotation = Vector3(0, 0, 0)
+layers = 4
+mesh = SubResource("Trim0")
+
+[node name="Category2" type="Label3D" parent="."]
+position = Vector3(1.1, 1.625, 0.367)
+rotation = Vector3(0, 0, 0)
+layers = 4
+pixel_size = 0.00155
+double_sided = false
+modulate = Color(0.94, 0.93, 0.84, 1)
+text = "03   DAIRY"
+font_size = 64
+outline_size = 0
+
+[node name="Offer0" type="MeshInstance3D" parent="."]
+position = Vector3(-3.22, 1.045, 1.651)
+layers = 4
+mesh = SubResource("Placard")
+
+[node name="Heading" type="Label3D" parent="Offer0"]
+position = Vector3(0, 0.180, 0.006)
+double_sided = false
+pixel_size = 0.00072
+modulate = Color(0.53, 0.1, 0.046, 1)
+text = "W E E K L Y   B U Y"
+font_size = 64
+outline_size = 0
+
+[node name="Item" type="Label3D" parent="Offer0"]
+position = Vector3(0, 0.052, 0.006)
+double_sided = false
+pixel_size = 0.00076
+modulate = Color(0.04, 0.1, 0.11, 1)
+text = "BAKED BEANS"
+font_size = 64
+outline_size = 0
+
+[node name="Price" type="Label3D" parent="Offer0"]
+position = Vector3(0, -0.087, 0.006)
+double_sided = false
+pixel_size = 0.00194
+modulate = Color(0.52, 0.08, 0.04, 1)
+text = "$1.29"
+font_size = 64
+outline_size = 0
+
+[node name="Footer" type="Label3D" parent="Offer0"]
+position = Vector3(0, -0.210, 0.006)
+double_sided = false
+pixel_size = 0.00055
+modulate = Color(0.04, 0.13, 0.13, 1)
+text = "NORTHLINE    MARKET"
+font_size = 64
+outline_size = 0
+
+[node name="Offer1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.07, 1.045, 1.651)
+layers = 4
+mesh = SubResource("Placard")
+
+[node name="Heading" type="Label3D" parent="Offer1"]
+position = Vector3(0, 0.180, 0.006)
+double_sided = false
+pixel_size = 0.00072
+modulate = Color(0.53, 0.1, 0.046, 1)
+text = "W E E K L Y   B U Y"
+font_size = 64
+outline_size = 0
+
+[node name="Item" type="Label3D" parent="Offer1"]
+position = Vector3(0, 0.052, 0.006)
+double_sided = false
+pixel_size = 0.00076
+modulate = Color(0.04, 0.1, 0.11, 1)
+text = "TOMATOES"
+font_size = 64
+outline_size = 0
+
+[node name="Price" type="Label3D" parent="Offer1"]
+position = Vector3(0, -0.087, 0.006)
+double_sided = false
+pixel_size = 0.00194
+modulate = Color(0.52, 0.08, 0.04, 1)
+text = "$2.49"
+font_size = 64
+outline_size = 0
+
+[node name="Footer" type="Label3D" parent="Offer1"]
+position = Vector3(0, -0.210, 0.006)
+double_sided = false
+pixel_size = 0.00055
+modulate = Color(0.04, 0.13, 0.13, 1)
+text = "NORTHLINE    MARKET"
+font_size = 64
+outline_size = 0
+
+[node name="Offer2" type="MeshInstance3D" parent="."]
+position = Vector3(1.1, 1.045, 0.341)
+layers = 4
+mesh = SubResource("Placard")
+
+[node name="Heading" type="Label3D" parent="Offer2"]
+position = Vector3(0, 0.180, 0.006)
+double_sided = false
+pixel_size = 0.00072
+modulate = Color(0.53, 0.1, 0.046, 1)
+text = "W E E K L Y   B U Y"
+font_size = 64
+outline_size = 0
+
+[node name="Item" type="Label3D" parent="Offer2"]
+position = Vector3(0, 0.052, 0.006)
+double_sided = false
+pixel_size = 0.00076
+modulate = Color(0.04, 0.1, 0.11, 1)
+text = "MILK   1L"
+font_size = 64
+outline_size = 0
+
+[node name="Price" type="Label3D" parent="Offer2"]
+position = Vector3(0, -0.087, 0.006)
+double_sided = false
+pixel_size = 0.00194
+modulate = Color(0.52, 0.08, 0.04, 1)
+text = "$1.89"
+font_size = 64
+outline_size = 0
+
+[node name="Footer" type="Label3D" parent="Offer2"]
+position = Vector3(0, -0.210, 0.006)
+double_sided = false
+pixel_size = 0.00055
+modulate = Color(0.04, 0.13, 0.13, 1)
+text = "NORTHLINE    MARKET"
+font_size = 64
+outline_size = 0
