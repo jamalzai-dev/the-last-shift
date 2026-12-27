@@ -8,15 +8,15 @@ Use a simple room to judge scale and visibility. The grey floor, pale walls, mut
 
 Temporary NORTHLINE signs, deep teal enamel, a thin red stripe and numbered pump sites tie the checkout view to the exterior. Cooler shop lighting frames the warmer rear rooms. The silhouette beyond the road is a distance placeholder. Review the [player-height captures](../reviews/task006/README.md) before choosing production fixtures or adding wear.
 
-## Later lighting and atmosphere
+## Lighting and atmosphere · Task 008
 
 Contrast a cold, rain-dark forecourt with a slightly warmer fluorescent interior. Let practical lighting guide attention. Use wear, damp surfaces and signs of interrupted routines to suggest who was here. Keep routes and useful objects legible in shadow.
 
-Check the scene at 720p on Iris Xe before adding expensive effects. Prefer a few purposeful lights, simple materials and limited overlapping shadows.
+The [night pass](../reviews/task008/README.md) concentrates warmth at the till and porch, with cooler fluorescent aisles and a dimmer stockroom. Keep distant trees low contrast. Reserve bright highlights for fixtures, rain and broken reflections.
 
 ## Furnishing · Task 007
 
-The mechanical till, desk phone, shift clipboard and printed specials suggest an older independent business. Use the teal fascia and warm price cards to organize the three runs. Keep the original night lighting and the checkout view to the pumps. The four repeated pantry packages and simplified pump and phone details are the main close-up limitations. See the [shelf and counter views](../reviews/task007/README.md).
+The mechanical till, desk phone, shift clipboard and printed specials suggest an older independent business. Use the teal fascia and warm price cards to organize the three runs. Keep the checkout view to the pumps. The four repeated pantry packages and simplified pump and phone details are the main close-up limitations. See the [shelf and counter views](../reviews/task007/README.md).
 
 ## Production asset workflow
 

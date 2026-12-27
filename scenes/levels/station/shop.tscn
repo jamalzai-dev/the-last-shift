@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://assets/materials/station/warm.tres" id="Warm"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/station_door.tscn" id="Door"]
 [ext_resource type="Material" path="res://assets/materials/ceramic_tile.tres" id="ceramic_tile"]
 [ext_resource type="Material" path="res://assets/materials/station/ceiling.tres" id="Ceiling"]
@@ -665,23 +667,24 @@ layers = 4
 cast_shadow = 0
 mesh = SubResource("Mesh_WestBackTray32")
 
-[node name="WestBackDiffuser" type="MeshInstance3D" parent="Lighting"]
+[node name="WestBackDiffuser" type="MeshInstance3D" parent="Lighting" groups=["main_shop"]]
 position = Vector3(-3, 3.098, -2.1)
 layers = 4
 cast_shadow = 0
 mesh = SubResource("Mesh_WestBackDiffuser33")
 
-[node name="WestBack" type="SpotLight3D" parent="Lighting"]
+[node name="WestBack" type="SpotLight3D" parent="Lighting" groups=["main_shop"]]
 position = Vector3(-3, 3.03, -2.1)
 rotation = Vector3(-1.5707963, 0, 0)
-light_color = Color(0.89, 0.955, 1, 1)
-light_energy = 2.6
+light_color = Color(0.865, 0.975, 1, 1)
+light_energy = 1.82
+light_specular = 0.55
 light_cull_mask = 4
 shadow_enabled = false
 spot_range = 6.6
 spot_attenuation = 1.05
-spot_angle = 78
-spot_angle_attenuation = 0.91
+spot_angle = 69
+spot_angle_attenuation = 1.3
 
 [node name="WestFrontTray" type="MeshInstance3D" parent="Lighting"]
 position = Vector3(-3, 3.154, 2.1)
@@ -689,23 +692,24 @@ layers = 4
 cast_shadow = 0
 mesh = SubResource("Mesh_WestBackTray32")
 
-[node name="WestFrontDiffuser" type="MeshInstance3D" parent="Lighting"]
+[node name="WestFrontDiffuser" type="MeshInstance3D" parent="Lighting" groups=["main_shop"]]
 position = Vector3(-3, 3.098, 2.1)
 layers = 4
 cast_shadow = 0
 mesh = SubResource("Mesh_WestBackDiffuser33")
 
-[node name="WestFront" type="SpotLight3D" parent="Lighting"]
+[node name="WestFront" type="SpotLight3D" parent="Lighting" groups=["main_shop"]]
 position = Vector3(-3, 3.03, 2.1)
 rotation = Vector3(-1.5707963, 0, 0)
-light_color = Color(0.89, 0.955, 1, 1)
-light_energy = 2.6
-light_cull_mask = 5
+light_color = Color(0.865, 0.975, 1, 1)
+light_energy = 2.48
+light_specular = 0.55
+light_cull_mask = 4
 shadow_enabled = false
 spot_range = 6.6
 spot_attenuation = 1.05
-spot_angle = 78
-spot_angle_attenuation = 0.91
+spot_angle = 69
+spot_angle_attenuation = 1.3
 
 [node name="EastBackTray" type="MeshInstance3D" parent="Lighting"]
 position = Vector3(3, 3.154, -2.1)
@@ -713,23 +717,25 @@ layers = 4
 cast_shadow = 0
 mesh = SubResource("Mesh_WestBackTray32")
 
-[node name="EastBackDiffuser" type="MeshInstance3D" parent="Lighting"]
+[node name="EastBackDiffuser" type="MeshInstance3D" parent="Lighting" groups=["checkout"]]
 position = Vector3(3, 3.098, -2.1)
 layers = 4
 cast_shadow = 0
+material_override = ExtResource("Warm")
 mesh = SubResource("Mesh_WestBackDiffuser33")
 
-[node name="EastBack" type="SpotLight3D" parent="Lighting"]
+[node name="EastBack" type="SpotLight3D" parent="Lighting" groups=["checkout"]]
 position = Vector3(3, 3.03, -2.1)
-rotation = Vector3(-1.5707963, 0, 0)
-light_color = Color(0.89, 0.955, 1, 1)
-light_energy = 2.6
+rotation = Vector3(-1.91, 0, 0)
+light_color = Color(1, 0.889, 0.748, 1)
+light_energy = 3.15
+light_specular = 0.55
 light_cull_mask = 4
 shadow_enabled = false
 spot_range = 6.6
 spot_attenuation = 1.05
-spot_angle = 78
-spot_angle_attenuation = 0.91
+spot_angle = 55
+spot_angle_attenuation = 1.3
 
 [node name="EastFrontTray" type="MeshInstance3D" parent="Lighting"]
 position = Vector3(3, 3.154, 2.1)
@@ -737,38 +743,66 @@ layers = 4
 cast_shadow = 0
 mesh = SubResource("Mesh_WestBackTray32")
 
-[node name="EastFrontDiffuser" type="MeshInstance3D" parent="Lighting"]
+[node name="EastFrontDiffuser" type="MeshInstance3D" parent="Lighting" groups=["main_shop"]]
 position = Vector3(3, 3.098, 2.1)
 layers = 4
 cast_shadow = 0
 mesh = SubResource("Mesh_WestBackDiffuser33")
 
-[node name="EastFront" type="SpotLight3D" parent="Lighting"]
+[node name="EastFront" type="SpotLight3D" parent="Lighting" groups=["main_shop"]]
 position = Vector3(3, 3.03, 2.1)
 rotation = Vector3(-1.5707963, 0, 0)
-light_color = Color(0.89, 0.955, 1, 1)
-light_energy = 2.6
-light_cull_mask = 5
+light_color = Color(0.865, 0.975, 1, 1)
+light_energy = 1.88
+light_specular = 0.55
+light_cull_mask = 4
 shadow_enabled = true
 spot_range = 6.6
 spot_attenuation = 1.05
-spot_angle = 78
-spot_angle_attenuation = 0.91
+spot_angle = 69
+spot_angle_attenuation = 1.3
 
-[node name="WestFill" type="OmniLight3D" parent="Lighting"]
+[node name="WestFill" type="OmniLight3D" parent="Lighting" groups=["main_shop"]]
 position = Vector3(-3, 1.76, 0)
-light_cull_mask = 5
+light_cull_mask = 4
 light_color = Color(0.87, 0.93, 1, 1)
-light_energy = 0.53
+light_energy = 0.32
 light_specular = 0.0
-omni_range = 6.85
+omni_range = 6.05
 omni_attenuation = 0.65
 
-[node name="EastFill" type="OmniLight3D" parent="Lighting"]
-position = Vector3(3, 1.76, 0)
-light_cull_mask = 5
+[node name="EastFill" type="OmniLight3D" parent="Lighting" groups=["main_shop"]]
+position = Vector3(1.45, 1.99, 2.58)
+light_cull_mask = 4
 light_color = Color(0.87, 0.93, 1, 1)
-light_energy = 0.53
+light_energy = 0.46
 light_specular = 0.0
-omni_range = 6.85
+omni_range = 6.05
 omni_attenuation = 0.65
+
+[node name="CoolerSpill" type="OmniLight3D" parent="Lighting" groups=["main_shop"]]
+position = Vector3(-4.68, 1.15, -0.21)
+light_color = Color(0.68, 0.88, 1, 1)
+light_energy = 0.48
+light_specular = 0.2
+light_cull_mask = 4
+omni_range = 2.5
+omni_attenuation = 0.65
+
+[node name="TillBounce" type="OmniLight3D" parent="Lighting" groups=["checkout"]]
+position = Vector3(4.33, 2.06, -0.22)
+light_color = Color(1, 0.87, 0.72, 1)
+light_energy = 0.39
+light_specular = 0.0
+light_cull_mask = 4
+omni_range = 2.61
+omni_attenuation = 0.7
+
+[node name="RearBounce" type="OmniLight3D" parent="Lighting" groups=["main_shop"]]
+position = Vector3(1.72, 2.22, -3.05)
+light_color = Color(0.91, 0.97, 1, 1)
+light_energy = 0.235
+light_specular = 0.0
+light_cull_mask = 4
+omni_range = 4.8
+omni_attenuation = 0.6

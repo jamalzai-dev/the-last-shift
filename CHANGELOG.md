@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Task 008
+
+- Saved the reviewed Task 007 working state as `cff05ca`. The creator passed 13 of 14 checks. Confirmation of the final graphics check remains open.
+- Added six lighting circuits, cooler and checkout lighting, soft floor contact shading, depth fog, glow, exterior rain and wet Asphalt001 reflections. Added configurable quality controls and a projected 14 m flashlight shared by all three levels.
+- Extended automated and graphical checks. Recorded [18 captures, performance comparisons, validation and playtest instructions](reviews/task008/README.md). Creator review pending.
+
 ## Unreleased · Task 007
 
 - Recorded creator approval of Task 006 and local checkpoint `febda24`. F5 now runs the gas station. The test room and showcase remain available with F6.

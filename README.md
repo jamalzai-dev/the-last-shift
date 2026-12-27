@@ -1,15 +1,15 @@
 # The Last Shift
 
-A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station. The first playable station uses a dry nighttime setting.
+A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station.
 
-## Playtest the furnished station · Task 007
+## Playtest the rainy station · Task 008
 
-Press **F5** in Godot 4.8 Stable to run [gas_station.tscn](scenes/levels/gas_station.tscn). Open the [test room](scenes/levels/test_room.tscn) or [asset showcase](scenes/levels/asset_showcase.tscn) and press **F6** for development checks. See the [furnishing review](reviews/task007/README.md).
+Press **F5** in Godot 4.8 Stable to run [gas_station.tscn](scenes/levels/gas_station.tscn). Open the [test room](scenes/levels/test_room.tscn) or [asset showcase](scenes/levels/asset_showcase.tscn) and press **F6** for development checks. See the [night review and comparison](reviews/task008/README.md).
 
-1. Check the register, phone, receipts, shift sheet and view of the pumps from checkout. Leave through the rear counter gap. Walk and Shift-sprint down all four passages, including beside the cooler. Inspect glass, stock, price cards and shelf contact. The new fixtures are static.
+1. Check the register, phone, receipts, shift sheet and view of the pumps from checkout. Leave through the rear counter gap. Walk and Shift-sprint down all four passages, including beside the cooler. Inspect glass, stock, price cards and shelf contact. Watch the rain through the windows and check the warmer light over the till.
 2. Aim at each rear door from about 1 m away. Verify the name and **E** prompt. Push against the closed door, step back, open it and walk through. Try closing while in its path. Check **Obstructed** and step clear to resume.
-3. Look back at the wall beside each doorway. Press **E** on the switch. Only that room and its fixture should change. Use **F** to inspect the shelves, cartons and electrical cabinet in darkness. Restore both lights.
-4. Open the door under EXIT. Walk to the canopy and sprint back. Test windows, wheel stops, pump islands, guardrails and the road limit. Check for snags, floating props, visible seams, light leaks and prompts through walls.
+3. Look back at the wall beside each doorway. Press **E** on the switch. Only that room and its fixture should change. Use **F** to inspect the shelves, cartons and electrical cabinet in darkness. Check the beam at arm’s length and across the room, including shadow edges. Restore both lights.
+4. Open the door under EXIT. Walk to the canopy and sprint back. Walk around a pump and look back at the fascia reflections. Rain should fall beyond the canopy edges and stop at the shop roof. Test windows, wheel stops, pump islands, guardrails and the road limit. Check for snags, floating props, visible seams, light leaks and prompts through walls.
 5. Check FPS at 1280 × 720 inside, outside and with the beam on. Try Esc and left-click to recapture. Stop with **F8**. Record comfort, stalls and issues in [Progress](docs/PROGRESS.md) and [Bugs](docs/BUGS.md).
 
 ## Run the prototype

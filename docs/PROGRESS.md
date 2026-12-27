@@ -87,3 +87,15 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 - [x] Creator reported 13 of 14 checks passed, 60 FPS and no observations.
 - [ ] “No new errors or graphical glitches occur” was unchecked. Creator confirmation remains pending.
 - [x] Follow-up on the furnished build found no reproducible defect. Graphical F5-equivalent startup, 13 player views including both glass types and a 144-check graphical traversal with simulated focus and capture passed on Mobile / D3D12 without logged warnings or errors. This checkpoint records the reviewed working state.
+
+## Task 008 · Night environment and automated review
+
+- [x] Checkpointed the reviewed Task 007 working state locally as `cff05ca` above `febda24`. The open creator check is recorded above.
+- [x] Added six switchable circuits, depth fog, restrained glow, exterior rain, wet asphalt, circuit-aware reflections, contact shading, projector optics and Inspector controls. Preserved F5, both F6 scenes and existing gameplay systems.
+- [x] Project and clean-copy imports, 13 parser checks, all 120-frame launches and 320 headless checks passed. Graphical startup, 178 traversal checks and 84 placement and lighting checks passed. Suites overlap and simulate OS capture and focus.
+- [x] Inspected [18 player-camera views](../reviews/task008/README.md), power-off states and development scenes. Resolved the [temporary projector test error](BUGS.md). Confirmed the projected beam in all three scenes and changing rain frames through glass.
+- [x] Recorded [uncapped short and sustained measurements](PERFORMANCE.md) at 1280 × 720. All default p99 values stayed below 16.67 ms. Sustained checkout peaked at 25.80 ms.
+
+## Task 008 · Creator playtest
+
+- [ ] Check [rain motion, wet reflections, lighting, flashlight comfort, physical input and sustained pacing](../reviews/task008/README.md#creator-playtest). Creator approval remains pending. Task 009 has not started.

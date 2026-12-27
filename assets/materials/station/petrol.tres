@@ -3,6 +3,3 @@
 [resource]
 albedo_color = Color(0.04, 0.28, 0.295, 1)
 roughness = 0.55
-emission_enabled = true
-emission = Color(0.04, 0.28, 0.295, 1)
-emission_energy_multiplier = 0.35

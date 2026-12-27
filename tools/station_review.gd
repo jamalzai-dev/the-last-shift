@@ -1,6 +1,6 @@
 extends SceneTree
 
-const TARGET_PATH := "res://reviews/task007/"
+const TARGET_PATH := "res://reviews/task008/"
 
 var scene: Node3D
 var player: CharacterBody3D
@@ -79,6 +79,8 @@ func sample(label: String, duration_usec: int = 5000000) -> void:
 	var cpu: Array[float] = []
 	var gpu: Array[float] = []
 	var total_usec: int = 0
+	var peak_draws := 0
+	var turns := 0
 	var previous: int = Time.get_ticks_usec()
 	var viewport_rid := root.get_viewport_rid()
 	while total_usec < duration_usec:
@@ -88,11 +90,19 @@ func sample(label: String, duration_usec: int = 5000000) -> void:
 		previous = now
 		total_usec += time
 		intervals.append(time / 1000.0)
+		peak_draws = maxi(peak_draws, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+		if label == "traversal" and ((turns % 2 == 0 and player.position.z > 18.0)
+				or (turns % 2 == 1 and player.position.z < -3.0)):
+			turns += 1
+			aim(Vector3(0, 1.65, -4 if turns % 2 else 19))
 		cpu.append(RenderingServer.viewport_get_measured_render_time_cpu(viewport_rid))
 		gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(viewport_rid))
 	intervals.sort()
 	gpu.sort()
 	cpu.sort()
+	if label == "traversal":
+		check(turns >= 7, "continuous round trips, turns " + str(turns))
+	print("peak draws ", peak_draws, " video MiB ", snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1))
 	print(label, " avg FPS=", snappedf(intervals.size() * 1000000.0 / total_usec, 0.01),
 		" frame p95=", snappedf(intervals[int(intervals.size() * 0.95)], 0.01), " p99=", snappedf(intervals[int(intervals.size() * 0.99)], 0.01), " max=", snappedf(intervals.back(), 0.01),
 		" ms, GPU median=", snappedf(gpu[gpu.size() >> 1], 0.01), " CPU median=", snappedf(cpu[cpu.size() >> 1], 0.01), " ms")
@@ -104,7 +114,31 @@ func review(measure: bool) -> void:
 	var wall_switch := scene.get_node("Utility/Switch")
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
 	print(root.size, " Device ", RenderingServer.get_video_adapter_name(), " VSync ", DisplayServer.window_get_vsync_mode())
+	check(DisplayServer.window_get_vsync_mode() == DisplayServer.VSYNC_DISABLED and root.scaling_3d_scale == 1.0, "uncapped native scale")
 	await ticks(35)
+	if "effects" in OS.get_cmdline_user_args():
+		await effects()
+		return
+	if "sustained" in OS.get_cmdline_user_args():
+		aim(Vector3(-0.1, 1.13, 3.9))
+		await ticks(65)
+		await sample("sustained checkout", 30000000)
+		scene.set_power(&"main_shop", false)
+		scene.set_power(&"checkout", false)
+		await timed_state("store circuits off")
+		scene.set_power(&"main_shop", true)
+		scene.set_power(&"checkout", true)
+		await timed_state("store circuits restored")
+		await stand(Vector3(-2.15, 0, 0.82), Vector3(-1.51, 1.22, -0.27))
+		await ticks(65)
+		await sample("sustained stock", 30000000)
+		scene.get_node("Storefront/Entrance").open_door()
+		await stand(Vector3(0, 0, -3.5), Vector3(0, 1.65, 19))
+		await ticks(70)
+		Input.action_press("move_forward")
+		await sample("traversal", 65000000)
+		Input.action_release("move_forward")
+		return
 
 	for view in [
 		["checkout", player.position, Vector3(-0.1, 1.13, 3.9)],
@@ -131,8 +165,21 @@ func review(measure: bool) -> void:
 		if measure:
 			await ticks(65)
 			await sample(label)
-		elif label != "windows":
+		else:
 			await capture(label)
+	if not measure:
+		await stand(Vector3(6.8, 0, 18.9), Vector3(1, 0.2, 11))
+		await capture("reflection")
+		await stand(Vector3(0.5, 0, 19.27), Vector3(0.0, 2.66, 12.0))
+		await capture("station")
+		await stand(Vector3(2.57, 0, -5.48), Vector3(3.33, 1.41, -8.66))
+		wall_switch.set_power(false)
+		await capture("dark")
+		torch.set_power(true)
+		await capture("beam")
+		scene.set_power(&"storage", false)
+		await stand(Vector3(-1.58, 0, -5.17), Vector3(-4.2, 0.92, -8.33))
+		await capture("texture")
 	if measure:
 		player.position = Vector3(0, 0, -3.7)
 		aim(Vector3(0, 1.65, 16))
@@ -154,18 +201,57 @@ func review(measure: bool) -> void:
 		check(player.position.z < -1.0, "sprinted back inside " + str(player.position))
 
 
+func timed_state(label: String) -> void:
+	await ticks(55)
+	await sample(label, 3000000)
+
+
+func effects() -> void:
+	await stand(Vector3(6.8, 0, 18.9), Vector3(1, 0.2, 11))
+	scene.get_node("Rain").enabled = false
+	scene.reflection_strength = 0.0
+	var ground: MeshInstance3D = scene.ground
+	var wet := ground.material_override
+	ground.material_override = null
+	await timed_state("dry")
+	ground.material_override = wet
+	await timed_state("wet")
+	scene.reflection_strength = 0.72
+	await timed_state("reflected")
+	scene.get_node("Rain").enabled = true
+	await timed_state("rain")
+	await stand(Vector3(-2.15, 0, 0.82), Vector3(-1.51, 1.22, -0.27))
+	await timed_state("stock full")
+	scene.glow = false
+	await timed_state("no glow")
+	scene.fixture_shadows = false
+	await timed_state("no fixed shadows or glow")
+	scene.fixture_shadows = true
+	scene.glow = true
+	await stand(Vector3(2.96, 0, -6.11), Vector3(3.29, 1.49, -8.65))
+	scene.set_power(&"utility", false)
+	await timed_state("dark")
+	var lens := torch.light_projector
+	torch.light_projector = null
+	torch.set_power(true)
+	await timed_state("bare")
+	torch.light_projector = lens
+	await timed_state("projector")
+
+
 func run() -> void:
 	root.unfocusable = true
 	setup()
 	torch = cam.get_node("Flashlight")
 	var args := OS.get_cmdline_user_args()
-	if "measure" in args or "capture" in args or "placement" in args:
+	if "effects" in args or "sustained" in args or "measure" in args or "capture" in args or "placement" in args:
 		if DisplayServer.get_name() == "headless":
 			printerr("Capture and measurement require a graphical display.")
 			quit(1)
 			return
 		if "placement" in args:
 			await RenderingServer.frame_post_draw
+			check_night()
 			check_furnishings()
 		else:
 			await review("measure" in args)
@@ -175,13 +261,76 @@ func run() -> void:
 	quit(failures)
 
 
+func check_night() -> void:
+	check(torch.light_projector != null and torch.spot_range == 14.0 and torch.shadow_enabled, "projected shadow light")
+	var rain := scene.get_node("Rain")
+	check(rain.visible and rain.get_child_count() == 4, "outdoor rain")
+	var drops := 0
+	for zone: MultiMeshInstance3D in rain.get_children():
+		var bounds := zone.custom_aabb
+		drops += zone.multimesh.visible_instance_count
+		check(bounds.position.z > 5.25 and not bounds.intersects(AABB(
+				Vector3(-6.8, 0, 10.46), Vector3(13.6, 5.2, 6.08))), "shelter exclusion")
+		if DisplayServer.get_name() != "headless":
+			var contained := true
+			for i in zone.multimesh.instance_count:
+				var pos := zone.multimesh.get_instance_transform(i).origin
+				var margin := Vector3(0.55, 0, 0.02)
+				contained = contained and bounds.has_point(pos - margin) and bounds.has_point(pos + margin)
+			check(contained, "rain seeds plus drift")
+	print("visible drops ", drops)
+	var density: float = rain.amount
+	rain.amount = 0.0
+	check(not rain.visible, "zero rain")
+	rain.amount = density
+	rain.enabled = false
+	check(not rain.visible, "rain off")
+	rain.enabled = true
+	check(rain.visible, "rain restored")
+	var wet: ShaderMaterial = scene.ground.material_override
+	check(wet.get_shader_parameter("asphalt") == scene.ground.mesh.material.albedo_texture, "Asphalt001 reused")
+	scene.glow = false
+	scene.distance_fog = false
+	scene.fixture_shadows = false
+	scene.reflection_strength = 0.0
+	var env: Environment = scene.get_node("WorldEnvironment").environment
+	check(not env.glow_enabled and not env.fog_enabled and not scene.get_node("Storage/WorkLight").shadow_enabled
+			and wet.get_shader_parameter("strength") == 0.0 and torch.shadow_enabled, "optional effects off")
+	scene.glow = true
+	scene.distance_fog = true
+	scene.fixture_shadows = true
+	scene.reflection_strength = 0.72
+	check(env.glow_enabled and env.fog_enabled and scene.get_node("Storage/WorkLight").shadow_enabled
+			and wet.get_shader_parameter("strength") > 0.0, "optional effects on")
+	for circuit: StringName in scene.CIRCUITS:
+		var members := get_nodes_in_group(circuit)
+		check(not members.is_empty(), "circuit " + circuit)
+		for on: bool in [false, true]:
+			scene.set_power(circuit, on)
+			var synced := true
+			for item in members:
+				if item is ElectricalSwitch:
+					synced = synced and item.powered == on and item.lights[0].visible == on
+					synced = synced and item.diffusers[0].get_active_material(0).emission_enabled == on
+				elif item is Light3D:
+					synced = synced and item.visible == on
+				elif item is MeshInstance3D:
+					synced = synced and item.get_active_material(0).emission_enabled == on
+				elif item is Label3D:
+					synced = synced and item.shaded != on
+			if circuit in [&"canopy", &"signage"]:
+				synced = synced and wet.get_shader_parameter(circuit) == float(on)
+			check(synced, "%s fixtures and power %s" % [circuit, on])
+
+
 func tests() -> void:
 	await ticks(12)
+	check_night()
 	check(player.is_on_floor() and player.position.distance_to(Vector3(4.83, 0, -1.65)) < 0.01, "checkout spawn")
 	check(cam.current and not torch.visible and hud.dot.visible, "camera, flashlight and reticle")
 	check(scene.get_node("Storage").find_children("*Carton", "StaticBody3D").size() == 4, "cartons")
 	for surface: String in ["Shop/Shell/Tiles", "Storage/Floor", "Utility/Floor", "Forecourt/Paving/Asphalt"]:
-		var material: StandardMaterial3D = scene.get_node(surface).get_active_material(0)
+		var material: StandardMaterial3D = scene.get_node(surface).mesh.material
 		check(material.normal_enabled and material.uv1_world_triplanar, surface + " normal and scale")
 		var expected := Vector2(2048, 1475 if surface.ends_with("Asphalt") else 2048)
 		for map: Texture2D in [material.albedo_texture, material.normal_texture, material.roughness_texture]:

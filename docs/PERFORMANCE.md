@@ -1,5 +1,21 @@
 # Performance baseline
 
+## Task 008 rainy station
+
+See the [consolidated benchmarks and effect samples](../reviews/task008/README.md#performance) for ten matching views and routes, both Task 007 baselines, frame percentiles, draw counts and memory. Iris Xe on Mobile / D3D12 at native 1280 × 720 with VSync off averaged 87.38–248.78 FPS across the short samples. Sustained checkout recorded 101.85 FPS and 15.83 ms p99 with a 25.80 ms maximum. The 65-second traversal completed eight turns at 231.65 FPS and 7.66 ms p99. Background load and power state varied.
+
+Run the [harness](../tools/station_review.gd) from the project root after import with [the Godot path](../AGENTS.md). The final command replaces Task 008 review images. For historical captures use the corresponding checkpoint.
+
+```powershell
+& $godot --headless --path . --fixed-fps 60 --script res://tools/station_review.gd
+& $godot --path . --script res://tools/station_review.gd
+& $godot --path . --script res://tools/station_review.gd -- placement
+& $godot --path . --script res://tools/station_review.gd -- measure
+& $godot --path . --script res://tools/station_review.gd -- effects
+& $godot --path . --script res://tools/station_review.gd -- sustained
+& $godot --path . --script res://tools/station_review.gd -- capture
+```
+
 ## Task 007 furnished station
 
 Godot 4.8 Stable, Windows, Iris Xe, Mobile / D3D12. The [review script](../tools/station_review.gd) checked 1280 × 720 per sample, confirmed VSync mode 0 and recorded real post-draw intervals. Viewport CPU and GPU times measure rendering. Same warm-up and duration as Task 006 below. Movement endpoints confirmed a 13.78 m walk and 21.08 m sprint through the entrance.
@@ -21,7 +37,7 @@ Checkout GPU median rose from the recorded 7.54 to 9.65 ms. The final run stayed
 
 Timing varied substantially. A repeat of the archived Task 006 build immediately before the final run averaged 234.38 FPS at checkout (2.04 ms GPU), 399.94 in storage, 448.67 with the beam, 239.46 outside, 315.04 walking and 253.41 sprinting. Its longest frame was 35.60 ms in storage. A separate optimized Task 007 pass reached 210.53 FPS at checkout and had a 16.72 ms exterior spike. Power state and background load were uncontrolled. These short samples cannot isolate the exact furnishing cost or guarantee sustained performance.
 
-Run the commands below for Task 007. Also run `& $godot --path . --script res://tools/station_review.gd -- placement` to verify real MultiMesh transforms. Use the Task 006 checkpoint for the original capture set.
+Use checkpoint `cff05ca` to run the commands below for Task 007. Also run `& $godot --path . --script res://tools/station_review.gd -- placement` to verify real MultiMesh transforms. Use the Task 006 checkpoint for the original capture set.
 
 ## Task 006 station
 

@@ -4,7 +4,17 @@
 [ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_08/floor_tiles_08_nor_gl_2k.jpg" id="Normal"]
 [ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_08/floor_tiles_08_rough_2k.jpg" id="Roughness"]
 
+[ext_resource type="Texture2D" path="res://assets/textures/shop_contact.png" id="Contact"]
+
 [resource]
+ao_enabled = true
+ao_light_affect = 0.82
+ao_texture = ExtResource("Contact")
+ao_on_uv2 = true
+uv2_triplanar = true
+uv2_world_triplanar = true
+uv2_scale = Vector3(0.08333333, 1, 0.11111111)
+uv2_offset = Vector3(0.5, 0, 0.5)
 albedo_color = Color(1, 1, 1, 1)
 albedo_texture = ExtResource("Color")
 roughness_texture = ExtResource("Roughness")

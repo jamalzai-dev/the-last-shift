@@ -1,5 +1,9 @@
 # Decisions
 
+## Task 008
+
+A trial one-time exterior probe contributed little from the pump lane. Approximate the fixed luminous surfaces directly in the asphalt shader so turning off a circuit removes its reflection immediately. Keep dynamic direct light for switchable rooms. Static contact occlusion works without a level-wide UV unwrap or baked power state. The [review](../reviews/task008/README.md) records the trade-offs.
+
 ## Task 007
 
 Creator approval of the Task 006 station permits the F5 switch. Keep both test scenes on F6. Honor the Innerscene download restriction and use four verified CC0 alternatives. Keep one five-door refrigerated bank to suit the west wall. Use reduced shelf meshes with shared textures and original scale for the till. The phone and pump use their original GLBs directly. [Asset records](ASSET_LICENSES.md)

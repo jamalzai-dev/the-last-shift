@@ -159,15 +159,15 @@ mesh = SubResource("Mesh_WorkDiffuser58")
 position = Vector3(-3.3, 2.83, -6.69)
 rotation = Vector3(-1.5707963, 0, 0)
 light_color = Color(1, 0.86, 0.69, 1)
-light_energy = 2.35
-light_cull_mask = 9
+light_energy = 1.96
+light_cull_mask = 8
 shadow_enabled = true
 spot_range = 5.36
 spot_attenuation = 1.05
-spot_angle = 77
-spot_angle_attenuation = 0.91
+spot_angle = 66
+spot_angle_attenuation = 1.45
 
-[node name="Switch" parent="." node_paths=PackedStringArray("lights", "diffusers") instance=ExtResource("Switch")]
+[node name="Switch" parent="." node_paths=PackedStringArray("lights", "diffusers") instance=ExtResource("Switch") groups=["storage"]]
 position = Vector3(-2.39, 1.43, -4.754)
 rotation = Vector3(0, 3.1415927, 0)
 lights = [NodePath("../WorkLight"), NodePath("../Bounce")]
@@ -210,9 +210,9 @@ position = Vector3(-1.125, 0.6213, -7.25)
 
 [node name="Bounce" type="OmniLight3D" parent="."]
 position = Vector3(-3.3, 1.76, -6.69)
-light_cull_mask = 9
+light_cull_mask = 8
 light_color = Color(1, 0.88, 0.73, 1)
-light_energy = 0.47
+light_energy = 0.156
 light_specular = 0.0
 omni_range = 4.5
 omni_attenuation = 0.65

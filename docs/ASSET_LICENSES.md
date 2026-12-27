@@ -1,5 +1,9 @@
 # Asset licenses
 
+## Task 008 lighting and weather
+
+Original project work by Codex for The Last Shift, generated locally at $0. [night_maps.gd](../tools/night_maps.gd) writes three linear grayscale PNGs in `assets/textures/`. The 256² reflector uses a radial falloff, the 512² ponding map uses Godot FastNoiseLite and the 512 × 384 shop contact mask uses furniture footprints. The two spatial shaders in `assets/materials/station/` and rain quads are original. No new third-party files or credit requirements. The wet material reads the unchanged CC0 Asphalt 001 set listed below.
+
 ## Task 007 furnishings
 
 All six assets are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Their publishers permit commercial game use, modification and redistribution without required credit. The [file manifest](../art_source/third_party/task007.json) records the selected official URLs, sizes and hashes. No purchase, training or AI generation was involved in preparing these files.

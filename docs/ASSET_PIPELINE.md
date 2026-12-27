@@ -1,5 +1,9 @@
 # Blender to Godot
 
+## Task 008 procedural maps
+
+The [offline generator](../tools/night_maps.gd) runs with `& $godot --headless --path . --script res://tools/night_maps.gd`. Run in a staging copy to compare revised maps. Regenerate the floor contact mask if shelf or counter footprints change. The shop tile uses this mask on world triplanar UV2. The original 2K JPEGs remain unchanged. The forecourt override samples Asphalt001 on world X/Z at the original scale. No Blender pass is required.
+
 ## Task 007 asset preparation
 
 The [source record](ASSET_LICENSES.md) lists sizes and creators. Measurements are local width × height × depth in metres after placement scaling. Counts exclude wrapper details. The triangle counts cover one complete instance at full runtime detail.

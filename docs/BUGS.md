@@ -1,5 +1,11 @@
 # Bugs
 
+## Task 008 · Night review
+
+- The final creator check for Task 007 remains open. Startup, graphical traversal and inspection of fresh captures including both types of glass found no reproducible defect before checkpoint `cff05ca`.
+- A temporary test cleared the active SpotLight3D projector without retaining the texture. Godot reported `Parameter "t" is null` in `texture_remove_from_decal_atlas` once per scene despite exit 0. Retaining a Texture2D reference through the swap and restoring it produced a clean three-scene run with identical restored images. The tracked effect benchmark already holds this reference. Gameplay only toggles visibility.
+- A 25.80 ms maximum occurred in the sustained checkout run. Watch for repeat stalls or distracting rain and reflections in [desktop review](../reviews/task008/README.md#creator-playtest). No physical-input result has been supplied for Task 008.
+
 ## Furnishing review · Task 007
 
 - The dummy renderer returned identity transforms for every MultiMesh instance, causing eight false placement failures. Check counts headlessly and use the graphical `placement` pass to inspect actual transforms. All eight bays passed on D3D12.

@@ -2,18 +2,21 @@
 
 [ext_resource type="Script" path="res://scripts/player/flashlight_controller.gd" id="1_flashlight"]
 
+[ext_resource type="Texture2D" path="res://assets/textures/reflector.png" id="Lens"]
+
 [node name="Flashlight" type="SpotLight3D"]
 visible = false
 position = Vector3(0.06, -0.06, 0)
 light_color = Color(1, 0.96, 0.89, 1)
-light_energy = 1.95
+light_energy = 4.5
+light_projector = ExtResource("Lens")
 shadow_enabled = true
 shadow_bias = 0.025
 shadow_normal_bias = 0.35
 spot_range = 14.0
-spot_angle = 24.0
-spot_attenuation = 1.25
-spot_angle_attenuation = 1.6
+spot_angle = 35.0
+spot_attenuation = 1.03
+spot_angle_attenuation = 0.68
 script = ExtResource("1_flashlight")
 
 [node name="SwitchSound" type="AudioStreamPlayer" parent="."]

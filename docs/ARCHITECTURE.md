@@ -1,8 +1,8 @@
 # Architecture
 
-## Gas station · Tasks 006–007
+## Gas station · Tasks 006–008
 
-[GasStation](../scenes/levels/gas_station.tscn) is the F5 entry point. It owns WorldEnvironment, one unchanged Player and nine [section scenes](../scenes/levels/station/). All sections use station coordinates in metres. The tile surface is Y = 0. The front faces +Z. The player starts at (4.83, 0.02, −1.65) behind checkout.
+[GasStation](../scenes/levels/gas_station.tscn) is the F5 entry point. It owns WorldEnvironment, one Player and nine [section scenes](../scenes/levels/station/). All sections use station coordinates in metres. The tile surface is Y = 0. The front faces +Z. The player starts at (4.83, 0.02, −1.65) behind checkout.
 
 | Section | Interior or footprint | Contents |
 | --- | --- | --- |
@@ -14,13 +14,19 @@
 | Roadside | Beyond the playable area | Road, ground, poles and one static treeline mesh |
 | Retail | Three runs of 3, 3 and 2 bays | Four clear passages from west to east measure 1.21, 1.17, 1.19 and 1.33 m. The shortened east run keeps the view to EXIT open. |
 | Workstation | Y = 1.075 m on the mats | Stable paths `Workstation/Register` and `Workstation/Telephone` are static bodies. Receipts, clipboard and pencil are visual details. |
-| Dispensers | X ±3.53, Y 0.196, Z 14.135 m | WestPump and EastPump face the center lane. The canopy lights include prop layer 1. |
+| Dispensers | X ±3.53, Y 0.196, Z 14.135 m | WestPump and EastPump face the center lane. The station assigns dispenser meshes to the exterior render layer. |
 
-[Gondolas](../scenes/props/gondola.tscn) have one collider each. [Stock placement](../scripts/props/stock_shelves.gd) reads four shared package meshes on startup, uses an Inspector layout number and emits 29 MultiMesh batches across eight bays. Stock appears at run time. Price text culls at 3.5 m. Packages have no individual scripts, shadows, physics or interaction. The cooler uses five front glass panes, emissive strips and no added lights.
+[Gondolas](../scenes/props/gondola.tscn) have one collider each. [Stock placement](../scripts/props/stock_shelves.gd) reads four shared package meshes on startup, uses an Inspector layout number and emits 29 MultiMesh batches across eight bays. Stock appears at run time. Price text culls at 3.5 m. Packages have no individual scripts, shadows, physics or interaction. The cooler uses five front glass panes, emissive strips and a local spill light.
 
 The two rear rooms open independently off the shop. [StationDoor](../scenes/props/station_door.tscn) inherits the interactive door, fits the threshold to the wall and adds stops and a kick plate. An optional display name identifies the leaf in the existing HUD. The door probe and movement code are unchanged. Static boxes handle contact and block the interaction ray on layer 1.
 
-Render layers 2–5 separate utility, shop, storage and exterior surfaces. Shared props use layer 1. Each rear switch controls the work light, diffuse fill and diffuser. Only the front-east shop spot and storage spot cast fixed shadows. The original flashlight covers all sections.
+## Station lighting and weather
+
+[Station lighting](../scripts/props/station_lighting.gd) assigns imported meshes to their section at startup. Render layers 2–7 separate utility, shop, storage, exterior fixtures, asphalt and rain. Collision layers stay unchanged. The shop uses four spots and five short fills. The canopy has four spots and one bounce. Only EastFront and the storage work light cast fixed shadows. The camera light covers all rooms.
+
+Call `station.set_power(&"main_shop", false)` after ready. The six local groups are `main_shop` (also cooler and EXIT), `checkout`, `storage`, `utility`, `canopy` and `signage` (both fasciae and porch). The two rear groups delegate to the existing ElectricalSwitch. Other groups update lights, diffuser materials and lettering together. Exterior changes also gate the rain highlights and [wet material](../assets/materials/station/wet.gdshader) independently. Update its metre coordinates when moving the fascia or panels. The road keeps the original asphalt.
+
+The GasStation Inspector exposes reflection strength, fixture shadows, glow and distance fog. The [Rain](../scripts/props/station_rain.gd) child exposes enabled and amount. These setters work at runtime. Review the [zone bounds, performance and limits](../reviews/task008/README.md) before moving a roof or extending the map.
 
 ## Production asset review
 
@@ -72,7 +78,7 @@ The physical W, A, S, D and Shift keys map to `move_forward`, `move_left`, `move
 
 ## Flashlight, door and utilities
 
-- **Flashlight**. `Player/Head/CameraEffects/Camera3D/Flashlight` instances `scenes/player/flashlight.tscn`. F uses the same gameplay input gate as E. The SpotLight3D defaults to a 14 m range, 24° half-angle, energy 1.95, range attenuation 1.25, angle attenuation 1.6, and warm-white RGB (1.00, 0.96, 0.89). Shadows are enabled. Tune these in the light Inspector. `set_power(on)` changes visibility, which removes it from lighting when off. The light starts off and sits 6 cm right and down with its direction parallel to the camera.
+- **Flashlight**. `Player/Head/CameraEffects/Camera3D/Flashlight` instances `scenes/player/flashlight.tscn`. F uses the same gameplay input gate as E. The SpotLight3D defaults to a 14 m range, 35° half-angle, energy 4.5, [grayscale projector](../assets/textures/reflector.png), range attenuation 1.03, angle attenuation 0.68, and warm-white RGB (1.00, 0.96, 0.89). Shadows are enabled. Tune these in the light Inspector. `set_power(on)` changes visibility, which removes it from lighting when off. The light starts off and sits 6 cm right and down with its direction parallel to the camera.
 - **Door**. `scenes/props/interactive_door.tscn` contains a static frame and an AnimatableBody3D hinge. Its box collider, visual subtree and Interactable share the hinge. Closed, opening, open and closing states drive the contextual prompt. Each physics update probes conservative boxes along the angular sweep on layer 1 before applying one transform to the hinge. It pauses in place when blocked and resumes after clearance. This includes the player and solid props. Physics moves the door after the player’s tick.
 - **Door API**. `open_door()` and `close_door()` return whether a swing started. `lock()` requires a closed door, and `unlock()` releases the lock. Configure **Starts Locked**, angle, direction and duration on the instance. The signals are `state_changed`, `lock_changed` and `obstruction_changed`. Keep the leaf collider aligned with its hinge and check clearance on the selected swing side when placing or scaling a frame. Use unscaled instances and resize the collider for new leaves.
 - **Electrical switch**. `scenes/props/electrical_switch.tscn` uses the same Interactable for both rooms. Set **Lights**, optional **Diffusers** and **Starts On**. `set_power(on)` applies a consistent state and `power_changed(on)` reports transitions. A switched diffuser restores its original material override when power returns. The main room’s test button retains its own cap and indicator response.
