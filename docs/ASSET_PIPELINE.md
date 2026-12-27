@@ -1,5 +1,16 @@
 # Blender to Godot
 
+## Task 011 · Tagged brass key
+
+Run Blender 5.3.1 with the [existing setup](../tools/blender/README.md) and a fresh output directory.
+
+```powershell
+$revision = Join-Path $env:TEMP ('Key review ' + [guid]::NewGuid())
+& $blender -b --factory-startup --python-exit-code 1 -P tools/blender/spare_key.py -- $revision
+```
+
+The generator exports one UV-mapped mesh, 2,706 triangles, three Principled materials and no texture maps. It checks reimported normals and UVs and renders a 768 × 480 preview offline. Bounds in Godot are 112.88 × 4.00 × 28 mm with the origin on the supporting plane. The stockroom shelf surface measured 1.14657 m. The wrapper sits at 1.1467 m and extends a 27 × 19 × 14 cm target just beyond the rack's solid face.
+
 ## Task 008 procedural maps
 
 The [offline generator](../tools/night_maps.gd) runs with `& $godot --headless --path . --script res://tools/night_maps.gd`. Run in a staging copy to compare revised maps. Regenerate the floor contact mask if shelf or counter footprints change. The shop tile uses this mask on world triplanar UV2. The original 2K JPEGs remain unchanged. The forecourt override samples Asphalt001 on world X/Z at the original scale. No Blender pass is required.

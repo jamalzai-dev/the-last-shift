@@ -1,8 +1,14 @@
 extends Node
-## One instance per station. Only the active task's props accept E.
+## One instance per station. The journal reads this shift’s live discoveries.
 const Text := preload("res://scripts/narrative/shift_text.gd")
 const Chapter := Text.Chapter
 const Step := Text.Step
+const Document := Text.Document
+const Clue := Text.Clue
+
+var inventory := KeyInventory.new()
+var documents: Array[Text.Document] = []
+var clues: Array[Text.Clue] = []
 
 signal objective_changed(step: Text.Step)
 signal cue_started(id: StringName)
@@ -15,6 +21,8 @@ signal cue_started(id: StringName)
 @onready var player: CharacterBody3D = $"../Player"
 @onready var ray: RayCast3D = $"../Player/Head/CameraEffects/Camera3D/PlayerInteractor"
 @onready var hud: CanvasLayer = $ShiftHUD
+@onready var journal: Control = $ShiftHUD/Layout/Journal
+@onready var pickup: StaticBody3D = $"../Storage/SpareKey"
 @onready var clock: Timer = $Clock
 @onready var audio: Node3D = $"../Audio"
 @onready var carton: StaticBody3D = $"../Storage/UpperCarton"
@@ -28,6 +36,8 @@ var chapter := Chapter.ROUTINE
 var step := Step.READ
 var _props: Dictionary[Interactable, Text.Step] = {}
 var _paper: Interactable
+var _memo: Interactable
+var _previous_suspension: bool
 var _back: Interactable
 var _side: Interactable
 var _panel: Interactable
@@ -40,6 +50,11 @@ var _saying := false
 
 
 func _ready() -> void:
+	pickup.bind(inventory, player)
+	inventory.acquired.connect(_found)
+	journal.document_requested.connect(_review)
+	journal.close_requested.connect(_close_journal)
+	_memo = _bind($"../Utility/KeyNote", Step.FIND, tr("Staff memo"), tr("Read memo"))
 	_paper = _bind($"../Workstation/Clipboard/Paper", Step.READ, tr("Night shift"), tr("Read checklist"))
 	_bind(carton, Step.COLLECT, tr("Milk box"), tr("Take milk box"))
 	_bind(dairy, Step.STOCK, tr("03 Dairy"), tr("Restock milk"))
@@ -73,7 +88,9 @@ func _enter(next: Text.Step, completed := "", notify := true) -> void:
 		chapter = Chapter.FAILURE
 	for prop in _props:
 		prop.enabled = _props[prop] == step
-	_paper.enabled = step < Step.WAIT or step == Step.LIMIT
+	_memo.enabled = step >= Step.FIND
+	_paper.enabled = step < Step.WAIT or step >= Step.FIND
+	pickup.component.enabled = pickup.visible and _can_browse()
 	if notify:
 		_show_task(completed)
 	elif step == Step.SILENCE:
@@ -82,28 +99,65 @@ func _enter(next: Text.Step, completed := "", notify := true) -> void:
 	objective_changed.emit(step)
 
 
-func _show_task(completed := "", recall := false) -> void:
+func current_instruction() -> String:
+	if step == Step.FIND and Document.MEMO in documents:
+		return tr("Look above the delivery box on the right shelf in the stockroom.")
 	var instruction := tr(Text.TASKS[step][1])
 	if step == Step.CHECK:
 		if not _back.enabled:
 			instruction = tr(Text.SIDE_LEFT)
 		elif not _side.enabled:
 			instruction = tr(Text.BACK_LEFT)
-	hud.objective(chapter, tr(Text.TASKS[step][0]), instruction, completed, recall, step)
+	return instruction
+
+
+func _show_task(completed := "", recall := false) -> void:
+	hud.objective(chapter, tr(Text.TASKS[step][0]), current_instruction(), completed, recall, step)
+
+
+func _can_browse() -> bool:
+	return step not in [Step.WAIT, Step.LISTEN, Step.SILENCE, Step.RESTORED, Step.FOOTSTEPS] \
+		and (step != Step.OPEN or _panel.enabled)
+
+
+func _found(item: KeyItem) -> void:
+	if item.id == pickup.item.id and step == Step.FIND:
+		_enter(Step.LIMIT, "", false)
+	var toast: Tween = hud.found(item)
+	if step == Step.LIMIT:
+		toast.tween_callback(_show_task)
 
 
 func _input(event: InputEvent) -> void:
+	var toggle := event.is_action_pressed(&"journal")
+	var cancel := event.is_action_pressed(&"ui_cancel")
 	if hud.note.visible:
-		if event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_cancel"):
+		if event.is_action_pressed(&"interact") or cancel:
 			_close_note()
+		elif toggle and journal.visible:
+			hud.close_document()
+			_close_journal()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed(&"show_objective") and ray.accepts_gameplay_input():
-		_show_task("", true)
-		get_viewport().set_input_as_handled()
+	elif journal.visible:
+		if toggle or cancel:
+			_close_journal()
+			get_viewport().set_input_as_handled()
+		# Let mouse, focus and accept events reach the journal's native buttons.
+	elif ray.accepts_gameplay_input():
+		if toggle and _can_browse():
+			_suspend()
+			hud.dismiss_objective()
+			journal.open(self)
+			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed(&"show_objective"):
+			_show_task("", true)
+			get_viewport().set_input_as_handled()
 
 
-func _open_note(prop: Interactable) -> void:
-	_reading = prop
+func _suspend() -> void:
+	_previous_suspension = player.controls_suspended
+	player.velocity.x = 0
+	player.velocity.z = 0
 	_previous_mouse = Input.mouse_mode
 	_previous_gate = ray.gameplay_input_enabled
 	_previous_hud = $"../Player/GameplayHUD".visible
@@ -111,17 +165,52 @@ func _open_note(prop: Interactable) -> void:
 	ray.gameplay_input_enabled = false
 	$"../Player/GameplayHUD".hide()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	hud.reading(true, prop != _paper, prop == _back, step)
 
 
-func _close_note() -> void:
-	hud.reading(false)
-	player.controls_suspended = false
+func _restore() -> void:
+	player.controls_suspended = _previous_suspension
 	ray.gameplay_input_enabled = _previous_gate
 	$"../Player/GameplayHUD".visible = _previous_hud
 	if get_window().has_focus():
 		Input.mouse_mode = _previous_mouse
-	if _reading != _paper:
+
+
+func _close_journal() -> void:
+	journal.hide()
+	_restore()
+	_show_task("", true)
+
+
+func _review(doc: Text.Document) -> void:
+	if doc not in documents:
+		return
+	if journal.visible:
+		journal.hide_page()
+	hud.show_document(doc, step)
+
+
+func _open_note(prop: Interactable) -> void:
+	_reading = prop
+	_suspend()
+	var doc := Document.CHECKLIST
+	if prop == _back:
+		doc = Document.BACK
+	elif prop == _side:
+		doc = Document.SIDE
+	elif prop == _memo:
+		doc = Document.MEMO
+	if doc not in documents:
+		documents.append(doc)
+	_review(doc)
+
+
+func _close_note() -> void:
+	hud.close_document()
+	if journal.visible:
+		journal.return_to_documents()
+		return
+	_restore()
+	if _reading == _back or _reading == _side:
 		_reading.enabled = false
 		if _side.enabled or _back.enabled:
 			_show_task(tr("1 of 2 boxes checked"))
@@ -135,9 +224,9 @@ func _close_note() -> void:
 
 
 func _use(actor: CharacterBody3D, prop: Interactable) -> void:
-	if actor != player or not prop.enabled or hud.note.visible:
+	if actor != player or not prop.enabled or hud.note.visible or journal.visible:
 		return
-	if prop == _paper or (step == Step.CHECK and _props[prop] == Step.CHECK):
+	if prop == _paper or prop == _memo or (step == Step.CHECK and _props[prop] == Step.CHECK):
 		_open_note(prop)
 		return
 	if _props[prop] != step:
@@ -160,6 +249,7 @@ func _use(actor: CharacterBody3D, prop: Interactable) -> void:
 			clock.start(Text.PAUSES[0])
 		Step.OPEN:
 			prop.enabled = false
+			pickup.component.enabled = false
 			_swing(true)
 		Step.RESET:
 			breaker.set_power(true)
@@ -202,6 +292,7 @@ func _timeout() -> void:
 		Step.LISTEN:
 			_dialogue()
 		Step.SILENCE:
+			clues.append(Clue.BLACKOUT)
 			station.cut_supply()
 			_enter(Step.OPEN)
 		Step.RESTORED:
@@ -212,7 +303,7 @@ func _timeout() -> void:
 			_cue(&"strides", source)
 			clock.start(6.0)
 		Step.FOOTSTEPS:
-			_enter(Step.LIMIT)
+			_enter(Step.LIMIT if inventory.owns(pickup.item.id) else Step.FIND)
 
 
 func _dialogue() -> void:
@@ -225,6 +316,7 @@ func _dialogue() -> void:
 		if _line < Text.LINES.size():
 			clock.start(Text.PAUSES[_line])
 		else:
+			clues.append(Clue.WARNING)
 			_enter(Step.SILENCE, "", false)
 			clock.start(blackout_delay)
 	_saying = not _saying
@@ -232,4 +324,8 @@ func _dialogue() -> void:
 
 func _cue(id: StringName, at: Vector3) -> void:
 	if audio.play_cue(id, station.to_global(at)):
+		if id == &"knocks":
+			clues.append(Clue.KNOCK)
+		elif id == &"strides":
+			clues.append(Clue.STEPS)
 		cue_started.emit(id)

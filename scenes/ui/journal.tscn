@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/journal.gd" id="Journal"]
+[ext_resource type="Theme" path="res://scenes/ui/gameplay_theme.tres" id="Theme"]
+[ext_resource type="Shader" path="res://scenes/ui/paper_wear.gdshader" id="Wear"]
+
+[sub_resource type="ShaderMaterial" id="Grain"]
+shader = ExtResource("Wear")
+
+[node name="Journal" type="Control"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("Theme")
+script = ExtResource("Journal")
+
+[node name="Page" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.025, 0.046, 0.047, 0.90)
+
+[node name="Desk" type="Control" parent="Page"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -548
+offset_right = 548
+offset_top = -300
+offset_bottom = 300
+
+[node name="Mark" type="Polygon2D" parent="Page/Desk"]
+position = Vector2(2, 3)
+scale = Vector2(0.69, 0.69)
+color = Color(0.79, 0.38, 0.28, 1)
+polygon = PackedVector2Array(0, 28, 7, 0, 16, 0, 26, 17, 30, 0, 39, 0, 32, 28, 23, 28, 13, 11, 9, 28)
+
+[node name="Brand" type="Label" parent="Page/Desk"]
+offset_left = 39
+offset_top = 2
+theme_type_variation = &"ObjectCaption"
+text = "NORTHLINE    /    NIGHT SHIFT"
+
+[node name="Title" type="Label" parent="Page/Desk"]
+offset_top = 22
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 70
+text = "FIELD JOURNAL"
+
+[node name="Chapter" type="Label" parent="Page/Desk"]
+offset_left = 566
+offset_right = 1096
+offset_top = 68
+horizontal_alignment = 2
+theme_type_variation = &"Chapter"
+theme_override_font_sizes/font_size = 24
+
+[node name="Rule" type="ColorRect" parent="Page/Desk"]
+offset_top = 114
+offset_bottom = 116
+offset_right = 1096
+color = Color(0.76, 0.74, 0.63, 0.53)
+
+[node name="Tabs" type="VBoxContainer" parent="Page/Desk"]
+offset_top = 164
+offset_right = 267
+theme_override_constants/separation = 6
+
+[node name="Grain" type="ColorRect" parent="Page/Desk"]
+material = SubResource("Grain")
+offset_right = 267
+offset_bottom = 60
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Page/Desk"]
+offset_top = 164
+offset_left = 341
+offset_right = 1096
+theme_override_constants/separation = 7
+
+[node name="Footer" type="ColorRect" parent="Page/Desk"]
+offset_top = 536
+offset_bottom = 537
+offset_right = 1096
+color = Color(0.76, 0.74, 0.63, 0.34)
+
+[node name="Close" type="Button" parent="Page/Desk"]
+offset_top = 550
+offset_bottom = 598
+offset_left = 842
+offset_right = 1096
+text = "J   /   ESC     Close journal"

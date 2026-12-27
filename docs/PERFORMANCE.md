@@ -1,5 +1,17 @@
 # Performance baseline
 
+## Task 011 · Field Journal
+
+Godot 4.8 Stable, Mobile / Direct3D 12, Intel Iris Xe, 1280 × 720, default VSync and WASAPI. Real-time scripted input, no screenshot capture. [Reproduction commands](../reviews/task011/README.md#reproduce).
+
+| View | Average FPS | p95 / p99 / max ms | Median GPU / CPU ms |
+| --- | ---: | ---: | ---: |
+| Checkout through preview | 59.92 | 17.04 / 17.42 / 124.86 | — |
+| Flashlight on key | 60.04 | 17.08 / 17.31 / 18.59 | 12.77 / 1.09 |
+| Journal item page | 60.03 | 17.03 / 17.35 / 18.27 | 12.63 / 1.14 |
+
+The one full graphical route recorded 6,787 frame intervals over 113.265 s after warmup. It preceded the shelf height correction and final UI polish. The last two rows sample the corrected build for five seconds each, with a separate headless traversal running. Median times are viewport render measurements. These short stationary samples cannot rule out hitches during navigation or explain the slowest frame on the route.
+
 ## Task 010.1 After Hours
 
 Two full graphical routes with Godot 4.8 Stable, Mobile / Direct3D 12, Iris Xe, 1280 × 720, default VSync and WASAPI. Same warmup and synthetic input as Task 010. Neither measurement includes screenshot capture.

@@ -1,5 +1,11 @@
 # Decisions
 
+## Task 011
+
+Keep the key in the room from the start. Taking it early leaves the approved narrative intact and satisfies the later search automatically. The optional memo becomes readable after the footsteps, even if the player already has the key. Show the preview only once the encounter and pickup requirements are both met. Use one shared notice area to prevent competing text.
+
+Inventory ownership lasts for a single station instance. The four journal pages read existing story and inventory state. Paper review must never confirm a delivery twice. Keep the world running and withhold journal access during critical scripted beats.
+
 ## Task 010.2
 
 The creator approved the print design and interaction prompts but found the objective display too much like a dashboard. Keep the world visible behind objectives and phone dialogue. Establish hierarchy through type, spacing and a fixed fade. Keep the original dialogue clock and use glyph shadows for contrast. Review new UI against actual bright and dark scenes using the [native UI skill](../.agents/skills/godot-horror-ui/SKILL.md).

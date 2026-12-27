@@ -23,7 +23,7 @@ func check(ok: bool, label: String) -> void:
 		print("PASS ", label)
 
 
-func setup() -> void:
+func setup(simulate_modals := false) -> void:
 	scene = load("res://scenes/levels/gas_station.tscn").instantiate()
 	player = scene.get_node("Player")
 	cam = player.get_node("Head/CameraEffects/Camera3D")
@@ -31,16 +31,23 @@ func setup() -> void:
 	hud = player.get_node("GameplayHUD")
 	# Simulate only the OS mouse and focus gates in memory. Preserve physical key mapping.
 	var controller := GDScript.new()
-	controller.source_code = player.get_script().source_code.replace("Input.mouse_mode", "sim_mode") + "\nvar sim_mode: int = 0\n"
+	controller.source_code = player.get_script().source_code.replace("Input.mouse_mode", "sim_mode") + "\nvar sim_mode: int = 0\nvar sim_focus := true\n"
 	controller.source_code = controller.source_code.replace("func _notification(", "func simulated_notification(")
 	check(controller.reload() == OK, "simulate OS mouse mode")
 	player.set_script(controller)
 	var script := GDScript.new()
 	script.source_code = ray.get_script().source_code.replace("Input.mouse_mode", "player.sim_mode")
-	script.source_code = script.source_code.replace("get_window().has_focus()", "true")
+	script.source_code = script.source_code.replace("get_window().has_focus()", "player.sim_focus")
 	check(script.reload() == OK, "simulate focus")
 	ray.set_script(script)
 	ray.set("player", player)
+	if simulate_modals:
+		var shift := scene.get_node("Shift")
+		var modal := GDScript.new()
+		modal.source_code = shift.get_script().source_code.replace("Input.mouse_mode", "player.sim_mode")
+		modal.source_code = modal.source_code.replace("get_window().has_focus()", "player.sim_focus")
+		check(modal.reload() == OK, "simulate modal focus and capture")
+		shift.set_script(modal)
 	root.add_child(scene)
 	player.set("sim_mode", Input.MOUSE_MODE_CAPTURED)
 

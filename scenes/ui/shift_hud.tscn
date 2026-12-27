@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://scripts/ui/paper.gd" id="Paper"]
 [ext_resource type="Shader" path="res://scenes/ui/paper_wear.gdshader" id="Wear"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/journal.tscn" id="Journal"]
+
 [sub_resource type="ShaderMaterial" id="Grain"]
 shader = ExtResource("Wear")
 
@@ -77,6 +79,8 @@ horizontal_alignment = 1
 theme_type_variation = &"Dialogue"
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="Journal" parent="Layout" instance=ExtResource("Journal")]
 
 [node name="Note" type="ColorRect" parent="Layout"]
 anchor_right = 1.0

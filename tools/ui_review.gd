@@ -60,15 +60,15 @@ func run() -> void:
 		check(ui.get_node("Layout/Notice/Title").text == Text.TASKS[step][0], "task " + str(step))
 	# Direct document previews follow the controller’s modal HUD gate.
 	hud.hide()
-	ui.reading(true, false, false, Step.LOG)
+	ui.show_document(Text.Document.CHECKLIST, Step.LOG)
 	await ticks(12)
 	await inspect("checked")
 	check(ui.get_node("Layout/Note/Sheet").checked == 3, "reopened checklist marks")
 	for back: bool in [true, false]:
-		ui.reading(true, true, back)
+		ui.show_document(Text.Document.BACK if back else Text.Document.SIDE, Step.CHECK)
 		await ticks(13)
 		await inspect("delivery" if back else "side")
-	ui.reading(false)
+	ui.close_document()
 	hud.show()
 	aim(Vector3(0, 1.5, 4.6))
 	await ticks(18)

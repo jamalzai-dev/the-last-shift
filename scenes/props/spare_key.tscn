@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_pickup.gd" id="Pickup"]
+[ext_resource type="Resource" path="res://assets/items/spare_key.tres" id="Key"]
+[ext_resource type="PackedScene" path="res://assets/models/spare_key.glb" id="Model"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="Use"]
+[ext_resource type="AudioStream" path="res://assets/audio/torch_on.wav" id="Click"]
+
+[sub_resource type="BoxShape3D" id="Target"]
+size = Vector3(0.27, 0.19, 0.14)
+
+[node name="SpareKey" type="StaticBody3D"]
+script = ExtResource("Pickup")
+item = ExtResource("Key")
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+rotation = Vector3(0, -0.23, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.055, 0.03)
+shape = SubResource("Target")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("Use")
+action_text = "Pick up key"
+enabled = false
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Click")
+pitch_scale = 1.42
+volume_db = -8
+bus = &"Interactions"

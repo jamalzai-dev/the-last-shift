@@ -28,6 +28,11 @@ common/auto_focus_strategy=1
 
 [input]
 
+journal={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":74)]
+}
+
 show_objective={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"physical_keycode":4194306)]

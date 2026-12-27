@@ -1,7 +1,20 @@
 extends RefCounted
 
 enum Chapter { ROUTINE, CALL, FAILURE }
-enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, OPEN, RESET, RESTORED, FOOTSTEPS, LIMIT }
+enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, OPEN, RESET, RESTORED, FOOTSTEPS, FIND, LIMIT }
+
+enum Document { CHECKLIST, BACK, SIDE, MEMO }
+enum Clue { KNOCK, WARNING, BLACKOUT, STEPS }
+const DOCUMENTS := ["Closing checklist", "Delivery slip   /   Back shelf", "Delivery slip   /   Right shelf", "Staff memo"]
+const MEMO := "The spare key is in the stockroom. Check the shelf above the delivery box on the right."
+const CLUES := {
+	Clue.KNOCK: ["At the window", "Someone knocked on the glass by the pumps."],
+	Clue.WARNING: ["The caller’s warning", "“%s”"],
+	Clue.BLACKOUT: ["Blackout", "The power went out just after the call."],
+	Clue.STEPS: ["Footsteps", "I heard footsteps in the shop when the lights came back on."],
+}
+const OBJECTIVES := [Step.READ, Step.COLLECT, Step.STOCK, Step.CHECK, Step.LOG,
+	Step.ANSWER, Step.LISTEN, Step.OPEN, Step.RESET, Step.FIND]
 
 const BACK_NOTE := "The driver had to turn back at the bridge. No more deliveries until the water goes down. Save a can for the morning crew."
 const SIDE_NOTE := "The bell outside is broken again. If the driver comes back for his papers, he’ll knock on the window by the pumps."
@@ -21,6 +34,7 @@ const TASKS := {
 	Step.RESET: ["Turn the power back on", "Reset the main breaker inside the cabinet."],
 	Step.RESTORED: ["Power restored", "The lights are back on."],
 	Step.FOOTSTEPS: ["Power restored", "The lights are back on."],
+	Step.FIND: ["Find the spare key", "Read the memo beside the breaker or search the stockroom."],
 	Step.LIMIT: ["End of preview", "The next chapter is still in development."],
 }
 const BACK_LEFT := "Check the box on the shelf at the back of the stockroom."

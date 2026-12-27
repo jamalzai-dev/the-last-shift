@@ -20,6 +20,7 @@ func _ready() -> void:
 
 func objective(chapter: int, title: String, instruction: String, completed: String,
 		recall: bool, step: Text.Step) -> void:
+	$Layout/Notice/Foot/Hint.text = tr("Tab — View objective")
 	if _fade:
 		_fade.kill()
 	var kind := tr("CURRENT OBJECTIVE") if recall else tr("NEW OBJECTIVE")
@@ -32,11 +33,27 @@ func objective(chapter: int, title: String, instruction: String, completed: Stri
 	$Layout/Notice/Chapter.visible = recall
 	$Layout/Notice/Foot/Done.visible = not completed.is_empty()
 	$Layout/Notice/Foot/Done.text = completed
+	_fade_notice(8.0)
+
+
+func found(item: KeyItem) -> Tween:
+	dismiss_objective()
+	$Layout/Notice/Kind.text = tr("ITEM FOUND")
+	$Layout/Notice/Chapter.hide()
+	$Layout/Notice/Title.text = tr(item.display_name)
+	task.text = tr("J — Open journal")
+	$Layout/Notice/Foot/Done.hide()
+	$Layout/Notice/Foot/Hint.text = ""
+	_fade_notice(3.0)
+	return _fade
+
+
+func _fade_notice(seconds: float) -> void:
 	notice.modulate.a = 0.0
 	notice.show()
 	_fade = create_tween()
 	_fade.tween_property(notice, "modulate:a", 1.0, 0.22)
-	_fade.tween_interval(8.0)
+	_fade.tween_interval(seconds)
 	_fade.tween_property(notice, "modulate:a", 0.0, 0.55)
 	_fade.tween_callback(notice.hide)
 
@@ -47,21 +64,35 @@ func dismiss_objective() -> void:
 	notice.hide()
 
 
-func reading(open: bool, delivery := false, back := false, step := Step.READ) -> void:
+func close_document() -> void:
 	if _paper_fade:
 		_paper_fade.kill()
-	note.visible = open
-	if not open:
-		return
+	note.hide()
+
+
+func show_document(doc: Text.Document, step: Text.Step) -> void:
+	close_document()
 	dismiss_objective()
-	$Layout/Note/Sheet.visible = not delivery
-	$Layout/Note/Slip.visible = delivery
-	$Layout/Note/Close/Action.text = tr("Close delivery slip") if delivery else tr("Close checklist")
+	note.show()
+	var checklist := doc == Text.Document.CHECKLIST
+	var memo := doc == Text.Document.MEMO
+	var slip := $Layout/Note/Slip
+	$Layout/Note/Sheet.visible = checklist
+	slip.visible = not checklist
+	var action := tr("Close checklist") if checklist else tr("Close delivery slip")
+	$Layout/Note/Close/Action.text = tr("Close memo") if memo else action
 	$Layout/Note/Close.reset_size()
-	if delivery:
-		$Layout/Note/Slip/Seal.text = tr("NL 2048   /   BACK SHELF") if back else tr("NL 2049   /   RIGHT SHELF")
-		$Layout/Note/Slip/Cargo.text = tr("24 cans of tomatoes") if back else tr("24 cans of beans")
-		$Layout/Note/Slip/Message.text = tr(Text.BACK_NOTE if back else Text.SIDE_NOTE)
+	if not checklist:
+		var back := doc == Text.Document.BACK
+		slip.get_node("Stamp").text = tr("NIGHT SHIFT") if memo else tr("RECEIVED")
+		slip.get_node("Heading").text = tr("Staff Memo") if memo else tr("Delivery Record")
+		slip.get_node("Status").visible = not memo
+		slip.get_node("Footer").text = tr("AFTER HOURS") if memo else tr("HOLD FOR THE MORNING SHIFT")
+		var seal := tr("NL 2048   /   BACK SHELF") if back else tr("NL 2049   /   RIGHT SHELF")
+		var cargo := tr("24 cans of tomatoes") if back else tr("24 cans of beans")
+		slip.get_node("Seal").text = "" if memo else seal
+		slip.get_node("Cargo").text = tr("For the night clerk") if memo else cargo
+		slip.get_node("Message").text = tr(Text.MEMO if memo else (Text.BACK_NOTE if back else Text.SIDE_NOTE))
 	else:
 		var rows := 0
 		for milestone: int in [Step.STOCK, Step.CHECK, Step.LOG, Step.WAIT]:

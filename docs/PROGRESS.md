@@ -143,4 +143,17 @@ Changed files include `project.godot` (Tab), `gas_station.tscn`, station shift, 
 - [x] Godot 4.8 import, controller parse and 120 headless frames passed. Graphical UI checks passed at 960 × 540, 1280 × 720 and 1920 × 1080 including 191 font/character pairs per run, every step, recall, dismissal, modal gates and caption clearance. Inspected rendered captures.
 - [x] Normal-speed 720p Iris Xe route passed 126 checks including dialogue pauses, late Tab, blackout, restoration and restart. 6,138 frames in 102.417 s averaged 59.93 FPS. Frame times reached 17.09 ms at p95, 19.49 ms at p99 and 50.56 ms maximum. Excluded an interrupted run with an 83-minute frame gap and subsequent waypoint failures.
 - [x] Creator passed 8/9 manual checks and rated UI 9/10. Cinematic typography, text-only objective HUD, clipboard, subtitles, narrative and gameplay approved. No observations. The 59.93 FPS figure is the automated result.
-- [ ] Tab objective recall was unchecked. Physical input confirmation remains pending.
+- [x] Follow-up received for Task 012. Creator fully approved 010.2 and physically confirmed Tab objective recall.
+
+## Task 011 · Item discovery and Field Journal
+
+- [x] Recorded the creator’s Task 010.2 feedback above. Local checkpoint 8b7bb12 and skill metadata aed602f follow 4186d06. No push.
+- [x] Added [scene-owned inventory](ARCHITECTURE.md#task-011--discovery-and-journal), reusable pickup, original Blender key, staff memo, four journal sections and preview after discovery. No new third-party assets or spending.
+- [x] Investigated Tab before and after fades, changes, documents, dialogue, blackout, focus loss, recapture, held input and repeated presses. No reproducible recall fault in simulation. Retained the physical Tab binding and gameplay gate.
+- [x] Godot 4.8 Stable project and clean-copy imports, 27 script checks, 120 headless frames for the station, test room and showcase, and fresh-copy station startup. Verified Blender reimport, mesh contact and player-height captures.
+- [x] [Full shift](../tools/shift_review.gd) passed 142 graphical checks and 142 final headless WASAPI checks including both rear doors, movement, switches, flashlight, timed cues, warning, blackout, restoration, discovery and restart. [Performance](PERFORMANCE.md) averaged 59.92 FPS on the route and 60.04 / 60.03 FPS in the corrected key and item views.
+- [x] At 960 × 540, 1280 × 720 and 1920 × 1080, [journal review](../tools/journal_review.gd) passed 192 checks per size, including empty states, focus, review, early pickup, first-hit blocking, signals, removal and scrolling. Existing UI suite passed 38 checks with 192 glyph pairs per size. Counts overlap. Inspected [captures](../reviews/task011/README.md). See [issues and test notes](BUGS.md#task-011--discovery-and-focus).
+
+## Task 011 · Creator playtest
+
+- [x] Creator fully approved Task 011. All 16 manual checks passed, including physical Tab recall. Field Journal rated 8/10, observed 60 FPS and no reported issues. The isolated automated frame spike remains documented in BUGS.md.

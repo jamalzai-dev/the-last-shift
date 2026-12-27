@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/SourceSans3-Semibold.ttf" id="Font"]
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.94, 0.81, 0.53, 1)
+
+[sub_resource type="BoxMesh" id="Page"]
+size = Vector3(0.21, 0.155, 0.002)
+material = SubResource("Paper")
+
+[sub_resource type="BoxMesh" id="Tape"]
+size = Vector3(0.078, 0.023, 0.001)
+material = SubResource("Paper")
+
+[sub_resource type="BoxShape3D" id="Target"]
+size = Vector3(0.27, 0.21, 0.016)
+
+[node name="KeyNote" type="StaticBody3D"]
+
+[node name="Page" type="MeshInstance3D" parent="."]
+mesh = SubResource("Page")
+
+[node name="Tape" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.076, 0.002)
+rotation = Vector3(0, 0, -0.087)
+mesh = SubResource("Tape")
+
+[node name="Print" type="Label3D" parent="."]
+position = Vector3(0, 0, 0.002)
+pixel_size = 0.00035
+double_sided = false
+modulate = Color(0.15, 0.11, 0.08, 1)
+font = ExtResource("Font")
+text = "NIGHT SHIFT\n——————\nStaff memo\n— June"
+font_size = 54
+outline_size = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Target")

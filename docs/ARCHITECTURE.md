@@ -1,5 +1,13 @@
 # Architecture
 
+## Task 011 · Discovery and journal
+
+Each [Shift](../scripts/narrative/shift.gd) owns a [KeyInventory](../scripts/inventory/key_inventory.gd) RefCounted. The typed dictionary maps StringName IDs to shared [KeyItem](../scripts/inventory/key_item.gd) definitions. Ownership is instance state. Use owns(id), acquire(item), items() and remove(id). Successful insertion emits acquired(item), then changed. Removal emits changed. Empty IDs and duplicates are rejected. No global inventory, capacity or persistence.
+
+The [pickup](../scripts/inventory/item_pickup.gd) binds a specific actor and inventory. The existing ray validates the same first hit at press and physics time. Acquisition retires matching targets synchronously, hides their models and defers collider changes. The local player for the contact sound stays alive. [Spare key scene](../scenes/props/spare_key.tscn) and [definition](../assets/items/spare_key.tres).
+
+The [journal](../scenes/ui/journal.tscn) reads current instructions from Shift, completed milestones from the linear step and objective list, items from inventory and document and clue IDs from this scene. Only a world reading advances tasks on close. Journal review calls the same paper renderer with a document ID and returns focus to its source button. Dialogue, power and successful cue starts record discoveries. Tab, a new task or a modal cancels any pending notice animation including the preview callback. Scene teardown discards all state.
+
 ## After Hours UI · Task 010.2
 
 [Gameplay theme](../scenes/ui/gameplay_theme.tres) supplies the fonts, Northline color tokens, keycaps, text roles and dark backing. [Shift HUD](../scripts/ui/shift_hud.gd) fills native Label nodes in transparent layout containers. The notice stacks sentences and optional chapter and completion lines. The caller caption measures each line with its themed font and wraps at 710 logical pixels. Neither surface draws backing art. [Paper](../scripts/ui/paper.gd) draws the clipboard, print and slip marks. [Wear](../scenes/ui/paper_wear.gdshader) shades only the page area under the type. All controls scale through the existing 1280 × 720 canvas.

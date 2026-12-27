@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/props/key_note.tscn" id="KeyNote"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/breaker_cabinet.tscn" id="Cabinet"]
 [ext_resource type="PackedScene" path="res://scenes/props/electrical_switch.tscn" id="Switch"]
 [ext_resource type="Material" path="res://assets/materials/concrete.tres" id="concrete"]
@@ -243,3 +245,7 @@ light_energy = 0.178
 light_specular = 0.0
 omni_range = 3.8
 omni_attenuation = 0.65
+
+[node name="KeyNote" parent="." instance=ExtResource("KeyNote")]
+position = Vector3(3.77, 1.56, -8.695)
+rotation = Vector3(0, 0, -0.054)

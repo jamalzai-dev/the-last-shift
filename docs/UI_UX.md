@@ -14,6 +14,13 @@ The prototype opens directly into first person with the cursor captured. A small
 
 Releasing the cursor leaves physics running. Walking and sprinting have distinct step rhythms, strafing adds a slight lean, and sprinting widens the FOV. The view settles when movement stops. The player Inspector lets the creator disable camera motion and sprint FOV independently. See the [tuning defaults](ARCHITECTURE.md).
 
+## Field Journal · Task 011
+
+- **J** opens or closes the journal during exploration. Click a section or use arrows or Tab and Enter. Paper-colored selection, a narrow rust focus mark and a lighter hover distinguish current page, keyboard focus and pointer. **Esc** backs out one level. **E** also closes paper. Review returns to the document button. Closing the journal recalls the current objective.
+- A translucent charcoal wash leaves the station visible. The station mark, chapter, worn paper tab, two rules and 70 px Bebas Neue title frame one column of choices and one reading area. Source Sans 3 carries body copy. The item page pairs a still render with category, name and description. Section changes fade over 140 ms.
+- Movement, look, flashlight and the targeting ray are gated while browsing. The world continues. Journal access waits during the register delay, caller dialogue, pre-blackout silence, cabinet opening, restoration and footsteps. A ringing phone keeps ringing. On focus loss, refocus and left-click to recapture if the pointer remains free.
+- Pickup uses the same unboxed notice as objectives for a three-second hold. **Tab** can replace it immediately. [Captured views](../reviews/task011/README.md).
+
 ## NORTHLINE After Hours · Task 010.2
 
 - **Tab** brings back the current objective. Recall adds the chapter above the objective title. New objectives may include a short completion line. The plain Tab reminder sits below the directions. Text fades in over 0.22 s, holds for eight seconds and fades out over 0.55 s without moving.

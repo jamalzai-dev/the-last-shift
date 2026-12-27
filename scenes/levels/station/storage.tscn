@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/props/spare_key.tscn" id="SpareKey"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/storage_shelf.tscn" id="Shelf"]
 [ext_resource type="PackedScene" path="res://scenes/props/cardboard_box.tscn" id="Carton"]
 [ext_resource type="PackedScene" path="res://scenes/props/electrical_switch.tscn" id="Switch"]
@@ -230,3 +232,7 @@ light_energy = 0.156
 light_specular = 0.0
 omni_range = 4.5
 omni_attenuation = 0.65
+
+[node name="SpareKey" parent="." instance=ExtResource("SpareKey")]
+position = Vector3(-1.334, 1.1467, -7.20)
+rotation = Vector3(0, -1.5707963, 0)

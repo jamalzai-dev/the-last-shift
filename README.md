@@ -2,6 +2,16 @@
 
 A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station.
 
+## Playtest Task 011 · Field Journal
+
+Reload Godot 4.8 Stable, press **F5** at 1280 × 720 and focus the window. [Review screenshots](reviews/task011/README.md).
+
+1. **Tab** recalls the current objective. Try at spawn, after nine seconds, after changing tasks and after closing paper. Hold it and tap twice. Check again during the call, in darkness and after **Alt+Tab**, refocus and left-click. Report which step, focus state and keyboard failed if any.
+2. Open **J** before touching the checklist. Browse Objectives, Items, Documents and Clues by mouse or keyboard. Try **W**, **F**, **E**, mouse look and focus loss. Check for empty pages, still controls and continuing rain. **J**, **Esc** or Close journal returns to play.
+3. Follow the [shift route](#playtest-the-night-shift--task-010). Open discovered papers from Documents. **E** or **Esc** returns to the same entry. Check the marks and both slips. Watch for clues appearing only after the associated event. The journal is unavailable during critical dialogue and transitions.
+4. After the footsteps, read the staff memo beside the breaker with **E**. Check the right stockroom rack above the delivery box. Compare room light and **F**. Collect the tagged key with **E**. Check the notice, preview, item detail and completed objective. On another run take it early and skip the memo.
+5. Use **F8** then **F5** to confirm a clean restart. Check readability at 960 × 540 and 1920 × 1080. Report physical Tab separately, any missed interactions, confusion, FPS and pauses.
+
 ## Review After Hours · Task 010.1
 
 Reload in Godot 4.8 Stable. Use **F5** at 1280 × 720. Try the first run without opening the route below. [Compare screens](reviews/task010_1/README.md).
@@ -10,7 +20,7 @@ Reload in Godot 4.8 Stable. Use **F5** at 1280 × 720. Try the first run without
 2. Open the clipboard with **E**. Check all four jobs. Try movement, look, clicking, **F** and Alt+Tab while reading. Close with **Esc**, then repeat with **E**. Verify that the cursor, prompts and movement return normally.
 3. Restock the milk. Reopen the checklist and check the first two ticks. Read the deliveries in either order. Use **Tab** after the first to find the remaining box. Follow the register instruction.
 4. Answer the phone. Check all four lines against bright lights and dark shelves. Aim at a door to check prompt clearance. Press **Tab** during the last line. The listening task should clear during the silence.
-5. Check the **F** hint and the **No power** message in darkness. Restore power, test the switches and check the preview notice with **Tab**.
+5. Check the **F** hint and the **No power** message in darkness. Restore power, test the switches and recall the spare key objective with **Tab**.
 6. Check readability at 1920 × 1080 and 960 × 540. Report confusing directions, clipping, FPS and stalls.
 7. **Reliability** — repeat the route with early and repeated E presses. Stop with **F8** during a call and restart with **F5**. Check for skipped jobs, stuck controls, duplicate cues or errors. Record this separately from the UI review.
 
@@ -26,7 +36,7 @@ Reload in Godot 4.8 Stable. Press **F5** at 1280 × 720 with sound. Time a first
 3. Go back to the stockroom. Read the delivery slips on the back and right shelves in either order. Close each with **E** or **Esc**. Check **Tab** after one. Listen for a single sequence of knocks from the shopfront after both. Leave the stockroom light off to test restoration.
 4. Return behind checkout. Use **E** on the register. Let the phone ring twice, approach and press **E**. It should stop immediately. Try E again. Check the four lines, pauses and readability while looking around. There is no voice track.
 5. After the last line, wait eight seconds. Check the shop, cooler, signs, wet reflections, canopy and hums. Rain and wind should continue. Use **F** and go through **ELECTRICAL** beside checkout. Test the wall switch. It cannot restore power.
-6. Open the cabinet under HIGH VOLTAGE with **E**. Press again during motion, then once the reset prompt appears. Check the door closes, power and hums return and the stockroom stays off. Test the wall switches again. Listen for a single set of footsteps, then check the preview notice and **Tab**. Free movement continues.
+6. Open the cabinet under HIGH VOLTAGE with **E**. Press again during motion, then once the reset prompt appears. Check the door closes, power and hums return and the stockroom stays off. Test the wall switches again. Listen for a single set of footsteps, then follow the spare key objective before checking the preview notice and **Tab**. Free movement continues.
 7. Stop with **F8**, then **F5** again. Check the original lights, carton, shelf gap, closed cabinet and clipboard objective. Repeat once during a call to check cleanup. Report elapsed time, FPS or stalls, physical controls, sound direction, tension, dialogue pacing and any glitches.
 
 </details>

@@ -55,7 +55,8 @@ func run() -> void:
 	await ticks(15)
 	var fresh: Node = scene.get_node("Shift")
 	check(old.get_ref() == null and fresh.step == Step.READ and fresh.carton.visible
-		and fresh.clock.is_stopped() and not fresh.hud.note.visible and not fresh.hud.subtitle.visible
+		and fresh.inventory.items().is_empty() and fresh.pickup.visible and not fresh.journal.visible
+		and fresh.documents.is_empty() and fresh.clues.is_empty() and fresh.clock.is_stopped() and not fresh.hud.note.visible and not fresh.hud.subtitle.visible
 		and not fresh.breaker.visible and fresh.dairy.top_row.visible_instance_count == fresh.dairy.top_start
 		and not scene.get_node("Audio/Cue").playing and scene.get_node("Storage/Switch").powered, "restart")
 	await release_station()
@@ -166,7 +167,8 @@ func routine() -> void:
 	await walk_to(Vector3(4.83, 0, -3.85))
 	await walk_to(Vector3(4.83, 0, -1.65))
 	await use(Vector3(3.34, 1.35, -1.43), "Record deliveries")
-	check(shift.step == Step.WAIT, "till")
+	check(shift.step == Step.WAIT and shift.documents.size() == 3
+			and shift.clues == [Text.Clue.KNOCK], "till and discoveries")
 
 
 func call_and_failure() -> void:
@@ -178,6 +180,9 @@ func call_and_failure() -> void:
 	await use(Vector3(4.24, 1.15, 0.09), "Answer phone")
 	await press(KEY_E)
 	check(not cue.playing and shift.step == Step.LISTEN, "answer once")
+	key(true, KEY_J)
+	key(false, KEY_J)
+	check(not shift.journal.visible and Text.Clue.WARNING not in shift.clues, "call gate")
 	aim(Vector3(0, 1.5, 4.6))
 	for i in Text.LINES.size():
 		await ticks(roundi(Text.PAUSES[i] * 60) - 24)
@@ -194,7 +199,10 @@ func call_and_failure() -> void:
 			await ticks(roundi(Text.DURATIONS[i] * 60))
 	check(not ui.notice.visible, "no stale call objective")
 	check(shift.step == Step.SILENCE and not ui.subtitle.visible and scene.get_node("Shop/Lighting/EastFront").visible, "silence before trip")
+	check(Text.Clue.WARNING in shift.clues and Text.Clue.BLACKOUT not in shift.clues, "warning recorded after call")
 	await ticks(510)
+	await press(KEY_TAB)
+	check(ui.task.text.contains("flashlight") and Text.Clue.BLACKOUT in shift.clues, "blackout Tab")
 	check(shift.step == Step.OPEN and scene.rain.visible, "blackout and rain")
 	for circuit in scene.CIRCUITS:
 		scene.set_power(circuit, true)
@@ -240,7 +248,27 @@ func call_and_failure() -> void:
 		check(not scene.get_node("Audio/Storage").playing, "storage stays silent")
 	await ticks(150)
 	check(shift.step == Step.FOOTSTEPS and cues.count(&"strides") == 1, "footsteps once")
+	check(shift.clues.size() == 4 and shift.clues.back() == Text.Clue.STEPS, "footsteps recorded")
 	await ticks(380)
+	check(shift.step == Step.FIND and shift.inventory.items().is_empty(), "discovery begins")
+	await use(Vector3(3.77, 1.56, -8.695), "Read memo")
+	check(ui.note.visible and Text.Document.MEMO in shift.documents, "memo discovered")
+	await press(KEY_ESCAPE)
+	await press(KEY_TAB)
+	check(ui.task.text.contains("delivery box"), "memo updates Tab")
+	await walk_to(Vector3(3.3, 0, -3.85))
+	await walk_to(Vector3(-3.3, 0, -3.85))
+	await walk_to(Vector3(-3.3, 0, -6.5))
+	await walk_to(Vector3(-2.18, 0, -7.2))
+	await use(shift.pickup.position, "Pick up key")
+	await press(KEY_E)
+	check(shift.inventory.owns(&"spare_key") and shift.inventory.items().size() == 1
+			and not shift.pickup.visible and ray.target == null, "key collected once")
+	await ticks(245)
+	check(ui.get_node("Layout/Notice/Title").text == "End of preview", "toast gives way to preview")
+	await press(KEY_J)
+	check(shift.journal.visible and not ui.notice.visible, "journal at preview")
+	await press(KEY_ESCAPE)
 	await press(KEY_TAB)
 	await ticks(25)
 	await snap("limit")

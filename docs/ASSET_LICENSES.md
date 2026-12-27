@@ -1,5 +1,11 @@
 # Asset licenses
 
+## Task 011 · Spare key and staff memo
+
+Original project work at $0. [Blender generator](../tools/blender/spare_key.py), [editable source](../art_source/original/spare_key.blend), [runtime GLB](../assets/models/spare_key.glb) and [transparent preview](../assets/textures/spare_key.png) rendered from the reimported model. The memo uses Godot primitives and existing type and paper art. No external model, texture or new license. Keep with the project under its existing terms.
+
+The pickup plays the existing torch_on.wav at higher pitch and reduced volume. Retain Mike Koenig’s **Switch** credit and CC BY 3.0 terms from the [audio credits](#task-009-audio-credits).
+
 ## Task 010.2 · Cinematic headings
 
 [Bebas Neue Regular](https://github.com/google/fonts/tree/main/ofl/bebasneue) · Copyright © 2010 by Dharma Type. Unmodified [TTF](../assets/fonts/BebasNeue-Regular.ttf) distributed under [SIL OFL 1.1](../assets/fonts/BebasNeue-OFL.txt) for chapters, objectives and shift updates.

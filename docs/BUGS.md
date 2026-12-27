@@ -1,5 +1,12 @@
 # Bugs
 
+## Task 011 · Discovery and focus
+
+- **Tab** was unchecked in the creator review. No defect reproduced with synthetic physical key events at spawn, after a real fade, objective changes, checklist and memo closure, the call, blackout, focus loss and click recapture. Echoes did not restart the fade. Fresh presses replaced it. The existing gameplay gate requires focus and capture. A journal uses Tab for navigation. Physical keyboard, Alt+Tab and embedded editor handling still need creator confirmation.
+- The first key target worked while the mesh was inside the shelf. Moved it onto the actual board and added a mesh-surface check. The key is small and the beam can wash out the brass at close range. Look for the red tag. Check discovery distance in person.
+- An accelerated headless fixture reported two objects and one resource in use at shutdown. The normal-speed WASAPI fixture passed cleanly. Allow playback to retire before teardown. A test counting every TextureRect after adding scrolling was too broad. It now checks the actual visible item texture.
+- The full route contained one 124.86 ms frame. Its cause is unknown. [Measurements](PERFORMANCE.md).
+
 ## Task 010.1 · UI and reliability
 
 - A caption could retain a previous wrapped height and overlap the prompt. The centered container now fits the active line. Tightened overlapping form and notice label bounds and tested the longest line against a locked door.

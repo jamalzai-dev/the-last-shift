@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased · Task 010.2
+## Unreleased · Task 011
+
+- Recorded the 010.2 creator review and checkpointed it locally at 8b7bb12 with skill metadata in aed602f. Physical Tab confirmation remains open.
+- Added scene-local key items, reusable pickup, the original brass key and a printed staff memo. Extended Lights Out through discovery and retained the development preview.
+- Added the four-section Field Journal with J, mouse and keyboard navigation, document review and event-based clues. Retained the cinematic notice style for pickups.
+- Added [captures and focused regression checks](reviews/task011/README.md). Verified the shelf contact after correcting a buried prop. The graphical route averaged 59.92 FPS on Iris Xe.
+
+## Task 010.2
 
 - Checkpointed 010.1 locally at 4186d06. Creator confirmed gameplay reliability and approximately 60 FPS. UI scored 8/10 with 13/14 checks passed.
 - Removed objective and telephone panels, trim, objective icons, boxed Tab hint and slide motion. Added Bebas Neue headings, plain completion text and centered caller subtitles. [Visual review](reviews/task010_2/README.md) approved with 8/9 checks and 9/10 UI. Tab recall remains unchecked.
