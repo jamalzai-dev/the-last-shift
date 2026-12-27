@@ -1,0 +1,27 @@
+{
+  "include": {
+    "textures/flathead_screwdriver_diff_1k.jpg": {
+      "size": 547614,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flathead_screwdriver/flathead_screwdriver_diff_1k.jpg",
+      "md5": "b03ae253194e804f3f974e6fe1fbf65c"
+    },
+    "flathead_screwdriver.bin": {
+      "size": 63656,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/flathead_screwdriver/flathead_screwdriver.bin",
+      "md5": "69b4ed86011a6b42627a3ee947dd55e1"
+    },
+    "textures/flathead_screwdriver_nor_gl_1k.jpg": {
+      "size": 663232,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flathead_screwdriver/flathead_screwdriver_nor_gl_1k.jpg",
+      "md5": "55f9df0e8082c1a59183f3c51e64d767"
+    },
+    "textures/flathead_screwdriver_arm_1k.jpg": {
+      "size": 605478,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/flathead_screwdriver/flathead_screwdriver_arm_1k.jpg",
+      "md5": "11017a7efe43289c8657b5d8cb8dc0a4"
+    }
+  },
+  "size": 2848,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flathead_screwdriver/flathead_screwdriver_1k.gltf",
+  "md5": "779dda3407d12f626d6b4c328fee1074"
+}

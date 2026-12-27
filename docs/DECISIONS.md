@@ -1,5 +1,9 @@
 # Decisions
 
+## Task 012
+
+Keep the existing phone, blackout and footsteps as the only scripted disturbances on this route. Let a player solve the lock by observation or memory. No clue flags, penalties or consumable keys gate the code. The shift still requires the locker and the message before the preview. Rereading papers never changes an earlier shift task.
+
 ## Task 011
 
 Keep the key in the room from the start. Taking it early leaves the approved narrative intact and satisfies the later search automatically. The optional memo becomes readable after the footsteps, even if the player already has the key. Show the preview only once the encounter and pickup requirements are both met. Use one shared notice area to prevent competing text.

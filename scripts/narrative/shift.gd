@@ -22,6 +22,7 @@ signal cue_started(id: StringName)
 @onready var ray: RayCast3D = $"../Player/Head/CameraEffects/Camera3D/PlayerInteractor"
 @onready var hud: CanvasLayer = $ShiftHUD
 @onready var journal: Control = $ShiftHUD/Layout/Journal
+@onready var search: Node = $Maintenance
 @onready var pickup: StaticBody3D = $"../Storage/SpareKey"
 @onready var clock: Timer = $Clock
 @onready var audio: Node3D = $"../Audio"
@@ -51,6 +52,7 @@ var _saying := false
 
 func _ready() -> void:
 	pickup.bind(inventory, player)
+	search.bind()
 	inventory.acquired.connect(_found)
 	journal.document_requested.connect(_review)
 	journal.close_requested.connect(_close_journal)
@@ -90,6 +92,7 @@ func _enter(next: Text.Step, completed := "", notify := true) -> void:
 		prop.enabled = _props[prop] == step
 	_memo.enabled = step >= Step.FIND
 	_paper.enabled = step < Step.WAIT or step >= Step.FIND
+	search.allow_input(_can_browse())
 	pickup.component.enabled = pickup.visible and _can_browse()
 	if notify:
 		_show_task(completed)
@@ -102,6 +105,10 @@ func _enter(next: Text.Step, completed := "", notify := true) -> void:
 func current_instruction() -> String:
 	if step == Step.FIND and Document.MEMO in documents:
 		return tr("Look above the delivery box on the right shelf in the stockroom.")
+	if step == Step.CODE and Document.MAINTENANCE in documents:
+		return tr("Go outside and check the yellow service tag between the pumps.")
+	if step == Step.MESSAGE and not search.screws.locked:
+		return tr("Read the paper behind the loose vent.")
 	var instruction := tr(Text.TASKS[step][1])
 	if step == Step.CHECK:
 		if not _back.enabled:
@@ -121,17 +128,24 @@ func _can_browse() -> bool:
 
 
 func _found(item: KeyItem) -> void:
-	if item.id == pickup.item.id and step == Step.FIND:
-		_enter(Step.LIMIT, "", false)
+	progress_search(false)
 	var toast: Tween = hud.found(item)
-	if step == Step.LIMIT:
+	if step >= Step.FIND:
 		toast.tween_callback(_show_task)
+
+
+func progress_search(notify := true) -> void:
+	if step >= Step.FIND:
+		_enter(search.next_step(), "", notify)
 
 
 func _input(event: InputEvent) -> void:
 	var toggle := event.is_action_pressed(&"journal")
 	var cancel := event.is_action_pressed(&"ui_cancel")
-	if hud.note.visible:
+	if search.wheels.visible:
+		search.wheels.handle(event)
+		get_viewport().set_input_as_handled()
+	elif hud.note.visible:
 		if event.is_action_pressed(&"interact") or cancel:
 			_close_note()
 		elif toggle and journal.visible:
@@ -190,8 +204,6 @@ func _review(doc: Text.Document) -> void:
 
 
 func _open_note(prop: Interactable) -> void:
-	_reading = prop
-	_suspend()
 	var doc := Document.CHECKLIST
 	if prop == _back:
 		doc = Document.BACK
@@ -199,6 +211,12 @@ func _open_note(prop: Interactable) -> void:
 		doc = Document.SIDE
 	elif prop == _memo:
 		doc = Document.MEMO
+	read_paper(doc, prop)
+
+
+func read_paper(doc: Text.Document, prop: Interactable = null) -> void:
+	_reading = prop
+	_suspend()
 	if doc not in documents:
 		documents.append(doc)
 	_review(doc)
@@ -217,6 +235,11 @@ func _close_note() -> void:
 		else:
 			_enter(Step.LOG, tr("Both deliveries checked"))
 			_cue(&"knocks", Vector3(-2.6, 1.5, 4.65))
+	elif not _reading:
+		if step >= Step.FIND:
+			progress_search()
+		else:
+			_show_task("", true)
 	elif step == Step.READ:
 		_enter(Step.COLLECT, tr("Checklist read"))
 	else:
@@ -250,6 +273,7 @@ func _use(actor: CharacterBody3D, prop: Interactable) -> void:
 		Step.OPEN:
 			prop.enabled = false
 			pickup.component.enabled = false
+			search.allow_input(false)
 			_swing(true)
 		Step.RESET:
 			breaker.set_power(true)
@@ -303,7 +327,7 @@ func _timeout() -> void:
 			_cue(&"strides", source)
 			clock.start(6.0)
 		Step.FOOTSTEPS:
-			_enter(Step.LIMIT if inventory.owns(pickup.item.id) else Step.FIND)
+			_enter(search.next_step())
 
 
 func _dialogue() -> void:

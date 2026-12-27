@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/BebasNeue-Regular.ttf" id="Type"]
+[ext_resource type="AudioStream" path="res://assets/audio/switch.wav" id="Click"]
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.52, 0.55, 0.54, 1)
+metallic = 0.63
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.09, 0.115, 0.12, 1)
+metallic = 0.22
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="Ivory"]
+albedo_color = Color(0.94, 0.85, 0.64, 1)
+metallic = 0.05
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.99, 0.62, 0.1, 1)
+metallic = 0.05
+roughness = 0.44
+
+[sub_resource type="BoxMesh" id="Plate"]
+material = SubResource("Dark")
+size = Vector3(0.325, 0.19, 0.044)
+
+[sub_resource type="BoxMesh" id="Tag"]
+material = SubResource("Gold")
+size = Vector3(0.306, 0.171, 0.006)
+
+[sub_resource type="BoxShape3D" id="Target"]
+size = Vector3(0.58, 0.36, 0.064)
+
+[node name="ServiceTag" type="StaticBody3D"]
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Plate")
+
+[node name="Tag" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.024)
+mesh = SubResource("Tag")
+
+[node name="Target" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0, 0.026)
+shape = SubResource("Target")
+
+[node name="Caption" type="Label3D" parent="."]
+position = Vector3(-0.055, 0, 0.028)
+pixel_size = 0.00089
+font = ExtResource("Type")
+font_size = 64
+outline_size = 0
+double_sided = false
+modulate = Color(0.06, 0.06, 0.05, 1)
+text = "SERVICE"
+
+[node name="Code" type="Label3D" parent="."]
+position = Vector3(0.086, 0, 0.028)
+pixel_size = 0.002
+font = ExtResource("Type")
+font_size = 64
+outline_size = 0
+double_sided = false
+modulate = Color(0.06, 0.06, 0.05, 1)
+text = "02"

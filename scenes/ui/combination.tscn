@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/combination.gd" id="Lock"]
+[ext_resource type="AudioStream" path="res://assets/audio/torch_off.wav" id="Tick"]
+[ext_resource type="AudioStream" path="res://assets/audio/locked.wav" id="Wrong"]
+
+[node name="Combination" type="Control"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("Lock")
+
+[node name="Tick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Tick")
+volume_db = -14.0
+pitch_scale = 1.65
+bus = &"Interactions"
+
+[node name="Wrong" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Wrong")
+volume_db = -9.0
+bus = &"Interactions"

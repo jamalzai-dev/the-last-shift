@@ -157,3 +157,14 @@ Changed files include `project.godot` (Tab), `gas_station.tscn`, station shift, 
 ## Task 011 · Creator playtest
 
 - [x] Creator fully approved Task 011. All 16 manual checks passed, including physical Tab recall. Field Journal rated 8/10, observed 60 FPS and no reported issues. The isolated automated frame spike remains documented in BUGS.md.
+
+## Task 012 · Maintenance and automated review
+
+- [x] Saved approved 011 with both creator confirmations at local `e317c93` above `aed602f`. No push.
+- [x] Added [reusable locks](ARCHITECTURE.md), stockroom locker, ordering note, pump tag, toolbox, screwdriver and loose vent. Moved the preview past the handwritten letter. [Assets and credits](ASSET_LICENSES.md) cost $0. No new scare or project settings.
+- [x] Godot 4.8 Stable imports and 120 headless frames in project and fresh copy, controller check and 120 frames each in test room and showcase. Headless WASAPI shift through the locker handoff passed 142 checks and station traversal passed 167. See [corrected probes](BUGS.md).
+- [x] [Puzzle review](../tools/puzzle_review.gd) passed 90 checks with captures per size at 960 × 540, 1280 × 720 and 1920 × 1080. Inspected [frames](../reviews/task012/README.md). Graphical UI and journal regressions passed 43 and 182 checks at 720p. Normal-speed puzzle run passed 76 checks. Both [samples](PERFORMANCE.md) averaged 60.04 FPS. Final early completion list fix passed 75 checks each at 720p and headless without captures. Counts overlap. OS focus and capture were simulated.
+
+## Task 012 · Creator playtest
+
+- [x] Creator approved the [maintenance route](../README.md#playtest-task-012--maintenance). All 16 checks passed. Puzzle enjoyment 7/10, moderate difficulty. Tasks 001–012 approved.

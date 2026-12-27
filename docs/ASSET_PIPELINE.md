@@ -1,5 +1,11 @@
 # Blender to Godot
 
+## Task 012 · Maintenance
+
+The [locker](../scenes/props/staff_locker.tscn) has a 0.52 × 1.87 m facade, 0.50 m case depth and a 102° swept leaf. The [toolbox](../scenes/props/toolbox.tscn) has a 0.54 × 0.33 m footprint on a 0.942 m high bench. Its separate lid turns 90°. Reused BoxMesh resources, enamel, metal and box collision keep pivots editable. The 0.325 m yellow tag and 0.53 m vent have larger aim targets. All use the existing room light masks.
+
+Run `python tools/blender/pack_shelf.py -- flathead_screwdriver` from the root. One mesh, 2,300 triangles, one material with diffuse, OpenGL normal and packed roughness/metallic, 1,881,980 bytes. Dimensions are 261.3 × 30.0 mm laid flat. The wrapper places the shaft centre 15.5 mm above the liner cloth. The target is 470 × 170 × 290 mm. For the transparent preview run Blender in factory background mode with `--python-exit-code 1 -P tools/blender/screwdriver_preview.py -- <fresh-directory>`. It checks UVs and normals on reimport. [Review](../reviews/task012/README.md).
+
 ## Task 011 · Tagged brass key
 
 Run Blender 5.3.1 with the [existing setup](../tools/blender/README.md) and a fresh output directory.

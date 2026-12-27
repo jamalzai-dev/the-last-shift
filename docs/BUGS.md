@@ -1,8 +1,15 @@
 # Bugs
 
+## Task 012 · Maintenance
+
+- Creator confirmed physical Tab and all 16 Task 011 checks. Keep the isolated 124.86 ms frame below open for recurrence only.
+- The old pump ray now hits the service plate first. Kept that ray for the tag and checked the pump body 0.5 m higher. Both passed. A correct early code also now appears under Completed before any pickup.
+- The sixth clue initially crossed the footer. Tightened spacing on long lists and checked rendered bounds at three sizes. Both items now fit together. Close flashlight views can wash out paper and the shaft. E opens the full reading view independently of illumination.
+- Initial scene parsing, typed input and stale extracted texture UID errors were resolved. The GLB uses embedded mode 2. Repeat and fresh imports passed. OS focus and capture remain simulated in the puzzle suite. Check physical controls during [creator review](../README.md#playtest-task-012--maintenance).
+
 ## Task 011 · Discovery and focus
 
-- **Tab** was unchecked in the creator review. No defect reproduced with synthetic physical key events at spawn, after a real fade, objective changes, checklist and memo closure, the call, blackout, focus loss and click recapture. Echoes did not restart the fade. Fresh presses replaced it. The existing gameplay gate requires focus and capture. A journal uses Tab for navigation. Physical keyboard, Alt+Tab and embedded editor handling still need creator confirmation.
+- **Tab** was unchecked in the creator review. No defect reproduced with synthetic physical key events at spawn, after a real fade, objective changes, checklist and memo closure, the call, blackout, focus loss and click recapture. Echoes did not restart the fade. Fresh presses replaced it. The existing gameplay gate requires focus and capture. A journal uses Tab for navigation. Creator follow-up is recorded above.
 - The first key target worked while the mesh was inside the shelf. Moved it onto the actual board and added a mesh-surface check. The key is small and the beam can wash out the brass at close range. Look for the red tag. Check discovery distance in person.
 - An accelerated headless fixture reported two objects and one resource in use at shutdown. The normal-speed WASAPI fixture passed cleanly. Allow playback to retire before teardown. A test counting every TextureRect after adding scrolling was too broad. It now checks the actual visible item texture.
 - The full route contained one 124.86 ms frame. Its cause is unknown. [Measurements](PERFORMANCE.md).

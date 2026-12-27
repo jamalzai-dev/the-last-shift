@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/props/vent_cover.tscn" id="Cover"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/register.tscn" id="register"]
 [ext_resource type="PackedScene" path="res://scenes/props/telephone.tscn" id="telephone"]
 [ext_resource type="Material" path="res://assets/materials/station/steel.tres" id="steel"]
@@ -137,3 +139,7 @@ modulate = Color(0.09, 0.09, 0.09, 1)
 text = "NORTHLINE\n- - - - - - - -\n 1   2.49\n 2   1.29\n 1   1.99\n- - - - - - - -\nTOTAL   7.06"
 font_size = 64
 outline_size = 0
+
+[node name="Cover" parent="." instance=ExtResource("Cover")]
+position = Vector3(5.999, 1.51, -1.63)
+rotation = Vector3(0, -1.5707963, 0)

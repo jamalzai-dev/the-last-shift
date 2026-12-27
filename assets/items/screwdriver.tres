@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="KeyItem" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/key_item.gd" id="Item"]
+[ext_resource type="Texture2D" path="res://assets/textures/screwdriver.png" id="Image"]
+
+[resource]
+script = ExtResource("Item")
+id = &"screwdriver"
+display_name = "Screwdriver"
+category = "Tool"
+description = "A worn flathead screwdriver. It fits the screws on the loose vent behind checkout."
+preview = ExtResource("Image")

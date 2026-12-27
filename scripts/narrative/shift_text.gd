@@ -1,20 +1,25 @@
 extends RefCounted
 
 enum Chapter { ROUTINE, CALL, FAILURE }
-enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, OPEN, RESET, RESTORED, FOOTSTEPS, FIND, LIMIT }
+enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, OPEN, RESET, RESTORED, FOOTSTEPS, FIND, LOCKER, CODE, BOX, TOOL, MESSAGE, LIMIT }
 
-enum Document { CHECKLIST, BACK, SIDE, MEMO }
-enum Clue { KNOCK, WARNING, BLACKOUT, STEPS }
-const DOCUMENTS := ["Closing checklist", "Delivery slip   /   Back shelf", "Delivery slip   /   Right shelf", "Staff memo"]
+enum Document { CHECKLIST, BACK, SIDE, MEMO, MAINTENANCE, MESSAGE }
+enum Clue { KNOCK, WARNING, BLACKOUT, STEPS, PUMP, LOCKER }
+const DOCUMENTS := ["Closing checklist", "Delivery slip   /   Back shelf", "Delivery slip   /   Right shelf", "Staff memo",
+	"Maintenance note", "Handwritten message"]
+const MAINTENANCE := "For the toolbox, use both digits on the yellow pump service tag, then this locker’s number. Keep the zero. The loose vent behind checkout needs fixing."
+const MESSAGE := "The phone rang again.\n\nThis time, I knew what it was going to say.\n\nSomething is wrong with this place.\n\nI need to get out."
 const MEMO := "The spare key is in the stockroom. Check the shelf above the delivery box on the right."
 const CLUES := {
+	Clue.PUMP: ["Pump service tag", "The yellow service tag reads 02."],
+	Clue.LOCKER: ["Staff locker", "The spare key fits locker 7."],
 	Clue.KNOCK: ["At the window", "Someone knocked on the glass by the pumps."],
 	Clue.WARNING: ["The caller’s warning", "“%s”"],
 	Clue.BLACKOUT: ["Blackout", "The power went out just after the call."],
 	Clue.STEPS: ["Footsteps", "I heard footsteps in the shop when the lights came back on."],
 }
 const OBJECTIVES := [Step.READ, Step.COLLECT, Step.STOCK, Step.CHECK, Step.LOG,
-	Step.ANSWER, Step.LISTEN, Step.OPEN, Step.RESET, Step.FIND]
+	Step.ANSWER, Step.LISTEN, Step.OPEN, Step.RESET, Step.FIND, Step.LOCKER, Step.CODE, Step.BOX, Step.TOOL, Step.MESSAGE]
 
 const BACK_NOTE := "The driver had to turn back at the bridge. No more deliveries until the water goes down. Save a can for the morning crew."
 const SIDE_NOTE := "The bell outside is broken again. If the driver comes back for his papers, he’ll knock on the window by the pumps."
@@ -35,6 +40,11 @@ const TASKS := {
 	Step.RESTORED: ["Power restored", "The lights are back on."],
 	Step.FOOTSTEPS: ["Power restored", "The lights are back on."],
 	Step.FIND: ["Find the spare key", "Read the memo beside the breaker or search the stockroom."],
+	Step.LOCKER: ["Open the staff locker", "Use the spare key at the back of the stockroom."],
+	Step.CODE: ["Find the toolbox code", "Read the note inside the staff locker."],
+	Step.BOX: ["Open the toolbox", "Try the lock beside the stockroom locker. Check your journal with J."],
+	Step.TOOL: ["Take the screwdriver", "Look inside the open toolbox in the stockroom."],
+	Step.MESSAGE: ["Find the hidden message", "Use the screwdriver on the loose wall vent behind checkout."],
 	Step.LIMIT: ["End of preview", "The next chapter is still in development."],
 }
 const BACK_LEFT := "Check the box on the shelf at the back of the stockroom."

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/props/service_tag.tscn" id="ServiceTag"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/fuel_dispenser.tscn" id="fuel_dispenser"]
 
 [node name="Dispensers" type="Node3D"]
@@ -11,3 +13,7 @@ rotation = Vector3(0, 1.5707963, 0)
 [node name="EastPump" parent="." instance=ExtResource("fuel_dispenser")]
 position = Vector3(3.53, 0.196, 14.135)
 rotation = Vector3(0, -1.5707963, 0)
+
+[node name="ServiceTag" parent="." instance=ExtResource("ServiceTag")]
+position = Vector3(-3.252, 0.945, 14.135)
+rotation = Vector3(0, 1.5707963, 0)

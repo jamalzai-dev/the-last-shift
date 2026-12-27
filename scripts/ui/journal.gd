@@ -55,6 +55,8 @@ func return_to_documents() -> void:
 
 func _select(section: Section) -> void:
 	_section = section
+	var dense: bool = section == Section.CLUES and _shift.clues.size() > 4
+	content.add_theme_constant_override("separation", 3 if dense else 7)
 	for button: Button in tabs.get_children():
 		button.set_pressed_no_signal(button.get_index() == section)
 	tabs.get_child(section).grab_focus()
@@ -83,20 +85,26 @@ func _objectives() -> void:
 	_label(content, tr("SHIFT UPDATE") if current == Text.Step.LIMIT else tr("CURRENT OBJECTIVE"), "ObjectCaption")
 	_label(content, tr(Text.TASKS[current][0]), "Heading", 46)
 	_label(content, _shift.current_instruction(), "Direction")
-	_gap(14)
+	var completed: Array[int] = []
+	for index: int in Text.OBJECTIVES:
+		var done: bool = _shift.search.completed(index) if index >= Text.Step.FIND else index < current
+		if done:
+			completed.append(index)
+	var dense := completed.size() >= 10
+	_gap(4 if dense else 14)
 	_label(content, tr("COMPLETED"), "ObjectCaption")
-	if current == Text.Step.READ:
+	if completed.is_empty():
 		_label(content, tr("No objectives completed yet."))
 		return
 	var grid := GridContainer.new()
+	grid.add_theme_constant_override("v_separation", 1 if dense else 4)
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 20)
 	content.add_child(grid)
-	for index: int in Text.OBJECTIVES:
-		if index < current:
-			var row := _label(grid, "  /   " + tr(Text.TASKS[index][0]))
-			row.custom_minimum_size.x = 354
-			row.add_theme_color_override("font_color", STEEL)
+	for index in completed:
+		var row := _label(grid, "  /   " + tr(Text.TASKS[index][0]), "Label", 18 if dense else 0)
+		row.custom_minimum_size.x = 354
+		row.add_theme_color_override("font_color", STEEL)
 
 
 func _items() -> void:
@@ -120,14 +128,14 @@ func _items() -> void:
 			image.texture = item.preview
 			image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			image.custom_minimum_size = Vector2(335, 230)
+			image.custom_minimum_size = Vector2(280, 168) if owned.size() == 2 else Vector2(335, 230)
 			row.add_child(image)
 		var copy := VBoxContainer.new()
 		copy.size_flags_horizontal = SIZE_EXPAND_FILL
 		copy.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_child(copy)
 		_label(copy, tr(item.category).to_upper(), "ObjectCaption")
-		_label(copy, tr(item.display_name), "Heading", 48)
+		_label(copy, tr(item.display_name), "Heading", 40 if owned.size() == 2 else 48)
 		_label(copy, tr(item.description), "Direction")
 
 
@@ -137,7 +145,7 @@ func _documents() -> void:
 		return
 	_label(content, tr("OPEN DOCUMENT"), "ObjectCaption")
 	for doc: Text.Document in _shift.documents:
-		var button := _button(content, tr(Text.DOCUMENTS[doc]), 58)
+		var button := _button(content, tr(Text.DOCUMENTS[doc]), 46 if _shift.documents.size() > 4 else 58)
 		button.pressed.connect(_read.bind(doc, button))
 
 
@@ -152,12 +160,16 @@ func _clues() -> void:
 		return
 	for clue: Text.Clue in _shift.clues:
 		var entry: Array = Text.CLUES[clue]
-		_label(content, tr(entry[0]), "Heading", 27)
 		var body := tr(entry[1])
 		if clue == Text.Clue.WARNING:
 			body = body % tr(Text.LINES[2])
-		_label(content, body, "Direction")
-		_gap(2)
+		if _shift.clues.size() > 4:
+			_label(content, tr(entry[0]), "Heading", 22)
+			_label(content, body, "Direction", 18)
+		else:
+			_label(content, tr(entry[0]), "Heading", 27)
+			_label(content, body, "Direction")
+			_gap(2)
 
 
 func _empty(message: String) -> void:

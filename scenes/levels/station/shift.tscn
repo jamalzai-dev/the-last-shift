@@ -3,8 +3,13 @@
 [ext_resource type="Script" path="res://scripts/narrative/shift.gd" id="Controller"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shift_hud.tscn" id="HUD"]
 
+[ext_resource type="Script" path="res://scripts/narrative/maintenance.gd" id="Search"]
+
 [node name="Shift" type="Node"]
 script = ExtResource("Controller")
+
+[node name="Maintenance" type="Node" parent="."]
+script = ExtResource("Search")
 
 [node name="Clock" type="Timer" parent="."]
 one_shot = true

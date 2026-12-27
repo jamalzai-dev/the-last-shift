@@ -1,5 +1,11 @@
 # Architecture
 
+## Task 012 · Locks and item use
+
+- Put [ItemLock](../scripts/interaction/item_lock.gd) on the existing Interactable node. Set required_item, use_text, missing_text and optionally consume. Bind the shift inventory and player. The lock watches inventory changes, checks the actor and ownership again on use, emits unlocked once and delegates later interactions to the host. Both station items are reusable.
+- [CombinationLock](../scripts/interaction/combination_lock.gd) accepts exactly three digits as a string. Its interacted signal requests the [wheel control](../scripts/ui/combination.gd). Successful submission disables the target and emits unlocked. The lid and collider rotate together before the existing pickup becomes active.
+- [Maintenance](../scripts/narrative/maintenance.gd) is a child of Shift. It connects the locker to the existing door sweep, gates the note on full opening and turns the loose cover about its last screw. The first unfinished search objective follows real discoveries after the footsteps. Correct guesses satisfy the code objective while leaving unseen evidence absent. The shift still owns dialogue timing, modal capture and paper review. Recreation resets all state.
+
 ## Task 011 · Discovery and journal
 
 Each [Shift](../scripts/narrative/shift.gd) owns a [KeyInventory](../scripts/inventory/key_inventory.gd) RefCounted. The typed dictionary maps StringName IDs to shared [KeyItem](../scripts/inventory/key_item.gd) definitions. Ownership is instance state. Use owns(id), acquire(item), items() and remove(id). Successful insertion emits acquired(item), then changed. Removal emits changed. Empty IDs and duplicates are rejected. No global inventory, capacity or persistence.

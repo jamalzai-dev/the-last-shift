@@ -1,5 +1,16 @@
 # Performance baseline
 
+## Task 012 · Maintenance
+
+Godot 4.8 Stable, Mobile / Direct3D 12, Iris Xe, 1280 × 720, default VSync. [Puzzle review](../tools/puzzle_review.gd) with measure, no captures. Five seconds per stationary view after settling.
+
+| View | Average FPS | p95 / p99 / max ms | Median GPU / CPU ms | Peak draws |
+| --- | ---: | --- | --- | ---: |
+| Open locker | 60.04 | 17.06 / 17.20 / 17.64 | 8.57 / 0.86 | 89 |
+| Dial | 60.04 | 17.03 / 17.19 / 17.37 | 9.45 / 1.01 | 116 |
+
+These samples cover the new views only. The isolated Task 011 frame below has no established cause. Investigate if reproducible.
+
 ## Task 011 · Field Journal
 
 Godot 4.8 Stable, Mobile / Direct3D 12, Intel Iris Xe, 1280 × 720, default VSync and WASAPI. Real-time scripted input, no screenshot capture. [Reproduction commands](../reviews/task011/README.md#reproduce).

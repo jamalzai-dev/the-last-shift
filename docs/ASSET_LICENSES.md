@@ -1,5 +1,11 @@
 # Asset licenses
 
+## Task 012 · Maintenance
+
+- [Flathead Screwdriver](https://polyhaven.com/a/flathead_screwdriver) by Dylan Detwiller, Poly Haven, [CC0 1.0](https://polyhaven.com/license). Credit retained voluntarily. [Source manifest](../art_source/third_party/flathead_screwdriver/manifest.json) from the [files API](https://api.polyhaven.com/files/flathead_screwdriver). All five files matched published lengths and MD5 checksums. Original geometry and three 1K JPEGs repacked into [GLB](../assets/models/flathead_screwdriver.glb). [Journal render](../assets/textures/screwdriver.png) made locally in Blender.
+- [Caveat](https://github.com/google/fonts/tree/main/ofl/caveat), copyright 2014 The Caveat Project Authors. Unmodified variable TTF saved as Caveat.ttf. Retain the [SIL OFL 1.1 notice](../assets/fonts/Caveat-OFL.txt) with the font.
+- Original project work at $0 by Codex for The Last Shift. Editable Godot locker, toolbox, bench, tag, vent, dial artwork and note variants use project primitives, typography and paper wear. No third-party locker or toolbox assets. Reused Switch by Mike Koenig and Door Close by Caroline Ford (CC BY 3.0, pitch and volume adjustments), plus Stephan’s public domain Metal Latch. See [audio credits](#task-009-audio-credits).
+
 ## Task 011 · Spare key and staff memo
 
 Original project work at $0. [Blender generator](../tools/blender/spare_key.py), [editable source](../art_source/original/spare_key.blend), [runtime GLB](../assets/models/spare_key.glb) and [transparent preview](../assets/textures/spare_key.png) rendered from the reimported model. The memo uses Godot primitives and existing type and paper art. No external model, texture or new license. Keep with the project under its existing terms.

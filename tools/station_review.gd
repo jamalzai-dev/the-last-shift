@@ -401,7 +401,8 @@ func tests() -> void:
 		[Vector3(4.83, 1.65, -1.65), Vector3(4.24, 1.14, 0.09), "Workstation/Telephone"],
 		[Vector3(4.83, 1.65, -1.65), Vector3(3.34, 1.35, -1.43), "Workstation/Register"],
 		[Vector3(2, 1, 14.135), Vector3(4, 1, 14.135), "Dispensers/EastPump"],
-		[Vector3(-2, 1, 14.135), Vector3(-4, 1, 14.135), "Dispensers/WestPump"]
+		[Vector3(-2, 1, 14.135), Vector3(-4, 1, 14.135), "Dispensers/ServiceTag"],
+		[Vector3(-2, 1.5, 14.135), Vector3(-4, 1.5, 14.135), "Dispensers/WestPump"]
 	]:
 		var query := PhysicsRayQueryParameters3D.create(probe[0], probe[1])
 		var hit := player.get_world_3d().direct_space_state.intersect_ray(query)

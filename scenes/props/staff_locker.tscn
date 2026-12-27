@@ -1,0 +1,280 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/interactive_door.gd" id="Door"]
+[ext_resource type="Script" path="res://scripts/interaction/item_lock.gd" id="Lock"]
+[ext_resource type="PackedScene" path="res://scenes/props/key_note.tscn" id="Memo"]
+[ext_resource type="AudioStream" path="res://assets/audio/close.wav" id="Close"]
+[ext_resource type="FontFile" path="res://assets/fonts/BebasNeue-Regular.ttf" id="Type"]
+[ext_resource type="AudioStream" path="res://assets/audio/switch.wav" id="Click"]
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.52, 0.55, 0.54, 1)
+metallic = 0.63
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.09, 0.115, 0.12, 1)
+metallic = 0.22
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="Ivory"]
+albedo_color = Color(0.94, 0.85, 0.64, 1)
+metallic = 0.05
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="Enamel"]
+albedo_color = Color(0.34, 0.46, 0.47, 1)
+metallic = 0.22
+roughness = 0.44
+
+[sub_resource type="BoxMesh" id="Back"]
+material = SubResource("Enamel")
+size = Vector3(0.52, 1.84, 0.02)
+
+[sub_resource type="BoxShape3D" id="Shell"]
+size = Vector3(0.52, 1.84, 0.41)
+
+[sub_resource type="BoxMesh" id="Jamb0"]
+material = SubResource("Enamel")
+size = Vector3(0.022, 1.84, 0.48)
+
+[sub_resource type="BoxMesh" id="Shelf0"]
+material = SubResource("Enamel")
+size = Vector3(0.52, 0.04, 0.48)
+
+[sub_resource type="BoxMesh" id="Inset"]
+material = SubResource("Dark")
+size = Vector3(0.46, 1.74, 0.01)
+
+[sub_resource type="BoxMesh" id="Plinth"]
+material = SubResource("Dark")
+size = Vector3(0.48, 0.05, 0.43)
+
+[sub_resource type="BoxMesh" id="Board"]
+material = SubResource("Steel")
+size = Vector3(0.447, 0.63, 0.019)
+
+[sub_resource type="BoxShape3D" id="CollisionShape3D"]
+size = Vector3(0.48, 1.75, 0.032)
+
+[sub_resource type="BoxMesh" id="Leaf"]
+material = SubResource("Enamel")
+size = Vector3(0.48, 1.75, 0.032)
+
+[sub_resource type="BoxMesh" id="Vent0"]
+material = SubResource("Dark")
+size = Vector3(0.292, 0.016, 0.005)
+
+[sub_resource type="BoxMesh" id="Louver0"]
+material = SubResource("Enamel")
+size = Vector3(0.296, 0.009, 0.016)
+
+[sub_resource type="BoxMesh" id="Pin0"]
+material = SubResource("Steel")
+size = Vector3(0.024, 0.094, 0.042)
+
+[sub_resource type="BoxMesh" id="Frame"]
+material = SubResource("Dark")
+size = Vector3(0.192, 0.17, 0.008)
+
+[sub_resource type="BoxMesh" id="Plate"]
+material = SubResource("Ivory")
+size = Vector3(0.173, 0.152, 0.004)
+
+[sub_resource type="BoxMesh" id="Catch"]
+material = SubResource("Dark")
+size = Vector3(0.088, 0.235, 0.024)
+
+[sub_resource type="BoxMesh" id="Handle"]
+material = SubResource("Steel")
+size = Vector3(0.038, 0.111, 0.036)
+
+[sub_resource type="BoxMesh" id="Barrel"]
+material = SubResource("Ivory")
+size = Vector3(0.034, 0.034, 0.008)
+
+[sub_resource type="BoxMesh" id="Slot"]
+material = SubResource("Dark")
+size = Vector3(0.004, 0.02, 0.004)
+
+[node name="Locker" type="Node3D"]
+script = ExtResource("Door")
+starts_locked = true
+opening_direction = -1
+opening_angle = 102.0
+open_sound = ExtResource("Click")
+close_sound = ExtResource("Close")
+
+[node name="Case" type="StaticBody3D" parent="."]
+
+[node name="Back" type="MeshInstance3D" parent="Case"]
+position = Vector3(0, 0.95, -0.24)
+mesh = SubResource("Back")
+
+[node name="Shell" type="CollisionShape3D" parent="Case"]
+position = Vector3(0, 0.92, -0.045)
+shape = SubResource("Shell")
+
+[node name="Jamb0" type="MeshInstance3D" parent="Case"]
+position = Vector3(-0.249, 0.95, 0)
+mesh = SubResource("Jamb0")
+
+[node name="Jamb1" type="MeshInstance3D" parent="Case"]
+position = Vector3(0.249, 0.95, 0)
+mesh = SubResource("Jamb0")
+
+[node name="Shelf0" type="MeshInstance3D" parent="Case"]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("Shelf0")
+
+[node name="Shelf1" type="MeshInstance3D" parent="Case"]
+position = Vector3(0, 0.94, 0)
+mesh = SubResource("Shelf0")
+
+[node name="Shelf2" type="MeshInstance3D" parent="Case"]
+position = Vector3(0, 1.61, 0)
+mesh = SubResource("Shelf0")
+
+[node name="Shelf3" type="MeshInstance3D" parent="Case"]
+position = Vector3(0, 1.85, 0)
+mesh = SubResource("Shelf0")
+
+[node name="Inset" type="MeshInstance3D" parent="Case"]
+position = Vector3(0, 0.96, -0.225)
+mesh = SubResource("Inset")
+
+[node name="Plinth" type="MeshInstance3D" parent="Case"]
+position = Vector3(0, 0.025, 0)
+mesh = SubResource("Plinth")
+
+[node name="Board" type="MeshInstance3D" parent="Case"]
+position = Vector3(0, 1.298, 0.177)
+mesh = SubResource("Board")
+
+[node name="Maintenance" parent="." instance=ExtResource("Memo")]
+position = Vector3(0, 1.37, 0.19)
+
+[node name="Hinge" type="AnimatableBody3D" parent="."]
+position = Vector3(-0.239, 0, 0.258)
+sync_to_physics = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge"]
+position = Vector3(0.239, 0.95, 0)
+shape = SubResource("CollisionShape3D")
+
+[node name="Leaf" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 0.95, 0)
+mesh = SubResource("Leaf")
+
+[node name="Vent0" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 0.25, 0.017)
+mesh = SubResource("Vent0")
+
+[node name="Louver0" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 0.258, 0.022)
+mesh = SubResource("Louver0")
+
+[node name="Vent1" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 0.29, 0.017)
+mesh = SubResource("Vent0")
+
+[node name="Louver1" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 0.298, 0.022)
+mesh = SubResource("Louver0")
+
+[node name="Vent2" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 0.33, 0.017)
+mesh = SubResource("Vent0")
+
+[node name="Louver2" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 0.338, 0.022)
+mesh = SubResource("Louver0")
+
+[node name="Vent3" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 1.68, 0.017)
+mesh = SubResource("Vent0")
+
+[node name="Louver3" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 1.688, 0.022)
+mesh = SubResource("Louver0")
+
+[node name="Vent4" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 1.72, 0.017)
+mesh = SubResource("Vent0")
+
+[node name="Louver4" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 1.728, 0.022)
+mesh = SubResource("Louver0")
+
+[node name="Vent5" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 1.76, 0.017)
+mesh = SubResource("Vent0")
+
+[node name="Louver5" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 1.768, 0.022)
+mesh = SubResource("Louver0")
+
+[node name="Pin0" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.002, 0.27, 0.01)
+mesh = SubResource("Pin0")
+
+[node name="Pin1" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.002, 1.59, 0.01)
+mesh = SubResource("Pin0")
+
+[node name="Frame" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 1.469, 0.018)
+mesh = SubResource("Frame")
+
+[node name="Plate" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.239, 1.469, 0.023)
+mesh = SubResource("Plate")
+
+[node name="Number" type="Label3D" parent="Hinge"]
+position = Vector3(0.239, 1.469, 0.026)
+pixel_size = 0.0023
+font = ExtResource("Type")
+font_size = 64
+outline_size = 0
+double_sided = false
+modulate = Color(0.06, 0.06, 0.05, 1)
+text = "7"
+
+[node name="Staff" type="Label3D" parent="Hinge"]
+position = Vector3(0.239, 1.29, 0.017)
+pixel_size = 0.00098
+font = ExtResource("Type")
+font_size = 64
+outline_size = 0
+double_sided = false
+modulate = Color(0.9, 0.85, 0.74, 1)
+text = "STAFF"
+
+[node name="Catch" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.397, 1.01, 0.022)
+mesh = SubResource("Catch")
+
+[node name="Handle" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.397, 1.036, 0.044)
+mesh = SubResource("Handle")
+
+[node name="Barrel" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.397, 0.932, 0.035)
+mesh = SubResource("Barrel")
+
+[node name="Slot" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.397, 0.932, 0.041)
+mesh = SubResource("Slot")
+
+[node name="Interactable" type="Node" parent="Hinge"]
+script = ExtResource("Lock")
+display_name = "Staff locker"
+required_item = &"spare_key"
+missing_text = "Locked. You need a key."
+use_text = "Use spare key"
+
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1, 0.25)
+bus = &"Interactions"
+volume_db = -9.0
+pitch_scale = 1.3

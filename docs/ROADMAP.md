@@ -13,12 +13,13 @@
 - [x] Task 009 · [Spatial audio](ARCHITECTURE.md#station-audio--task-009) implemented and tested. Creator approved all 14 checks at 60 FPS with no reported issues.
 - [~] Task 010 · [Three playable chapters](../README.md#playtest-the-night-shift--task-010) through breaker restoration. Partial creator approval, 13/16 at 60 FPS. Gameplay reliability confirmed during 010.1.
 - [~] Task 010.1 · NORTHLINE After Hours UI, readable documents and clearer objectives. 13/14 creator checks passed.
-- [~] Task 010.2 · Creator approved the cinematic HUD and subtitles, 8/9 checks and 9/10 UI. Tab recall remains unchecked.
-- [~] Task 011 · Spare key, inventory and Field Journal implemented. Creator playtest pending.
+- [x] Task 010.2 · Full approval, including physical Tab recall. HUD rated 9/10.
+- [x] Task 011 · All 16 manual checks passed at 60 FPS. Field Journal rated 8/10.
+- [x] Task 012 · [Locks and maintenance puzzle](../reviews/task012/README.md) approved. All 16 checks passed, enjoyment 7/10, moderate difficulty.
 
 ## Proposed milestones
 
-- [ ] Explore puzzles, locked-door item prompts and hiding instructions.
+- [ ] Explore hiding instructions.
 - [ ] Plan main, pause and settings screens using the shared theme.
 - [ ] Develop the full 15–20 minute experience and playtest pacing.
 - [ ] Tune comfort and performance on Iris Xe, review licenses and validate a Windows export.

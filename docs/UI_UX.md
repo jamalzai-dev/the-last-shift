@@ -14,6 +14,12 @@ The prototype opens directly into first person with the cursor captured. A small
 
 Releasing the cursor leaves physics running. Walking and sprinting have distinct step rhythms, strafing adds a slight lean, and sprinting widens the FOV. The view settles when movement stops. The player Inspector lets the creator disable camera motion and sprint FOV independently. See the [tuning defaults](ARCHITECTURE.md).
 
+## Maintenance · Task 012
+
+The dark steel dial uses Bebas Neue numerals, a bright rim on the active wheel and Source Sans 3 actions. Left/Right or Tab selects, Up/Down turns and typing digits advances. Click the upper or lower half or scroll. Enter, Space or Unlock submits. H or Hint advances three hints. Errors retain the digits for retry. Esc or Back closes and restores the previous gameplay gates. The lock retains its settings until restart.
+
+The printed maintenance note uses the existing memo template. Only the personal letter uses Caveat handwriting. The journal fits both items, six papers and six clues. Opening the vent alone leaves the letter unread. [Rendered review](../reviews/task012/README.md).
+
 ## Field Journal · Task 011
 
 - **J** opens or closes the journal during exploration. Click a section or use arrows or Tab and Enter. Paper-colored selection, a narrow rust focus mark and a lighter hover distinguish current page, keyboard focus and pointer. **Esc** backs out one level. **E** also closes paper. Review returns to the document button. Closing the journal recalls the current objective.

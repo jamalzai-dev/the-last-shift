@@ -75,12 +75,18 @@ func show_document(doc: Text.Document, step: Text.Step) -> void:
 	dismiss_objective()
 	note.show()
 	var checklist := doc == Text.Document.CHECKLIST
-	var memo := doc == Text.Document.MEMO
+	var letter := doc == Text.Document.MESSAGE
+	var maintenance := doc == Text.Document.MAINTENANCE
+	var memo := doc == Text.Document.MEMO or maintenance
+	$Layout/Note/Letter.visible = letter
+	$Layout/Note/Letter/Ink.text = tr(Text.MESSAGE) if letter else ""
 	var slip := $Layout/Note/Slip
 	$Layout/Note/Sheet.visible = checklist
-	slip.visible = not checklist
+	slip.visible = not checklist and not letter
 	var action := tr("Close checklist") if checklist else tr("Close delivery slip")
 	$Layout/Note/Close/Action.text = tr("Close memo") if memo else action
+	if maintenance or letter:
+		$Layout/Note/Close/Action.text = tr("Close note")
 	$Layout/Note/Close.reset_size()
 	if not checklist:
 		var back := doc == Text.Document.BACK
@@ -93,6 +99,10 @@ func show_document(doc: Text.Document, step: Text.Step) -> void:
 		slip.get_node("Seal").text = "" if memo else seal
 		slip.get_node("Cargo").text = tr("For the night clerk") if memo else cargo
 		slip.get_node("Message").text = tr(Text.MEMO if memo else (Text.BACK_NOTE if back else Text.SIDE_NOTE))
+		if maintenance:
+			slip.get_node("Heading").text = tr("Maintenance")
+			slip.get_node("Cargo").text = tr("Toolbox code")
+			slip.get_node("Message").text = tr(Text.MAINTENANCE)
 	else:
 		var rows := 0
 		for milestone: int in [Step.STOCK, Step.CHECK, Step.LOG, Step.WAIT]:

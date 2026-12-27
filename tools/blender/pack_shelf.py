@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSET = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "steel_frame_shelves_02"
-if ASSET not in ("steel_frame_shelves_02", "cardboard_box_01", "CashRegister_01", "long_life_food"):
+if ASSET not in ("steel_frame_shelves_02", "cardboard_box_01", "CashRegister_01", "long_life_food", "flathead_screwdriver"):
     raise ValueError("Expected a reviewed Poly Haven model")
 SOURCE = ROOT / "art_source/third_party" / ASSET
 TARGET = ROOT / "assets/models" / (ASSET + ".glb")

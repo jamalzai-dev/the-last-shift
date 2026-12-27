@@ -35,7 +35,7 @@ func run() -> void:
 	check(shift.inventory.owns(&"spare_key") and shift.step == Step.READ, "early pickup preserves routine")
 	shift._enter(Step.FOOTSTEPS)
 	shift._timeout()
-	check(shift.step == Step.LIMIT and shift.documents.is_empty(), "no memo prerequisite or second key")
+	check(shift.step == Step.LOCKER and shift.documents.is_empty(), "no memo prerequisite or second key")
 	await create_timer(0.35, true, false, true).timeout
 	await release_station()
 	print("DONE errors=", failures)

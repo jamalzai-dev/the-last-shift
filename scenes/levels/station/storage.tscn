@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/props/toolbox.tscn" id="Toolbox"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/staff_locker.tscn" id="Locker"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/spare_key.tscn" id="SpareKey"]
 
 [ext_resource type="PackedScene" path="res://scenes/props/storage_shelf.tscn" id="Shelf"]
@@ -236,3 +240,9 @@ omni_attenuation = 0.65
 [node name="SpareKey" parent="." instance=ExtResource("SpareKey")]
 position = Vector3(-1.334, 1.1467, -7.20)
 rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Locker" parent="." instance=ExtResource("Locker")]
+position = Vector3(-2.8, 0, -8.36)
+
+[node name="Toolbox" parent="." instance=ExtResource("Toolbox")]
+position = Vector3(-2.125, 0, -8.29)

@@ -2,6 +2,24 @@
 
 A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station.
 
+## Playtest Task 012 · Maintenance
+
+Open Godot 4.8 Stable, press **F5** at 1280 × 720 and focus the game. Use **E** within 2 m. Try the puzzle unaided first. **Tab** recalls the objective and **J** opens the Field Journal. The lock offers optional **H** hints. [Actual game frames and checks](reviews/task012/README.md) contain spoilers.
+
+<details>
+<summary>Creator route and acceptance checks · spoilers</summary>
+
+1. At spawn, face the wall behind checkout and try the vent. Check the screwdriver prompt. Follow [the original route](#playtest-the-night-shift--task-010) through the restored lights and footsteps. Try the green locker before taking the key. Check the missing-key feedback.
+2. Read the optional memo beside the breaker. In the stockroom, take the red-tagged key above the right delivery box. Use it on locker **7** on the back wall. Stand close, then step back to clear the swing. Close and reopen it. The key stays in Items.
+3. Read the maintenance note inside. Leave through the shop entrance, walk between the pumps and inspect the yellow **SERVICE 02** plate on the left pump as you approach from the shop. Check both clues and the ordering note in **J**.
+4. Return to the red toolbox beside the locker. Open with **E**. Test **W**, **F**, **J**, mouse look and Alt+Tab. The game should ignore gameplay input while the dial is open. Try **H** repeatedly, **Esc** and mouse Back. Check capture, recapturing with left-click after focus loss if needed.
+5. Reopen. Use Left/Right to select and Up/Down to turn, or click the upper/lower wheel and try scrolling. Submit a wrong code with **Enter**. Retry with **027**, preserving the zero. Click **Unlock**. Check the lid swing and take the screwdriver with **E**. Repeated presses must give only one tool.
+6. Face the loose wall vent behind the till. Press **E** to use the screwdriver, then **E** on the exposed paper. Close with **Esc**. Check the preview notice, free movement, Tab, both items, completed objectives and paper review in **J**.
+7. **F8**, then **F5**. Check empty journal, closed locks, covered message and original shift. Try typing the correct digits before finding any clues, taking the tool early and finishing the shift. Check for invented entries, duplicated cues or stuck input.
+8. Report legibility at 960 × 540 and 1920 × 1080, hint use, discovery time, physical controls, tension, FPS and any repeated stalls.
+
+</details>
+
 ## Playtest Task 011 · Field Journal
 
 Reload Godot 4.8 Stable, press **F5** at 1280 × 720 and focus the window. [Review screenshots](reviews/task011/README.md).
@@ -9,7 +27,7 @@ Reload Godot 4.8 Stable, press **F5** at 1280 × 720 and focus the window. [Revi
 1. **Tab** recalls the current objective. Try at spawn, after nine seconds, after changing tasks and after closing paper. Hold it and tap twice. Check again during the call, in darkness and after **Alt+Tab**, refocus and left-click. Report which step, focus state and keyboard failed if any.
 2. Open **J** before touching the checklist. Browse Objectives, Items, Documents and Clues by mouse or keyboard. Try **W**, **F**, **E**, mouse look and focus loss. Check for empty pages, still controls and continuing rain. **J**, **Esc** or Close journal returns to play.
 3. Follow the [shift route](#playtest-the-night-shift--task-010). Open discovered papers from Documents. **E** or **Esc** returns to the same entry. Check the marks and both slips. Watch for clues appearing only after the associated event. The journal is unavailable during critical dialogue and transitions.
-4. After the footsteps, read the staff memo beside the breaker with **E**. Check the right stockroom rack above the delivery box. Compare room light and **F**. Collect the tagged key with **E**. Check the notice, preview, item detail and completed objective. On another run take it early and skip the memo.
+4. After the footsteps, read the staff memo beside the breaker with **E**. Check the right stockroom rack above the delivery box. Compare room light and **F**. Collect the tagged key with **E**. Check the notice, locker objective, item detail and completed objective. On another run take it early and skip the memo.
 5. Use **F8** then **F5** to confirm a clean restart. Check readability at 960 × 540 and 1920 × 1080. Report physical Tab separately, any missed interactions, confusion, FPS and pauses.
 
 ## Review After Hours · Task 010.1
@@ -36,7 +54,7 @@ Reload in Godot 4.8 Stable. Press **F5** at 1280 × 720 with sound. Time a first
 3. Go back to the stockroom. Read the delivery slips on the back and right shelves in either order. Close each with **E** or **Esc**. Check **Tab** after one. Listen for a single sequence of knocks from the shopfront after both. Leave the stockroom light off to test restoration.
 4. Return behind checkout. Use **E** on the register. Let the phone ring twice, approach and press **E**. It should stop immediately. Try E again. Check the four lines, pauses and readability while looking around. There is no voice track.
 5. After the last line, wait eight seconds. Check the shop, cooler, signs, wet reflections, canopy and hums. Rain and wind should continue. Use **F** and go through **ELECTRICAL** beside checkout. Test the wall switch. It cannot restore power.
-6. Open the cabinet under HIGH VOLTAGE with **E**. Press again during motion, then once the reset prompt appears. Check the door closes, power and hums return and the stockroom stays off. Test the wall switches again. Listen for a single set of footsteps, then follow the spare key objective before checking the preview notice and **Tab**. Free movement continues.
+6. Open the cabinet under HIGH VOLTAGE with **E**. Press again during motion, then once the reset prompt appears. Check the door closes, power and hums return and the stockroom stays off. Test the wall switches again. Listen for a single set of footsteps, then follow the spare key objective before checking the locker objective and **Tab**. Free movement continues.
 7. Stop with **F8**, then **F5** again. Check the original lights, carton, shelf gap, closed cabinet and clipboard objective. Repeat once during a call to check cleanup. Report elapsed time, FPS or stalls, physical controls, sound direction, tension, dialogue pacing and any glitches.
 
 </details>
