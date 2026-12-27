@@ -98,4 +98,5 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 
 ## Task 008 · Creator playtest
 
-- [ ] Check [rain motion, wet reflections, lighting, flashlight comfort, physical input and sustained pacing](../reviews/task008/README.md#creator-playtest). Creator approval remains pending. Task 009 has not started.
+- [x] The creator visually approved Task 008 and reported that it looks great.
+- [ ] Check [rain motion, wet reflections, lighting, flashlight comfort, physical input and sustained pacing](../reviews/task008/README.md#creator-playtest). Detailed manual results remain pending. Local implementation checkpoint `c1963a7`.

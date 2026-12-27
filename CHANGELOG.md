@@ -4,7 +4,7 @@
 
 - Saved the reviewed Task 007 working state as `cff05ca`. The creator passed 13 of 14 checks. Confirmation of the final graphics check remains open.
 - Added six lighting circuits, cooler and checkout lighting, soft floor contact shading, depth fog, glow, exterior rain and wet Asphalt001 reflections. Added configurable quality controls and a projected 14 m flashlight shared by all three levels.
-- Extended automated and graphical checks. Recorded [18 captures, performance comparisons, validation and playtest instructions](reviews/task008/README.md). Creator review pending.
+- Extended automated and graphical checks. Recorded [18 captures, performance comparisons, validation and playtest instructions](reviews/task008/README.md). The creator approved the visuals. Detailed manual checks remain open.
 
 ## Unreleased · Task 007
 

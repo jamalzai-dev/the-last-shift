@@ -9,7 +9,7 @@
 - [x] Task 005 · Blender workflow and first production assets. All 11 creator checks passed at 60 FPS.
 - [x] Task 006 · The creator approved the [station foundation](../reviews/task006/README.md). Local checkpoint `febda24`.
 - [~] Task 007 · [Furnished station](../reviews/task007/README.md) and F5 launch. Local checkpoint `cff05ca`. Creator passed 13/14. The final graphics check is open.
-- [~] Task 008 · [Night lighting, rain, wet pavement and flashlight](../reviews/task008/README.md). Creator review pending.
+- [~] Task 008 · [Night lighting, rain, wet pavement and flashlight](../reviews/task008/README.md). Visuals approved. Detailed manual checks pending.
 
 ## Proposed milestones
 

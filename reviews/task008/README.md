@@ -6,7 +6,7 @@
 
 ## Review boundary
 
-The creator passed **13 of 14** Task 007 checks, reported **60 FPS** and supplied no observations. “No new errors or graphical glitches occur” remains unchecked. Before the visual work, a graphical launch, 13 fresh views and 144 graphical checks including all doors, both switches, targeting and aisle traversal found no reproducible defect or logged warning. The storefront and cooler remained transparent. Local checkpoint **`cff05ca`** above `febda24` includes the furnished working state, its existing E/F serialization and the review record. Creator confirmation remains open. Task 008 is in the working tree. Nothing was pushed.
+The creator passed **13 of 14** Task 007 checks, reported **60 FPS** and supplied no observations. “No new errors or graphical glitches occur” remains unchecked. Before the visual work, a graphical launch, 13 fresh views and 144 graphical checks including all doors, both switches, targeting and aisle traversal found no reproducible defect or logged warning. The storefront and cooler remained transparent. Local checkpoint **`cff05ca`** above `febda24` includes the furnished working state, its existing E/F serialization and the review record. Creator confirmation remains open. The creator approved the Task 008 visuals. Nothing was pushed.
 
 ## Matched views
 
@@ -109,7 +109,7 @@ Godot reported 375.5–375.9 MiB video memory. A Windows GPU Process Memory samp
 - [x] **178 graphical traversal checks** and **84 placement and lighting checks** passed. Coverage overlaps. The tests exercised three doors, obstructions, both switches, six circuits, emissive state, optional effects, rain bounds and all eight merchandise bays. Input was synthetic with simulated focus and capture.
 - [x] Reviewed all 18 player-camera captures. Two additional stationary window frames changed with rain enabled and were identical with it disabled. With all circuits off, the shop and canopy went dark. No reproducible rain penetration, glass failure or new gameplay rendering error was found.
 - [x] Compared projected and bare beams on D3D12 in the station, test room and showcase. An initial temporary comparison logged three atlas errors while clearing the projector. Retaining the texture during the swap resolved them. The corrected run was clean and the restored captures matched the original projected PNGs byte for byte in all three scenes. [Diagnostic details](../../docs/BUGS.md)
-- [ ] Creator playtest pending. These results cannot establish physical input reliability, perceived rain motion or comfort. The distant tree silhouettes remain stylized, shadow detail is limited on unlit pump backs and short frame spikes remain possible.
+- [ ] Detailed creator playtest pending. These results cannot establish physical input reliability, perceived rain motion or comfort. The distant tree silhouettes remain stylized, shadow detail is limited on unlit pump backs and short frame spikes remain possible.
 
 [Project checklist](../../docs/PROGRESS.md) · [Technical configuration](../../docs/ARCHITECTURE.md)
 
