@@ -135,7 +135,7 @@ size = Vector3(18, 2.72, 0.14)
 
 [node name="Forecourt" type="Node3D"]
 
-[node name="Paving" type="StaticBody3D" parent="."]
+[node name="Paving" type="StaticBody3D" parent="." groups=["wet"]]
 
 [node name="Walkway" type="MeshInstance3D" parent="Paving"]
 position = Vector3(0, -0.1, 5.65)

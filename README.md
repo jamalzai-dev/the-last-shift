@@ -2,6 +2,16 @@
 
 A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station.
 
+## Listen to NORTHLINE · Task 009
+
+[13.6-second stereo gameplay sample](reviews/task009/northline.wav) · [Sound credits and terms](docs/ASSET_LICENSES.md#task-009-audio-credits) · [Measurements](docs/PERFORMANCE.md#task-009-spatial-audio)
+
+1. Reload the project after import. Use **F5** at a comfortable volume, preferably with headphones. Stand still, then turn near the cooler and checkout. Listen for direction, distance and fatigue. No footsteps should play at rest.
+2. Walk the tile aisle, hold **Shift** to sprint, then push straight against a closed door. Listen for faster steps, then silence from the shoes. Use **E** to open. Enter each rear room and compare concrete with tile.
+3. Toggle both wall switches with **E**. Each local hum should follow its own power while rain continues. Tap **F** on and off. Check for a single click each time. Stand in a closing door’s path and step clear. The impact belongs at the frame.
+4. Walk through EXIT slowly, pause near the threshold and sprint out under the canopy. Compare rain, roof patter and wet footfalls. Return inside and listen for a smooth transition. Stay for two minutes to check loop seams and distant thunder.
+5. Report any abrupt cuts, repeated sounds, harsh frequencies, missing cues or stalls at 1280 × 720. The telephone and other horror cues stay silent during gameplay.
+
 ## Playtest the rainy station · Task 008
 
 Press **F5** in Godot 4.8 Stable to run [gas_station.tscn](scenes/levels/gas_station.tscn). Open the [test room](scenes/levels/test_room.tscn) or [asset showcase](scenes/levels/asset_showcase.tscn) and press **F6** for development checks. See the [night review and comparison](reviews/task008/README.md).

@@ -84,13 +84,12 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 
 ## Task 007 · Creator playtest
 
-- [x] Creator reported 13 of 14 checks passed, 60 FPS and no observations.
-- [ ] “No new errors or graphical glitches occur” was unchecked. Creator confirmation remains pending.
+- [x] Creator approved all 14 checks including the final graphics and error check. Reported 60 FPS.
 - [x] Follow-up on the furnished build found no reproducible defect. Graphical F5-equivalent startup, 13 player views including both glass types and a 144-check graphical traversal with simulated focus and capture passed on Mobile / D3D12 without logged warnings or errors. This checkpoint records the reviewed working state.
 
 ## Task 008 · Night environment and automated review
 
-- [x] Checkpointed the reviewed Task 007 working state locally as `cff05ca` above `febda24`. The open creator check is recorded above.
+- [x] Checkpointed the reviewed Task 007 working state locally as `cff05ca` above `febda24`.
 - [x] Added six switchable circuits, depth fog, restrained glow, exterior rain, wet asphalt, circuit-aware reflections, contact shading, projector optics and Inspector controls. Preserved F5, both F6 scenes and existing gameplay systems.
 - [x] Project and clean-copy imports, 13 parser checks, all 120-frame launches and 320 headless checks passed. Graphical startup, 178 traversal checks and 84 placement and lighting checks passed. Suites overlap and simulate OS capture and focus.
 - [x] Inspected [18 player-camera views](../reviews/task008/README.md), power-off states and development scenes. Resolved the [temporary projector test error](BUGS.md). Confirmed the projected beam in all three scenes and changing rain frames through glass.
@@ -99,4 +98,16 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 ## Task 008 · Creator playtest
 
 - [x] The creator visually approved Task 008 and reported that it looks great.
-- [ ] Check [rain motion, wet reflections, lighting, flashlight comfort, physical input and sustained pacing](../reviews/task008/README.md#creator-playtest). Detailed manual results remain pending. Local implementation checkpoint `c1963a7`.
+- [x] Creator completed and approved the full Task 008 playtest. Local implementation checkpoint c1963a7.
+
+## Task 009 · Spatial audio and automated review
+
+- [x] Preserved Task 008 at `c1963a7` and recorded visual approval at `801ea1e`. No push.
+- [x] Added [31 runtime clips and credits](ASSET_LICENSES.md#task-009-audio-credits), nine buses, indoor and outdoor weather, positional roof and powered sources, four footsteps per surface and action feedback. Four reserved cues remain inactive in gameplay.
+- [x] Project and fresh-copy imports, 16 script parses, all three 120-frame startups and a fresh station launch with WASAPI passed. Mobile / Direct3D 12, Jolt, player controller, HUD, Input Map and project configuration are unchanged.
+- [x] Passed 166 headless station, 178 graphical traversal and 84 graphical placement checks. Temporary movement, interaction, environmental and showcase suites passed 70, 30, 35 and 19 checks. Counts overlap. See [shutdown and accelerated test notes](BUGS.md#task-009--audio-review).
+- [x] [Audio review](../tools/audio_review.gd) passed 85 graphical checks including bus signals, loop playback, crossfade, power, cadence, blocked and airborne movement, prop actions, cue controls and scene recreation. Simulated mouse capture and focus. Recorded [ten matched benchmarks](PERFORMANCE.md#task-009-spatial-audio) and a [13.6 s stereo sample](../reviews/task009/northline.wav).
+
+## Task 009 · Creator listening
+
+- [x] Creator passed all 14 manual checks at 60 FPS with no reported issues.

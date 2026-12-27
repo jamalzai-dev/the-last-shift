@@ -8,12 +8,12 @@
 - [x] Task 004 · Flashlight, utility door and electrical controls. The creator passed all 18 checks.
 - [x] Task 005 · Blender workflow and first production assets. All 11 creator checks passed at 60 FPS.
 - [x] Task 006 · The creator approved the [station foundation](../reviews/task006/README.md). Local checkpoint `febda24`.
-- [~] Task 007 · [Furnished station](../reviews/task007/README.md) and F5 launch. Local checkpoint `cff05ca`. Creator passed 13/14. The final graphics check is open.
-- [~] Task 008 · [Night lighting, rain, wet pavement and flashlight](../reviews/task008/README.md). Visuals approved. Detailed manual checks pending.
+- [x] Task 007 · [Furnished station](../reviews/task007/README.md) and F5 launch. Local checkpoint `cff05ca`. Creator approved all 14 checks.
+- [x] Task 008 · [Night lighting, rain, wet pavement and flashlight](../reviews/task008/README.md). Full creator approval.
+- [x] Task 009 · [Spatial audio](ARCHITECTURE.md#station-audio--task-009) implemented and tested. Creator approved all 14 checks at 60 FPS with no reported issues.
 
 ## Proposed milestones
 
-- [ ] Check rain motion, beam comfort, light isolation, glass and sustained pacing on the desktop.
 - [ ] Prototype one ordinary shift activity using the interaction component.
 - [ ] Build a short sequence using the lighting circuits, environmental sound and a scripted change.
 - [ ] Develop the full 15–20 minute experience and playtest pacing.

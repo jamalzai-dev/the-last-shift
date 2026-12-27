@@ -1,5 +1,32 @@
 # Asset licenses
 
+## Task 009 audio credits
+
+The [31 runtime clips](../assets/audio/) use 15 recordings downloaded from the WAV links on the SoundBible pages below and four original synthesized sounds. Cost $0. The [source manifest](../art_source/third_party/task009.json) records titles, artists, page license labels, URLs and original SHA-256 digests. No source WAVs or unused candidates are included.
+
+**BY** means [Creative Commons Attribution 3.0 Unported](https://creativecommons.org/licenses/by/3.0/) ([license copy](CC-BY-3.0.txt)). Commercial use, adaptation and redistribution are permitted with credit, source, license and change notices. Include these credits and license with distributed builds and the review recording. Keep these assets free of additional legal or technical restrictions. No endorsement is implied. **PD** means SoundBible marks that recording Public Domain. Mixed derivatives that include BY material retain those credits. Original synthesis has no third-party sample requirements.
+
+| Files | Recording, artist and terms | Use and changes | Bytes |
+| --- | --- | --- | ---: |
+| `rain.ogg` | [Rain Background](https://soundbible.com/2011-Rain-Background.html) · Mike Koenig · BY | Outdoor stereo bed, 30.3 s | 434,496 |
+| `interior.ogg` | [Rain Inside House](https://soundbible.com/2065-Rain-Inside-House.html) · Mark DiAngelo · BY | Indoor stereo bed, low pass around 980 Hz, 17 s | 150,830 |
+| `roof.ogg` | [Pouring Rain On Cement](https://soundbible.com/431-Pouring-Rain-On-Cement.html) · Mike Koenig · BY | Cement rain revoiced for roof impacts, 18.37 s | 183,821 |
+| `wind.ogg` | [Wind Blowing](https://soundbible.com/634-Wind-Blowing.html) · Mike Koenig · BY | Filtered stereo wind, 10.98 s | 114,964 |
+| `thunder1.ogg` | [Distant Thunder And Light Rain](https://soundbible.com/886-Distant-Thunder-And-Light-Rain.html) · Mike Koenig · BY | Distant roll, 11 s | 83,496 |
+| `thunder2.ogg` | [Distant Thunder](https://soundbible.com/907-Distant-Thunder.html) · Mike Koenig · BY | Alternate roll, 14 s | 103,178 |
+| `tile1.wav`, `tile2.wav`, `tile3.wav`, `tile4.wav` | [Hard Shoes](https://soundbible.com/2202-Hard-Shoes.html) · Daniel Simion · BY | Four hallway footfalls | 156,732 |
+| `concrete1.wav`, `concrete2.wav`, `concrete3.wav`, `concrete4.wav` | [Footsteps On Cement](https://soundbible.com/2057-Footsteps-On-Cement.html) · Tim Fryer · PD<br>[Hard Shoes](https://soundbible.com/2202-Hard-Shoes.html) · Daniel Simion · BY | Four cement contacts with filtered sole layer | 119,996 |
+| `wet1.wav`, `wet2.wav`, `wet3.wav`, `wet4.wav` | [Footsteps On Cement](https://soundbible.com/2057-Footsteps-On-Cement.html) · Tim Fryer · PD<br>[Hard Shoes](https://soundbible.com/2202-Hard-Shoes.html) · Daniel Simion · BY<br>[Water Splash](https://soundbible.com/1460-Water-Splash.html) · Mike Koenig · BY | Four more cement contacts with sole and splash layers | 119,998 |
+| `switch.wav`, `torch_on.wav`, `torch_off.wav` | [Switch](https://soundbible.com/761-Switch.html) · Mike Koenig · BY | Wall rocker and two shorter, retuned contacts | 41,948 |
+| `locked.wav` | [Metal Latch](https://soundbible.com/1357-Metal-Latch.html) · Stephan · PD | Slowed double latch | 74,072 |
+| `open.wav` | [Metal Latch](https://soundbible.com/1357-Metal-Latch.html) · Stephan · PD<br>[Sqeaking Door 2](https://soundbible.com/1871-Sqeaking-Door-2.html) · Sarasprella · BY | Latch release with quiet hinge excerpt | 69,282 |
+| `close.wav`, `knocks.wav` | [Door Close](https://soundbible.com/900-Door-Close.html) · Caroline Ford · BY | Closing impact and a separate filtered three-hit knock | 142,634 |
+| `ring.ogg` | [Telephone Ring](https://soundbible.com/1411-Telephone-Ring.html) · transitking · BY | One bell burst with decay, high frequencies softened | 37,552 |
+| `strides.ogg` | [Footsteps](https://soundbible.com/911-Footsteps.html) · Mike Koenig · BY | Filtered excerpt of four steps | 16,306 |
+| `ballast.ogg`, `compressor.ogg`, `transformer.ogg`, `bearing.ogg` | The Last Shift · Codex | Original harmonic synthesis with modulated filtered noise. Three loops and a finite mechanical swell | 238,198 |
+
+Edited locally using Python, NumPy and libsndfile from the installed Blender distribution. Selected excerpts were trimmed, filtered, gain adjusted, soft limited and faded or crossfaded. Where needed they were downmixed, resampled, layered or pitch adjusted. All are 44.1 kHz. Short effects use 16-bit mono PCM WAV. Beds, thunder and longer cues use Vorbis. Rain, interior, wind and thunder are stereo. The seven looping sources have 0.91–2 s equal-power overlaps and Godot loop imports. Total 2,087,503 bytes before Godot import, 1,580,437 bytes across 31 local imported streams. These are file sizes, not memory measurements.
+
 ## Task 008 lighting and weather
 
 Original project work by Codex for The Last Shift, generated locally at $0. [night_maps.gd](../tools/night_maps.gd) writes three linear grayscale PNGs in `assets/textures/`. The 256² reflector uses a radial falloff, the 512² ponding map uses Godot FastNoiseLite and the 512 × 384 shop contact mask uses furniture footprints. The two spatial shaders in `assets/materials/station/` and rain quads are original. No new third-party files or credit requirements. The wet material reads the unchanged CC0 Asphalt 001 set listed below.
@@ -49,7 +76,7 @@ The station architecture, NORTHLINE placeholder lettering, lighting, prop wrappe
 | Test room meshes, materials and light fixtures | Created for this project using Godot primitives. No external asset files. |
 | Task 003 switch and button | Temporary original Godot box and cylinder meshes with shared materials. Replace with realistic models during production. |
 | Task 004 door, frame, room and storage | Temporary original Godot primitives. Replace visual parts with realistic models while retaining the pivot, clearance, layers and colliders. |
-| Task 004 audio | Empty audio hooks. Original or licensed sound production is pending. |
+| Task 004 audio | Door, switch and flashlight hooks populated in Task 009 above. |
 | HUD typography | Uses locally installed Segoe UI or Arial via SystemFont, with Godot fallback. No font files redistributed. |
 | `icon.svg` | Existing Godot project icon, left unchanged. Review branding and usage terms or replace it with original artwork before distribution. |
 

@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/torch_on.wav" id="torch_on"]
+[ext_resource type="AudioStream" path="res://assets/audio/torch_off.wav" id="torch_off"]
+
 [ext_resource type="Script" path="res://scripts/player/flashlight_controller.gd" id="1_flashlight"]
 
 [ext_resource type="Texture2D" path="res://assets/textures/reflector.png" id="Lens"]
@@ -18,5 +21,9 @@ spot_angle = 35.0
 spot_attenuation = 1.03
 spot_angle_attenuation = 0.68
 script = ExtResource("1_flashlight")
+on_sound = ExtResource("torch_on")
+off_sound = ExtResource("torch_off")
 
 [node name="SwitchSound" type="AudioStreamPlayer" parent="."]
+volume_db = -9.0
+bus = &"Interactions"

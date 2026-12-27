@@ -1,10 +1,15 @@
 # Bugs
 
+## Task 009 · Audio review
+
+- The silent Dummy driver retained active Ogg playback references at forced shutdown. The station skips continuous audio and the weather timer on Dummy. Use WASAPI for sound checks. Older accelerated harnesses that quit with one-shots in flight also reported outstanding resources. Releasing the scene before quitting and allowing the mixer to finish cleared the showcase test. See [Godot issue 76745](https://github.com/godotengine/godot/issues/76745). One accelerated movement run repeated the Jolt job-limit warning. Normal-speed Windows audio retests finished cleanly.
+- The recorded master and individual signals passed automated checks. Creator listening passed. No microphone or speaker-path recording. There is no detailed wall occlusion. The phone is a recorded ring, with no verified handset model. The roof, wet steps and knocks are designed layers or edits. Electrical hums are synthesized.
+
 ## Task 008 · Night review
 
-- The final creator check for Task 007 remains open. Startup, graphical traversal and inspection of fresh captures including both types of glass found no reproducible defect before checkpoint `cff05ca`.
+- The creator confirmed the final Task 007 graphics check. Startup, graphical traversal and inspection of fresh captures including both types of glass found no reproducible defect before checkpoint `cff05ca`.
 - A temporary test cleared the active SpotLight3D projector without retaining the texture. Godot reported `Parameter "t" is null` in `texture_remove_from_decal_atlas` once per scene despite exit 0. Retaining a Texture2D reference through the swap and restoring it produced a clean three-scene run with identical restored images. The tracked effect benchmark already holds this reference. Gameplay only toggles visibility.
-- A 25.80 ms maximum occurred in the sustained checkout run. Watch for repeat stalls or distracting rain and reflections in [desktop review](../reviews/task008/README.md#creator-playtest). No physical-input result has been supplied for Task 008.
+- A 25.80 ms maximum occurred in the sustained checkout run. The full Task 008 desktop review subsequently passed.
 
 ## Furnishing review · Task 007
 

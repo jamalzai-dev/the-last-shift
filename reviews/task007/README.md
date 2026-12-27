@@ -1,6 +1,6 @@
 # The Last Shift · Task 007
 
-**Creator review partially complete.** The creator passed 13 of 14 checks at a reported 60 FPS with no observations. The final error and graphics check remains open. See [Progress](../../docs/PROGRESS.md) for the independent follow-up. Task 006 is saved locally as `febda24`.
+**Creator approved all 14 checks**, including the final graphics check. Reported 60 FPS. See [Progress](../../docs/PROGRESS.md) for the independent follow-up. Task 006 is saved locally as `febda24`.
 
 ![Three retail runs and drinks cooler](aisles.png)
 

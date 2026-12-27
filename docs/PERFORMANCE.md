@@ -1,5 +1,36 @@
 # Performance baseline
 
+## Task 009 spatial audio
+
+Paired fresh runs on the same Windows PC with Godot 4.8 Stable, Mobile / Direct3D 12, Iris Xe, native 1280 × 720, VSync off. The station harness used the same 65-tick static warmup, five-second samples and 4.8-second return sprint. Task 008 baseline was measured before audio edits at `801ea1e`. Both runs reached the expected walk and sprint endpoints. These short runs differ from the historical Task 008 figures. Power, clocks and background load were uncontrolled. The higher second-run averages do not establish a speedup. No sustained 60 FPS guarantee or isolated audio CPU measurement.
+
+| View | 008 FPS | 009 FPS | 009 p95 / p99 / max ms | 009 median render CPU / GPU ms |
+| --- | ---: | ---: | ---: | ---: |
+| checkout | 249.78 | 255.69 | 4.18 / 4.35 / 4.73 | 0.83 / 3.44 |
+| aisles | 261.63 | 267.9 | 3.94 / 4.33 / 5.68 | 0.75 / 3.26 |
+| stock | 263.63 | 264.18 | 4.01 / 4.31 / 4.83 | 0.77 / 3.27 |
+| cooler | 318.63 | 327.54 | 3.29 / 3.58 / 6.73 | 0.53 / 2.56 |
+| storage | 468.54 | 491.18 | 2.23 / 2.37 / 2.74 | 0.26 / 1.61 |
+| flashlight | 495.67 | 542.52 | 2.04 / 2.21 / 2.94 | 0.26 / 1.45 |
+| exterior | 385.59 | 407.83 | 2.93 / 3.58 / 5.58 | 0.63 / 1.98 |
+| windows | 409.51 | 438.42 | 2.57 / 3.22 / 7.11 | 0.41 / 1.84 |
+| walk | 407.38 | 420.96 | 4.08 / 4.29 / 11.19 | 0.35 / 1.64 |
+| sprint | 331.4 | 345.92 | 3.85 / 4.07 / 4.47 | 0.64 / 2.31 |
+
+### Audio validation
+
+[Audio review](../tools/audio_review.gd) uses simulated focus and mouse capture with actual Godot mixing. Run at normal speed with a real driver. After the ordinary route the harness explicitly auditions each reserved cue in isolation. The [review WAV](../reviews/task009/northline.wav) contains only the route. The optional record argument writes to the specified path.
+
+```powershell
+& $godot --path . --script res://tools/audio_review.gd
+$env:NORTHLINE_SAMPLE = Join-Path $env:TEMP 'northline-review.wav'
+& $godot --headless --audio-driver WASAPI --path . --script res://tools/audio_review.gd -- record
+```
+
+The graphical test measured peak dBFS of −11.42 Master, −15.72 Ambience, −36.60 Environment, −13.76 Footsteps, −14.26 Interactions and −16.95 Horror. Voice, Music and UI stayed idle. At 60 physics ticks/s the steady walking intervals were 33–34 ticks and sprint intervals 24 ticks. Seven decoded loop boundaries had smaller adjacent-sample differences than the 99.99th percentile within each clip. This does not establish inaudible seams.
+
+The Master recording spans 653,312 stereo frames (13.61 s, 48 kHz, PCM16). It includes the flashlight, tile walk, door release, outdoor rain, approach to the canopy and return sprint. Peak −11.42 dBFS. Only the first 25 ms and last 130 ms were faded for the review file. The review directory is excluded from import. See [audio credits](ASSET_LICENSES.md#task-009-audio-credits).
+
 ## Task 008 rainy station
 
 See the [consolidated benchmarks and effect samples](../reviews/task008/README.md#performance) for ten matching views and routes, both Task 007 baselines, frame percentiles, draw counts and memory. Iris Xe on Mobile / D3D12 at native 1280 × 720 with VSync off averaged 87.38–248.78 FPS across the short samples. Sustained checkout recorded 101.85 FPS and 15.83 ms p99 with a 25.80 ms maximum. The 65-second traversal completed eight turns at 231.65 FPS and 7.66 ms p99. Background load and power state varied.

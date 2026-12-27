@@ -1,10 +1,16 @@
 # Changelog
 
+## Unreleased · Task 009
+
+- Preserved Task 008 locally at `c1963a7` with visual approval documented in `801ea1e`. Full acceptance subsequently confirmed.
+- Added nine buses, crossfaded rain, wind, distant thunder, canopy patter, powered fixture audio, surface footsteps and interaction sounds. Four positional cues are available for future use. No horror events run.
+- Added [credits](docs/ASSET_LICENSES.md#task-009-audio-credits), [audio checks and benchmarks](docs/PERFORMANCE.md#task-009-spatial-audio), a [stereo recording](reviews/task009/northline.wav) and [listening steps](README.md#listen-to-northline--task-009). Creator passed all 14 checks at 60 FPS with no reported issues.
+
 ## Unreleased · Task 008
 
-- Saved the reviewed Task 007 working state as `cff05ca`. The creator passed 13 of 14 checks. Confirmation of the final graphics check remains open.
+- Saved the reviewed Task 007 working state as `cff05ca`. Creator approved all 14 checks including graphics.
 - Added six lighting circuits, cooler and checkout lighting, soft floor contact shading, depth fog, glow, exterior rain and wet Asphalt001 reflections. Added configurable quality controls and a projected 14 m flashlight shared by all three levels.
-- Extended automated and graphical checks. Recorded [18 captures, performance comparisons, validation and playtest instructions](reviews/task008/README.md). The creator approved the visuals. Detailed manual checks remain open.
+- Extended automated and graphical checks. Recorded [18 captures, performance comparisons, validation and playtest instructions](reviews/task008/README.md). The creator approved the visuals. All manual checks subsequently approved.
 
 ## Unreleased · Task 007
 

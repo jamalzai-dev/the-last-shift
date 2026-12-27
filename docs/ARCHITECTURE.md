@@ -28,6 +28,28 @@ Call `station.set_power(&"main_shop", false)` after ready. The six local groups 
 
 The GasStation Inspector exposes reflection strength, fixture shadows, glow and distance fog. The [Rain](../scripts/props/station_rain.gd) child exposes enabled and amount. These setters work at runtime. Review the [zone bounds, performance and limits](../reviews/task008/README.md) before moving a roof or extending the map.
 
+## Station audio · Task 009
+
+The station owns one [Audio scene](../scenes/levels/station/audio.tscn) and [controller](../scripts/props/station_audio.gd). The shared player and prop scenes own their own action sounds. No autoload, plug-in, new input action or camera change. [Bus layout](../default_bus_layout.tres) sends all eight categories directly to Master.
+
+| Bus | dB | Purpose |
+| --- | ---: | --- |
+| Master | 0 | Hard limiter at −1 dB |
+| Ambience | −3 | Inside and outside stereo beds, wind, roof and distant thunder |
+| Environment | −4 | Three ceiling fixtures, cooler and cabinet |
+| Footsteps | −3 | Local player |
+| Interactions | −3 | Positional doors and switches, local flashlight |
+| Horror | −6 | One explicitly requested spatial cue |
+| Voice | 0 | Reserved |
+| Music | −6 | Reserved |
+| UI | −4 | Reserved |
+
+- **Weather** uses two independent rain recordings with a power crossfade around the entrance, narrowed by the hinge angle and lateral distance. The indoor bed is low-pass filtered offline. The overhead roof source rolls off over 11 m. Wind is subdued inside. The Inspector controls gains, transition duration (0.42 s) and thunder interval (47–115 s). Thunder alternates two recordings. Rain.enabled gates rain and thunder independently of particle amount and power. No room simulation or live reverb.
+- **Power** follows EastFront visibility for shop buzz and cooler, EastBack for checkout and each rear switch’s power_changed signal for the stockroom light and utility transformer. Power restoration restarts loops at independent offsets. Canopy patter is weather. Signage and canopy lights have no electrical voices. Spatial sources use metre-scale distance limits. Move them with fixtures when editing the layout.
+- **Player** uses [Footsteps](../scripts/player/footsteps.gd) after the controller’s grounded collision response. The component borrows walking and sprinting bob rates even when camera effects are disabled. One short ray per step selects the concrete or wet physics group, defaulting to tile. Four samples per surface exclude the previous choice, with ±3.2% pitch and ±1 dB variation. The paving group covers the apron. First-person footsteps and flashlight clicks are non-positional.
+- **Controls** on GasStation/Audio include `set_level(bus, db, seconds)` for immediate or faded −80 to 0 dB gain and `set_muted(bus, muted)`. Bus settings are global for the session. A new fade supersedes the previous one on the same bus. Local players, timer and tweens belong to the scene. Nine continuous voices at full power plus occasional thunder. Each action player is monophonic.
+- **Future cues** use `play_cue(id, world_position)` with `ring`, `knocks`, `strides` or `bearing`. For the ring pass Workstation/Telephone.global_position. Calls return false for unknown IDs or a busy voice. Use `stop_cue()` to interrupt. No gameplay caller, scheduling, conversation or progression is attached.
+
 ## Production asset review
 
 `scenes/levels/asset_showcase.tscn` instances the existing player and electrical switch alongside `scenes/props/breaker_cabinet.tscn` and `scenes/props/storage_shelf.tscn`. Each wrapper owns a static collision box and an imported GLB child. The wall switch controls the neutral key and fill lights. The [asset pipeline](ASSET_PIPELINE.md) documents source isolation, placement and safe reimport.
@@ -83,4 +105,4 @@ The physical W, A, S, D and Shift keys map to `move_forward`, `move_left`, `move
 - **Door API**. `open_door()` and `close_door()` return whether a swing started. `lock()` requires a closed door, and `unlock()` releases the lock. Configure **Starts Locked**, angle, direction and duration on the instance. The signals are `state_changed`, `lock_changed` and `obstruction_changed`. Keep the leaf collider aligned with its hinge and check clearance on the selected swing side when placing or scaling a frame. Use unscaled instances and resize the collider for new leaves.
 - **Electrical switch**. `scenes/props/electrical_switch.tscn` uses the same Interactable for both rooms. Set **Lights**, optional **Diffusers** and **Starts On**. `set_power(on)` applies a consistent state and `power_changed(on)` reports transitions. A switched diffuser restores its original material override when power returns. The main room’s test button retains its own cap and indicator response.
 - **Lighting zones**. The utility room uses render layer 2 and ambient-disabled interior materials, with its own light scoped to layer 2. The hall lights exclude layer 2. The flashlight covers both. Collision and interaction continue using physics layer 1. The threshold joins the two floors under the leaf.
-- **Audio and replacement**. The flashlight and electrical switch have optional switch sound players. The door accepts opening, closing and locked streams on a positional player. Assign original or licensed clips later. Replace the primitive visual meshes with licensed or original models and retain the hinge, collision and interaction nodes.
+- **Audio and replacement**. The flashlight uses distinct on and off clips only after startup. E triggers the switch player. Door audio follows opening, actual closure and locked attempts. A blocked close waits for clearance before the impact. Replace the primitive visual meshes with licensed or original models and retain the hinge, collision and interaction nodes.

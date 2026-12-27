@@ -257,8 +257,16 @@ func run() -> void:
 			await review("measure" in args)
 	else:
 		await tests()
+	await release_station()
 	print("DONE errors=", failures)
 	quit(failures)
+
+
+func release_station() -> void:
+	scene.queue_free()
+	await process_frame
+	# Give the audio thread a chance to retire playbacks before quitting.
+	await create_timer(0.15, true, false, true).timeout
 
 
 func check_night() -> void:

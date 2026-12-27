@@ -10,4 +10,4 @@ Build terror through isolation, uncertainty and vulnerability. Give the shift ta
 
 ## Current prototype
 
-F5 starts behind checkout with the telephone and till within reach. Three stocked runs and a drinks cooler create short sightlines while the window still overlooks the two pumps. Both rear rooms have a physical door and local lighting. The new merchandise, phone and equipment are static. Rain, wet pavement and switchable lights establish the night setting. Shift activities, story events and audio remain future work.
+F5 starts behind checkout with the telephone and till within reach. Three stocked runs and a drinks cooler create short sightlines while the window still overlooks the two pumps. Both rear rooms have a physical door and local lighting. The new merchandise, phone and equipment are static. Rain, wet pavement and switchable lights establish the night setting. Weather, power, movement and interactions now have audio. Shift activities and story events remain future work.

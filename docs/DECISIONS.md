@@ -1,5 +1,9 @@
 # Decisions
 
+## Task 009
+
+Use individually credited [SoundBible downloads](ASSET_LICENSES.md#task-009-audio-credits) that permit redistribution in a source checkout. The [Mixkit SFX license](https://mixkit.co/license/modal/sfxFree/) allows game use but excludes distribution with source files. No restricted packs, new dependencies or paid downloads. Filter and crossfade recordings offline. Use the open entrance and player location for the indoor mix, with no per-frame acoustic rays. Keep horror playback opt-in.
+
 ## Task 008
 
 A trial one-time exterior probe contributed little from the pump lane. Approximate the fixed luminous surfaces directly in the asphalt shader so turning off a circuit removes its reflection immediately. Keep dynamic direct light for switchable rooms. Static contact occlusion works without a level-wide UV unwrap or baked power state. The [review](../reviews/task008/README.md) records the trade-offs.

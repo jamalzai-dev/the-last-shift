@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/switch.wav" id="switch"]
+
 [ext_resource type="Script" uid="uid://ba71djl87gbx5" path="res://scripts/interaction/interactable.gd" id="1_component"]
 [ext_resource type="Script" path="res://scripts/props/electrical_switch.gd" id="2_switch"]
 
@@ -133,6 +135,10 @@ position = Vector3(0, 0.045, 0.016)
 mesh = SubResource("Mesh_Line")
 
 [node name="SwitchSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("switch")
 max_distance = 8.0
+volume_db = -6.0
+max_db = -5.0
+bus = &"Interactions"
 
 [connection signal="interacted" from="Interactable" to="." method="_toggle"]

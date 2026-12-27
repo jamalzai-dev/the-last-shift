@@ -4,6 +4,8 @@ signal power_changed(on: bool)
 
 @export var input_gate: RayCast3D
 @export var starts_on: bool = false
+@export var on_sound: AudioStream
+@export var off_sound: AudioStream
 
 @onready var switch_sound: AudioStreamPlayer = $SwitchSound
 
@@ -22,6 +24,8 @@ func set_power(on: bool) -> void:
 	if visible == on:
 		return
 	visible = on
-	if switch_sound != null and switch_sound.stream != null:
-		switch_sound.play()
+	if is_node_ready():
+		switch_sound.stream = on_sound if on else off_sound
+		if switch_sound.stream != null:
+			switch_sound.play()
 	power_changed.emit(on)

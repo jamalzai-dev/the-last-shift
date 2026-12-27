@@ -59,7 +59,7 @@ func open_door() -> bool:
 func close_door() -> bool:
 	if state != State.OPEN:
 		return false
-	_begin(State.CLOSING, close_sound)
+	_begin(State.CLOSING, null)
 	return true
 
 
@@ -83,7 +83,8 @@ func _set_locked(value: bool) -> void:
 
 func _on_interacted(_player: CharacterBody3D) -> void:
 	if locked:
-		_play(locked_sound)
+		if not sound.playing:
+			_play(locked_sound)
 	elif state == State.CLOSED:
 		open_door()
 	elif state == State.OPEN:
@@ -111,6 +112,8 @@ func _physics_process(delta: float) -> void:
 	_set_obstructed(false)
 	if next == goal:
 		set_physics_process(false)
+		if not opening:
+			_play(close_sound)
 		_set_state(State.OPEN if opening else State.CLOSED)
 
 

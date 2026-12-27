@@ -60,7 +60,7 @@ size = Vector3(1, 0.9, 0.02)
 material = ExtResource("Warm")
 size = Vector3(1.41, 0.026, 0.296)
 
-[node name="Storage" type="StaticBody3D"]
+[node name="Storage" type="StaticBody3D" groups=["concrete"]]
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 position = Vector3(-3.3, -0.1, -6.7)
