@@ -2,6 +2,23 @@
 
 A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station.
 
+## Playtest the night shift · Task 010
+
+Reload in Godot 4.8 Stable. Press **F5** at 1280 × 720 with sound. Time a first playthrough before consulting the route below. **Tab** recalls the current task. Use **E** within 2 m. Check legibility, comfort, frame pacing and whether the station gives enough direction. For the earlier free exploration and listening checks, leave the clipboard untouched.
+
+<details>
+<summary>Creator route and expected results · spoilers</summary>
+
+1. Start behind checkout. Try the phone early. Look down at the clipboard beside it and press **E**. Try walking, moving the mouse, clicking and pressing **F**. The sheet should stay still. Close with **E** or **Esc**. Reopen, switch away and back, then close. Check mouse capture and **Tab** after the notice fades.
+2. Leave through the rear counter gap. Open **STOCKROOM** with **E**. Take the top carton from the floor stack on the left. Go to **03 DAIRY** near the till. Face the gap on the checkout side beside the milk offer. Press **E** and watch the milk appear. Repeat E and check that nothing duplicates.
+3. Go back to the stockroom. Read the carton slips on the rear and right racks in either order. Close each with **E** or **Esc**. Check **Tab** after one. Listen for a single sequence of knocks from the shopfront after both. Leave the stockroom light off to test restoration.
+4. Return behind checkout. Use **E** on the register. Let the phone ring twice, approach and press **E**. It should stop immediately. Try E again. Check the four lines, pauses and readability while looking around. There is no voice track.
+5. After the last line, wait eight seconds. Check the shop, cooler, signs, wet reflections, canopy and hums. Rain and wind should continue. Use **F** and go through **ELECTRICAL** beside checkout. Test the wall switch. It cannot restore power.
+6. Open the cabinet under HIGH VOLTAGE with **E**. Press again during motion, then once the reset prompt appears. Check the door closes, power and hums return and the stockroom stays off. Test the wall switches again. Listen for a single set of footsteps, then check the preview notice and **Tab**. Free movement continues.
+7. Stop with **F8**, then **F5** again. Check the original lights, carton, shelf gap, closed cabinet and clipboard objective. Repeat once during a call to check cleanup. Report elapsed time, FPS or stalls, physical controls, sound direction, tension, dialogue pacing and any glitches.
+
+</details>
+
 ## Listen to NORTHLINE · Task 009
 
 [13.6-second stereo gameplay sample](reviews/task009/northline.wav) · [Sound credits and terms](docs/ASSET_LICENSES.md#task-009-audio-credits) · [Measurements](docs/PERFORMANCE.md#task-009-spatial-audio)
@@ -10,7 +27,7 @@ A first-person psychological horror game about a rainy overnight shift at an iso
 2. Walk the tile aisle, hold **Shift** to sprint, then push straight against a closed door. Listen for faster steps, then silence from the shoes. Use **E** to open. Enter each rear room and compare concrete with tile.
 3. Toggle both wall switches with **E**. Each local hum should follow its own power while rain continues. Tap **F** on and off. Check for a single click each time. Stand in a closing door’s path and step clear. The impact belongs at the frame.
 4. Walk through EXIT slowly, pause near the threshold and sprint out under the canopy. Compare rain, roof patter and wet footfalls. Return inside and listen for a smooth transition. Stay for two minutes to check loop seams and distant thunder.
-5. Report any abrupt cuts, repeated sounds, harsh frequencies, missing cues or stalls at 1280 × 720. The telephone and other horror cues stay silent during gameplay.
+5. Report any abrupt cuts, repeated sounds, harsh frequencies, missing cues or stalls at 1280 × 720. The phone and horror cues stay silent until the relevant shift tasks.
 
 ## Playtest the rainy station · Task 008
 

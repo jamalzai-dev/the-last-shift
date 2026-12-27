@@ -27,6 +27,7 @@ const PITCH_LIMIT: float = deg_to_rad(85.0)
 const MIN_GROUND_SPEED: float = 0.05
 const BOB_SIDE_RATIO: float = 0.35
 
+var controls_suspended := false
 var ground_speed: float = 0.0
 var lateral_speed: float = 0.0
 var sprinting: bool = false
@@ -49,6 +50,8 @@ func _notification(what: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if controls_suspended:
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -63,7 +66,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	var movement: Vector2 = Vector2.ZERO
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if not controls_suspended and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		movement = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	sprinting = not movement.is_zero_approx() and Input.is_action_pressed("sprint")
 

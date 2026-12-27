@@ -1,8 +1,16 @@
 # Architecture
 
+## Shift progression · Task 010
+
+The station instances [Shift](../scenes/levels/station/shift.tscn) after the player, props and audio. Its [controller](../scripts/narrative/shift.gd) binds local Interactables to existing bodies. One chapter and one step select valid targets. The two carton seals can be read in either order and disable individually on close. The clipboard remains readable during routine tasks. The same ray and first-hit rules apply. Thin extra targeting shapes reach just beyond the solid rack colliders. Only the last row of the milk batch changes its visible instance count.
+
+One scene-owned, one-shot timer schedules the ring, four line/pause pairs, blackout, footsteps and preview notice. The [text and timings](../scripts/narrative/shift_text.gd) use line indices suitable for future Voice clips. The [shift HUD](../scenes/ui/shift_hud.tscn) shares the gameplay theme. Static labels use scene translation and dynamic strings use tr(). No autoload or persistent progress. Scene removal releases timers, UI, tweens and cue players.
+
+The station snapshots all six circuits including current rear switch positions. While supply is cut, local switch components are disabled and station power-on requests are ignored. The existing cabinet door turns on its imported pivot. The cabinet body remains the target for both presses. A reused switch with collision disabled provides the visible rocker and click. Reset restores the snapshot through set_power(), including fixture materials, rain highlights, reflections and audio observers.
+
 ## Gas station · Tasks 006–008
 
-[GasStation](../scenes/levels/gas_station.tscn) is the F5 entry point. It owns WorldEnvironment, one Player and nine [section scenes](../scenes/levels/station/). All sections use station coordinates in metres. The tile surface is Y = 0. The front faces +Z. The player starts at (4.83, 0.02, −1.65) behind checkout.
+[GasStation](../scenes/levels/gas_station.tscn) is the F5 entry point. It owns WorldEnvironment, one Player and local [section scenes](../scenes/levels/station/). All sections use station coordinates in metres. The tile surface is Y = 0. The front faces +Z. The player starts at (4.83, 0.02, −1.65) behind checkout.
 
 | Section | Interior or footprint | Contents |
 | --- | --- | --- |
@@ -13,7 +21,7 @@
 | Forecourt | 18 × 15 m | Paving includes the 1.9 m apron, Canopy has two raised 1.18 × 3.65 m pump sites, Boundary closes the sides and road edge |
 | Roadside | Beyond the playable area | Road, ground, poles and one static treeline mesh |
 | Retail | Three runs of 3, 3 and 2 bays | Four clear passages from west to east measure 1.21, 1.17, 1.19 and 1.33 m. The shortened east run keeps the view to EXIT open. |
-| Workstation | Y = 1.075 m on the mats | Stable paths `Workstation/Register` and `Workstation/Telephone` are static bodies. Receipts, clipboard and pencil are visual details. |
+| Workstation | Y = 1.075 m on the mats | Stable paths `Workstation/Register` and `Workstation/Telephone` are static bodies. The clipboard has a thin targeting body. |
 | Dispensers | X ±3.53, Y 0.196, Z 14.135 m | WestPump and EastPump face the center lane. The station assigns dispenser meshes to the exterior render layer. |
 
 [Gondolas](../scenes/props/gondola.tscn) have one collider each. [Stock placement](../scripts/props/stock_shelves.gd) reads four shared package meshes on startup, uses an Inspector layout number and emits 29 MultiMesh batches across eight bays. Stock appears at run time. Price text culls at 3.5 m. Packages have no individual scripts, shadows, physics or interaction. The cooler uses five front glass panes, emissive strips and a local spill light.
@@ -48,7 +56,7 @@ The station owns one [Audio scene](../scenes/levels/station/audio.tscn) and [con
 - **Power** follows EastFront visibility for shop buzz and cooler, EastBack for checkout and each rear switch’s power_changed signal for the stockroom light and utility transformer. Power restoration restarts loops at independent offsets. Canopy patter is weather. Signage and canopy lights have no electrical voices. Spatial sources use metre-scale distance limits. Move them with fixtures when editing the layout.
 - **Player** uses [Footsteps](../scripts/player/footsteps.gd) after the controller’s grounded collision response. The component borrows walking and sprinting bob rates even when camera effects are disabled. One short ray per step selects the concrete or wet physics group, defaulting to tile. Four samples per surface exclude the previous choice, with ±3.2% pitch and ±1 dB variation. The paving group covers the apron. First-person footsteps and flashlight clicks are non-positional.
 - **Controls** on GasStation/Audio include `set_level(bus, db, seconds)` for immediate or faded −80 to 0 dB gain and `set_muted(bus, muted)`. Bus settings are global for the session. A new fade supersedes the previous one on the same bus. Local players, timer and tweens belong to the scene. Nine continuous voices at full power plus occasional thunder. Each action player is monophonic.
-- **Future cues** use `play_cue(id, world_position)` with `ring`, `knocks`, `strides` or `bearing`. For the ring pass Workstation/Telephone.global_position. Calls return false for unknown IDs or a busy voice. Use `stop_cue()` to interrupt. No gameplay caller, scheduling, conversation or progression is attached.
+- **Spatial cues** use `play_cue(id, world_position)` with `ring`, `knocks`, `strides` or `bearing`. For the ring pass Workstation/Telephone.global_position. Calls return false for unknown IDs or a busy voice. Use `stop_cue()` to interrupt. Shift uses the ring, knocks and strides. The bearing cue stays unused.
 
 ## Production asset review
 

@@ -7,6 +7,9 @@
 [ext_resource type="Material" path="res://assets/materials/station/paint.tres" id="paint"]
 [ext_resource type="Material" path="res://assets/materials/station/safety.tres" id="safety"]
 
+[sub_resource type="BoxShape3D" id="Sheet"]
+size = Vector3(0.28, 0.032, 0.36)
+
 [sub_resource type="BoxMesh" id="Clipboard"]
 material = ExtResource("rubber")
 size = Vector3(0.264, 0.014, 0.35)
@@ -85,7 +88,12 @@ layers = 4
 pixel_size = 0.000179
 double_sided = false
 modulate = Color(0.05, 0.08, 0.08, 1)
-text = "Check till float\n\nFace up shelves\n\nLog cooler temp.\n\nCount deliveries\n\nSign handover"
+text = "Read closing duties\n\nRestock dairy\n\nCheck storage\n\nReturn to checkout"
+
+[node name="Paper" type="StaticBody3D" parent="Clipboard"]
+
+[node name="Shape" type="CollisionShape3D" parent="Clipboard/Paper"]
+shape = SubResource("Sheet")
 font_size = 64
 outline_size = 0
 

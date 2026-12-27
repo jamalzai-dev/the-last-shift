@@ -193,6 +193,14 @@ diffusers = [NodePath("../WorkDiffuser")]
 [node name="Cabinet" parent="." instance=ExtResource("Cabinet")]
 position = Vector3(3.29, 1.51, -8.697)
 
+[node name="Main" parent="." instance=ExtResource("Switch")]
+visible = false
+position = Vector3(3.29, 1.51, -8.56)
+scale = Vector3(0.7, 0.7, 0.7)
+collision_layer = 0
+collision_mask = 0
+starts_on = false
+
 [node name="Feed" type="MeshInstance3D" parent="."]
 position = Vector3(3.29, 2.405, -8.675)
 layers = 2

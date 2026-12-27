@@ -103,7 +103,7 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 ## Task 009 · Spatial audio and automated review
 
 - [x] Preserved Task 008 at `c1963a7` and recorded visual approval at `801ea1e`. No push.
-- [x] Added [31 runtime clips and credits](ASSET_LICENSES.md#task-009-audio-credits), nine buses, indoor and outdoor weather, positional roof and powered sources, four footsteps per surface and action feedback. Four reserved cues remain inactive in gameplay.
+- [x] Added [31 runtime clips and credits](ASSET_LICENSES.md#task-009-audio-credits), nine buses, indoor and outdoor weather, positional roof and powered sources, four footsteps per surface and action feedback. Four cues were reserved for later tasks.
 - [x] Project and fresh-copy imports, 16 script parses, all three 120-frame startups and a fresh station launch with WASAPI passed. Mobile / Direct3D 12, Jolt, player controller, HUD, Input Map and project configuration are unchanged.
 - [x] Passed 166 headless station, 178 graphical traversal and 84 graphical placement checks. Temporary movement, interaction, environmental and showcase suites passed 70, 30, 35 and 19 checks. Counts overlap. See [shutdown and accelerated test notes](BUGS.md#task-009--audio-review).
 - [x] [Audio review](../tools/audio_review.gd) passed 85 graphical checks including bus signals, loop playback, crossfade, power, cadence, blocked and airborne movement, prop actions, cue controls and scene recreation. Simulated mouse capture and focus. Recorded [ten matched benchmarks](PERFORMANCE.md#task-009-spatial-audio) and a [13.6 s stereo sample](../reviews/task009/northline.wav).
@@ -111,3 +111,18 @@ The temporary test harness ran outside the project. The dummy display keeps the 
 ## Task 009 · Creator listening
 
 - [x] Creator passed all 14 manual checks at 60 FPS with no reported issues.
+
+## Task 010 · Implementation and automated review
+
+- [x] Saved approved Task 009 as local `c2484c0` above `801ea1e`. Closed all creator checks for Tasks 007–009. No push.
+- [x] Added three chapters, readable records, a visible restock, shift HUD, four timed lines, the blackout, breaker reset and two one-time disturbances. Reused existing assets and audio at $0.
+- [x] Godot 4.8 Stable imported cleanly. All 20 GDScript checks and 120-frame headless launches of F5 and both development scenes passed.
+- [x] [Shift review](../tools/shift_review.gd) passed 110 headless, 124 graphical capture, 126 uncapped and 124 VSync repeat checks. The first VSync run missed one waypoint. Counts overlap. Simulated focus, capture, aiming and input with real player movement, collision, E targeting and graphical WASAPI playback. See [timings](PERFORMANCE.md#task-010-night-shift) and [test issues](BUGS.md#task-010--narrative-review).
+- [x] Normal-speed headless WASAPI regressions passed 166 station and 84 audio checks without recording. A temporary component test also verified reverse-order seals, early attempts, mid-call recreation, both switch locks and default restoration.
+- [x] Inspected 720p captures including the [clipboard](../reviews/task010/note.png), [call](../reviews/task010/call.png), [outage](../reviews/task010/outage.png) and [cabinet](../reviews/task010/breaker.png).
+
+Changed files include `project.godot` (Tab), `gas_station.tscn`, station shift, workstation, storage and utility sections, `shift_hud.tscn`, `scripts/narrative/shift.gd`, `scripts/narrative/shift_text.gd`, `scripts/ui/shift_hud.gd` and their UIDs, player controller, station lighting and shelf scripts, shift review, captures and project documentation.
+
+## Task 010 · Creator playtest
+
+- [~] Partial creator approval. 13/16 checks passed at 60 FPS. Horror intensity 6/10. Progression, phone, blackout, breaker and horror cues worked. Objectives, clipboard and typography need revision. The final gameplay reliability item was unchecked.

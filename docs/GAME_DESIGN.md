@@ -10,4 +10,8 @@ Build terror through isolation, uncertainty and vulnerability. Give the shift ta
 
 ## Current prototype
 
-F5 starts behind checkout with the telephone and till within reach. Three stocked runs and a drinks cooler create short sightlines while the window still overlooks the two pumps. Both rear rooms have a physical door and local lighting. The new merchandise, phone and equipment are static. Rain, wet pavement and switchable lights establish the night setting. Weather, power, movement and interactions now have audio. Shift activities and story events remain future work.
+The first shift targets 5–8 minutes of first-time exploration. A player who knows the route can finish much faster. Measure discovery time and tension with the creator.
+
+- **I · The Routine** starts behind checkout. Read the closing sheet, collect long-life milk, restock Dairy and check two deliveries. June’s slips connect bad weather, a driver and a broken bell. A knock at the glass could be ordinary. Log the seals at the till.
+- **II · The Call** interrupts the routine. The telephone keeps ringing until answered. Four lines imply that the caller remembers a previous blackout. The player remains free to look anywhere.
+- **III · Power Failure** leaves rain and a working flashlight. Open the electrical cabinet and reset the breaker. Footsteps cross the unoccupied shop after power returns. A preview notice marks the development boundary. No entity or ending.

@@ -25,6 +25,8 @@ const CIRCUITS: Array[StringName] = [&"main_shop", &"checkout", &"storage", &"ut
 
 var _lit: Dictionary[MeshInstance3D, Material] = {}
 var _off: Dictionary[MeshInstance3D, Material] = {}
+var _supply_snapshot: Dictionary[StringName, bool] = {}
+var _states: Dictionary[StringName, bool] = {}
 var wet := ShaderMaterial.new()
 @onready var rain: Node3D = $Rain
 @onready var ground: MeshInstance3D = $Forecourt/Paving/Asphalt
@@ -75,10 +77,36 @@ func _prepare_fixture(mesh: MeshInstance3D, circuit: StringName) -> void:
 	_off[mesh] = dark
 
 
+func cut_supply() -> void:
+	if not _supply_snapshot.is_empty():
+		return
+	for circuit in CIRCUITS:
+		_supply_snapshot[circuit] = _states.get(circuit, true)
+	# Rear switches may have changed independently by hand.
+	_supply_snapshot[&"storage"] = $Storage/Switch.powered
+	_supply_snapshot[&"utility"] = $Utility/Switch.powered
+	for control: ElectricalSwitch in [$Storage/Switch, $Utility/Switch]:
+		control.component.enabled = false
+	for circuit in CIRCUITS:
+		set_power(circuit, false)
+
+
+func restore_supply() -> void:
+	var previous := _supply_snapshot
+	_supply_snapshot = {}
+	for circuit in previous:
+		set_power(circuit, previous[circuit])
+	for control: ElectricalSwitch in [$Storage/Switch, $Utility/Switch]:
+		control.component.enabled = true
+
+
 func set_power(circuit: StringName, on: bool) -> void:
+	if on and not _supply_snapshot.is_empty():
+		return
 	if circuit not in CIRCUITS:
 		push_error("Unknown station circuit " + circuit)
 		return
+	_states[circuit] = on
 	for item in get_tree().get_nodes_in_group(circuit):
 		if not is_ancestor_of(item):
 			continue

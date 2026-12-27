@@ -1,0 +1,365 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/shift_hud.gd" id="UI"]
+[ext_resource type="Theme" path="res://scenes/ui/gameplay_theme.tres" id="Theme"]
+
+[sub_resource type="StyleBoxFlat" id="Caption"]
+bg_color = Color(0.018, 0.023, 0.025, 0.76)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 6.0
+content_margin_bottom = 8.0
+
+[node name="ShiftHUD" type="CanvasLayer"]
+layer = 3
+script = ExtResource("UI")
+
+[node name="Layout" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("Theme")
+
+[node name="Notice" type="VBoxContainer" parent="Layout"]
+offset_left = 46.0
+offset_top = 42.0
+offset_right = 515.0
+offset_bottom = 154.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Chapter" type="Label" parent="Layout/Notice"]
+theme_type_variation = &"ObjectCaption"
+theme_override_colors/font_color = Color(0.87, 0.82, 0.66, 1)
+
+[node name="Task" type="Label" parent="Layout/Notice"]
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 2
+
+[node name="Done" type="Label" parent="Layout/Notice"]
+theme_override_colors/font_color = Color(0.68, 0.82, 0.75, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Subtitle" type="Label" parent="Layout"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -85.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("Caption")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Note" type="ColorRect" parent="Layout"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.008, 0.014, 0.015, 0.8)
+
+[node name="Sheet" type="ColorRect" parent="Layout/Note"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -267.0
+offset_top = -277.0
+offset_right = 267.0
+offset_bottom = 251.0
+color = Color(0.91, 0.892, 0.815, 1)
+
+[node name="Brand" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 29.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.5, 0.155, 0.09, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 15
+text = "N O R T H L I N E      /      MARKET                                  NS–04"
+
+[node name="Heading" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 36.0
+offset_top = 54.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 34
+text = "Closing duties"
+
+[node name="Rule0" type="ColorRect" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 114.0
+offset_right = 496.0
+offset_bottom = 116.0
+color = Color(0.09, 0.18, 0.17, 1)
+
+[node name="Rule1" type="ColorRect" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 193.0
+offset_right = 496.0
+offset_bottom = 194.0
+color = Color(0.09, 0.18, 0.17, 0.32)
+
+[node name="Rule2" type="ColorRect" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 272.0
+offset_right = 496.0
+offset_bottom = 273.0
+color = Color(0.09, 0.18, 0.17, 0.32)
+
+[node name="Rule3" type="ColorRect" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 351.0
+offset_right = 496.0
+offset_bottom = 352.0
+color = Color(0.09, 0.18, 0.17, 0.32)
+
+[node name="Rule4" type="ColorRect" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 430.0
+offset_right = 496.0
+offset_bottom = 431.0
+color = Color(0.09, 0.18, 0.17, 0.32)
+
+[node name="Index0" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 126.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.5, 0.155, 0.09, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "01"
+
+[node name="Duty0" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 85.0
+offset_top = 123.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 20
+text = "Read the closing duties"
+
+[node name="Detail0" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 85.0
+offset_top = 150.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "Finish the list before the morning handover."
+autowrap_mode = 2
+
+[node name="Index1" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 205.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.5, 0.155, 0.09, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "02"
+
+[node name="Duty1" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 85.0
+offset_top = 202.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 20
+text = "Restock 03 Dairy"
+
+[node name="Detail1" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 85.0
+offset_top = 229.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "Take the top box of milk from the floor stack in the stockroom. Fill the gap facing the till."
+theme_override_constants/line_spacing = -4
+autowrap_mode = 2
+
+[node name="Index2" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 284.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.5, 0.155, 0.09, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "03"
+
+[node name="Duty2" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 85.0
+offset_top = 281.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 20
+text = "Check the storage room"
+
+[node name="Detail2" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 85.0
+offset_top = 308.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "Check both carton seals on the stockroom racks."
+autowrap_mode = 2
+
+[node name="Index3" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 363.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.5, 0.155, 0.09, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "04"
+
+[node name="Duty3" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 85.0
+offset_top = 360.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 20
+text = "Return to checkout"
+
+[node name="Detail3" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 85.0
+offset_top = 387.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "Log both seals at the till. Keep the phone line clear."
+autowrap_mode = 2
+
+[node name="Sign" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 450.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.5, 0.155, 0.09, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "NIGHT SHIFT     /     22:00 – 06:00"
+
+[node name="Footer" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 38.0
+offset_top = 478.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+text = "Keep this sheet at the counter."
+
+[node name="Close" type="Label" parent="Layout/Note/Sheet"]
+offset_left = 0.0
+offset_top = 545.0
+offset_right = 504.0
+theme_override_colors/font_color = Color(0.95, 0.94, 0.88, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 17
+text = "E   /   Esc     Put down                                        Tab     Objective"
+
+[node name="Slip" type="ColorRect" parent="Layout/Note"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -210.0
+offset_right = 250.0
+offset_bottom = 188.0
+color = Color(0.91, 0.892, 0.815, 1)
+
+[node name="Rule" type="ColorRect" parent="Layout/Note/Slip"]
+offset_left = 35.0
+offset_top = 168.0
+offset_right = 465.0
+offset_bottom = 170.0
+color = Color(0.09, 0.18, 0.17, 1)
+
+[node name="Header" type="Label" parent="Layout/Note/Slip"]
+offset_left = 35.0
+offset_top = 24.0
+offset_right = 465.0
+theme_override_colors/font_color = Color(0.5, 0.155, 0.09, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+text = "N O R T H L I N E      /      DELIVERY RECORD"
+
+[node name="Seal" type="Label" parent="Layout/Note/Slip"]
+offset_left = 35.0
+offset_top = 55.0
+offset_right = 465.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 2
+text = ""
+
+[node name="Cargo" type="Label" parent="Layout/Note/Slip"]
+offset_left = 35.0
+offset_top = 96.0
+offset_right = 465.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+text = ""
+
+[node name="Status" type="Label" parent="Layout/Note/Slip"]
+offset_left = 35.0
+offset_top = 126.0
+offset_right = 465.0
+theme_override_colors/font_color = Color(0.5, 0.155, 0.09, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 2
+text = "SEAL INTACT     /     HOLD FOR DAY SHIFT"
+
+[node name="Message" type="Label" parent="Layout/Note/Slip"]
+offset_left = 35.0
+offset_top = 189.0
+offset_right = 465.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 2
+text = ""
+
+[node name="CloseHint" type="Label" parent="Layout/Note/Slip"]
+offset_left = 35.0
+offset_top = 345.0
+offset_right = 465.0
+theme_override_colors/font_color = Color(0.08, 0.145, 0.14, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 2
+text = "E    /    Esc      Record seal and put down"

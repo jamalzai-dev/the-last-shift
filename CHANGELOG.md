@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Task 010
+
+- Saved approved Task 009 locally at `c2484c0`. Confirmed full creator acceptance of Tasks 007–009.
+- Added the closing sheet, restocking, delivery records, checkout call, timed subtitles, blackout and cabinet reset. Tab recalls the objective. The preview stops after one unresolved disturbance.
+- Reused station circuits, spatial cues, products and switch parts. Added the [route test](tools/shift_review.gd) and [creator checklist](README.md#playtest-the-night-shift--task-010).
+- The 720p graphical route passed at 60.04 FPS on repeat. The first run averaged 55.17 FPS and missed one waypoint. See [performance](docs/PERFORMANCE.md#task-010-night-shift).
+
 ## Unreleased · Task 009
 
 - Preserved Task 008 locally at `c1963a7` with visual approval documented in `801ea1e`. Full acceptance subsequently confirmed.

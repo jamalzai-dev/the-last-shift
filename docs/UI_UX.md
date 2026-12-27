@@ -14,6 +14,12 @@ The prototype opens directly into first person with the cursor captured. A small
 
 Releasing the cursor leaves physics running. Walking and sprinting have distinct step rhythms, strafing adds a slight lean, and sprinting widens the FOV. The view settles when movement stops. The player Inspector lets the creator disable camera motion and sprint FOV independently. See the [tuning defaults](ARCHITECTURE.md).
 
+## Shift overlay · Task 010
+
+**Tab** recalls the task during gameplay. A top-left chapter label, instruction and brief completion line fade in over 0.28 s, hold seven seconds and fade out over 0.65 s. The warm paper sheet and delivery slips use the gameplay font. **E** or **Esc** closes the page. Reading hides the dot and prompt, releases capture and suspends gameplay controls. On close the previous HUD, interaction gate and focused mouse mode return. A click during reading cannot capture the mouse.
+
+The phone text sits below the interaction prompt on a dark backing. Reading is unavailable during the timed call and power sequence. The last notice can be recalled with Tab. The shift overlay belongs only to the station.
+
 ## Gameplay HUD
 
 - `scenes/ui/gameplay_hud.tscn` uses a CanvasLayer with anchored controls. Every Control ignores pointer input. The 4 px dot at 720p has Inspector settings for visibility and idle opacity (55% by default, rising to 95% on focus).

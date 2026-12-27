@@ -1,5 +1,13 @@
 # Bugs
 
+## Task 010 · Narrative review
+
+- The solid rack colliders hid the delivery cartons from E. Shallow targeting shapes now reach past the rack faces. Checked both with the camera ray. Corrected clipboard line spacing after 720p inspection.
+- Accelerated Dummy playback could hold the knock voice through the first ring. The controller explicitly stops it when the call starts. The initial scripted walk also caught the checkout corner and picked up desktop mouse motion. The test now walks through the rear gap and isolates scripted aim. Production look remains enabled outside reading.
+- The accelerated station regression passed its assertions but reported outstanding playback at shutdown. Verbose output identified wet1.wav and open.wav. The known accelerated Jolt job warning also appeared during development. Normal-speed WASAPI station and audio retests exited cleanly.
+- In one VSync run the utility waypoint check failed before a successful switch and breaker test. The repeat stopped grounded 1.23 cm from the target, within the unchanged 10 cm threshold. The first miss and intermittent stalls remain unexplained.
+- The cabinet uses its existing stationary collision box. The small swinging door is visual. Check close-up clipping, cue audibility and the slowest frames in [Performance](PERFORMANCE.md) on desktop.
+
 ## Task 009 · Audio review
 
 - The silent Dummy driver retained active Ogg playback references at forced shutdown. The station skips continuous audio and the weather timer on Dummy. Use WASAPI for sound checks. Older accelerated harnesses that quit with one-shots in flight also reported outstanding resources. Releasing the scene before quitting and allowing the mixer to finish cleared the showcase test. See [Godot issue 76745](https://github.com/godotengine/godot/issues/76745). One accelerated movement run repeated the Jolt job-limit warning. Normal-speed Windows audio retests finished cleanly.

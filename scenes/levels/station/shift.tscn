@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/narrative/shift.gd" id="Controller"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shift_hud.tscn" id="HUD"]
+
+[node name="Shift" type="Node"]
+script = ExtResource("Controller")
+
+[node name="Clock" type="Timer" parent="."]
+one_shot = true
+
+[node name="ShiftHUD" parent="." instance=ExtResource("HUD")]

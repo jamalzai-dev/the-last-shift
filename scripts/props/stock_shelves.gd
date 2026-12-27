@@ -3,6 +3,10 @@ extends StaticBody3D
 
 @export_range(0, 7) var layout: int = 0
 
+# The checkout-facing top row is the last run in its product batch.
+var top_row: MultiMesh
+var top_start: int
+
 const FOOD := preload("res://assets/models/long_life_food.glb")
 const PRODUCTS := ["milk", "tomatoes", "beans", "sardines"]
 const PRICES := ["1.89", "2.49", "1.29", "1.99"]
@@ -28,6 +32,8 @@ func _ready() -> void:
 				var assortment: int = layout if side == 1 else (layout + 1) % STOCK.size()
 				if STOCK[assortment][row] != product:
 					continue
+				if side == 1 and row == SHELVES.size() - 1:
+					top_start = placements.size()
 				var spacing := bounds.size.x + 0.012
 				var columns := floori(1.145 / spacing)
 				var yaw := 0.0 if side > 0 else PI
@@ -56,6 +62,8 @@ func _ready() -> void:
 			goods.name = PRODUCTS[product]
 			goods.layers = 4
 			goods.multimesh = batch
+			if STOCK[layout].back() == product:
+				top_row = batch
 			goods.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(goods)
 	food.free()

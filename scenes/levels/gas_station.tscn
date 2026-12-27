@@ -19,6 +19,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/levels/station/audio.tscn" id="Audio"]
 
+[ext_resource type="PackedScene" path="res://scenes/levels/station/shift.tscn" id="Shift"]
+
 [sub_resource type="ProceduralSkyMaterial" id="Dusk"]
 sky_top_color = Color(0.009, 0.016, 0.034, 1)
 sky_horizon_color = Color(0.096, 0.135, 0.164, 1)
@@ -86,3 +88,5 @@ rotation = Vector3(0, 2.41, 0)
 [node name="Dispensers" parent="." instance=ExtResource("Dispensers")]
 
 [node name="Audio" parent="." instance=ExtResource("Audio")]
+
+[node name="Shift" parent="." instance=ExtResource("Shift")]

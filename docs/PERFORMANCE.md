@@ -1,5 +1,25 @@
 # Performance baseline
 
+## Task 010 night shift
+
+Godot 4.8 Stable on Windows, Iris Xe, Mobile / Direct3D 12, 1280 × 720 and WASAPI. [Shift review](../tools/shift_review.gd) measures post-draw intervals after 70 physics ticks of warmup. The route uses synthetic controls, walks between props, exercises a second ring and waits through the actual dialogue and power sequence. The fast path leaves almost no time for reading or discovery. Player duration and tension remain unmeasured.
+
+| Run | Frames / seconds | Average FPS | p95 / p99 / max ms |
+| --- | ---: | ---: | ---: |
+| Uncapped, including two five-second samples | 26,727 / 112.50 | 237.56 | 8.71 / 14.62 / 99.02 |
+| Default VSync, first pass | 5,799 / 105.12 | 55.17 | 30.98 / 46.11 / 158.07 |
+| Default VSync, isolated repeat | 6,149 / 102.42 | 60.04 | 17.10 / 17.58 / 34.54 |
+
+One utility waypoint assertion failed on the first VSync pass. Switch, cabinet, restoration, endpoint and restart still passed. The repeat passed all checks with the original tolerances. The uncapped cabinet view with flashlight averaged 341.80 FPS (1.36 ms median GPU). Looking into the restored shop averaged 150.92 FPS (5.03 ms). Peaks on Horror were −38.65 dB at the knock, −19.33 dB at the phone and −26.36 dB during footsteps in that run. These are bus measurements. The quiet knock needs a listening check against rain. Background load and power state were uncontrolled. Stable 60 FPS is unconfirmed.
+
+Run from PowerShell with the Godot path in [AGENTS.md](../AGENTS.md). Use separate launches for captures and timings.
+
+```powershell
+& $godot --path . --resolution 1280x720 --script res://tools/shift_review.gd
+& $godot --path . --resolution 1280x720 --script res://tools/shift_review.gd -- measure
+& $godot --path . --resolution 1280x720 --script res://tools/shift_review.gd -- shots
+```
+
 ## Task 009 spatial audio
 
 Paired fresh runs on the same Windows PC with Godot 4.8 Stable, Mobile / Direct3D 12, Iris Xe, native 1280 × 720, VSync off. The station harness used the same 65-tick static warmup, five-second samples and 4.8-second return sprint. Task 008 baseline was measured before audio edits at `801ea1e`. Both runs reached the expected walk and sprint endpoints. These short runs differ from the historical Task 008 figures. Power, clocks and background load were uncontrolled. The higher second-run averages do not establish a speedup. No sustained 60 FPS guarantee or isolated audio CPU measurement.
