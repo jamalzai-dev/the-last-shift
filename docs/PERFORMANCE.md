@@ -1,5 +1,16 @@
 # Performance baseline
 
+## Task 010.1 After Hours
+
+Two full graphical routes with Godot 4.8 Stable, Mobile / Direct3D 12, Iris Xe, 1280 × 720, default VSync and WASAPI. Same warmup and synthetic input as Task 010. Neither measurement includes screenshot capture.
+
+| Run | Frames / seconds | Average FPS | p95 / p99 / max ms |
+| --- | ---: | ---: | ---: |
+| UI redesign | 6,136 / 102.40 | 59.92 | 17.21 / 19.48 / 152.28 |
+| Final, including Tab during the call | 6,148 / 102.43 | 60.02 | 17.20 / 18.30 / 37.46 |
+
+Both reached the preview and restarted. Averages reached the target, with occasional slow frames. The source of the first spike is unknown. These tests do not establish sustained comfort or isolate UI cost.
+
 ## Task 010 night shift
 
 Godot 4.8 Stable on Windows, Iris Xe, Mobile / Direct3D 12, 1280 × 720 and WASAPI. [Shift review](../tools/shift_review.gd) measures post-draw intervals after 70 physics ticks of warmup. The route uses synthetic controls, walks between props, exercises a second ring and waits through the actual dialogue and power sequence. The fast path leaves almost no time for reading or discovery. Player duration and tension remain unmeasured.

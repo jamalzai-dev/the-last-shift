@@ -1,5 +1,14 @@
 # Asset licenses
 
+## Task 010.1 · NORTHLINE After Hours
+
+Bundled three unmodified TTFs in [assets/fonts](../assets/fonts/) at $0. Verified each font and both license files against the Git blob IDs from the official repositories. Retain copyright and SIL Open Font License 1.1 texts with distributed copies.
+
+- [Barlow Condensed Bold](https://github.com/jpt/barlow/tree/dc2940e2e04ef4ec96c07e23e0f02aefbddd343b/fonts/ttf) · Copyright 2017 The Barlow Project Authors. [OFL notice](../assets/fonts/Barlow-OFL.txt).
+- [Source Sans 3 Regular and Semibold](https://github.com/adobe-fonts/source-sans/tree/6ff242b93a9b863cbe55a27630e0d2d26bcc11de/TTF) · Copyright 2010–2024 Adobe. Reserved font name Source. [OFL notice](../assets/fonts/SourceSans3-LICENSE.md).
+
+The N mark, clip, check marks, stamp, paper wear and HUD linework are original Godot drawings and shader work. No external artwork or generated bitmap dependency.
+
 ## Task 009 audio credits
 
 The [31 runtime clips](../assets/audio/) use 15 recordings downloaded from the WAV links on the SoundBible pages below and four original synthesized sounds. Cost $0. The [source manifest](../art_source/third_party/task009.json) records titles, artists, page license labels, URLs and original SHA-256 digests. No source WAVs or unused candidates are included.
@@ -77,7 +86,7 @@ The station architecture, NORTHLINE placeholder lettering, lighting, prop wrappe
 | Task 003 switch and button | Temporary original Godot box and cylinder meshes with shared materials. Replace with realistic models during production. |
 | Task 004 door, frame, room and storage | Temporary original Godot primitives. Replace visual parts with realistic models while retaining the pivot, clearance, layers and colliders. |
 | Task 004 audio | Door, switch and flashlight hooks populated in Task 009 above. |
-| HUD typography | Uses locally installed Segoe UI or Arial via SystemFont, with Godot fallback. No font files redistributed. |
+| HUD typography | Bundled Barlow Condensed and Source Sans 3. See Task 010.1 above. |
 | `icon.svg` | Existing Godot project icon, left unchanged. Review branding and usage terms or replace it with original artwork before distribution. |
 
 For each future asset, record its file path, creator or generator, source URL, license or generation terms, required credit and modifications. Verify permissions for use and redistribution before importing. Keep a copy of applicable license terms and attribution with the project.

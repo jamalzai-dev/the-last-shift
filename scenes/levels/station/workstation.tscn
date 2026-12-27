@@ -88,7 +88,7 @@ layers = 4
 pixel_size = 0.000179
 double_sided = false
 modulate = Color(0.05, 0.08, 0.08, 1)
-text = "Read closing duties\n\nRestock dairy\n\nCheck storage\n\nReturn to checkout"
+text = "Get the milk\n\nRestock Dairy\n\nCheck deliveries\n\nRecord at checkout"
 
 [node name="Paper" type="StaticBody3D" parent="Clipboard"]
 

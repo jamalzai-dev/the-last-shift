@@ -6,6 +6,9 @@ signal interacted(player: CharacterBody3D)
 @export var display_name: String = "Object"
 @export var action_text: String = "Use"
 @export var enabled: bool = true
+# Let a prop show status without advertising an action.
+var show_key := true
+var unavailable_text := ""
 
 
 func can_interact(player: CharacterBody3D) -> bool:

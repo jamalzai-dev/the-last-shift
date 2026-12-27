@@ -40,13 +40,13 @@ var _saying := false
 
 
 func _ready() -> void:
-	_paper = _bind($"../Workstation/Clipboard/Paper", Step.READ, tr("Night shift"), tr("Read clipboard"))
-	_bind(carton, Step.COLLECT, tr("Long-life milk"), tr("Take top box"))
+	_paper = _bind($"../Workstation/Clipboard/Paper", Step.READ, tr("Night shift"), tr("Read checklist"))
+	_bind(carton, Step.COLLECT, tr("Milk box"), tr("Take milk box"))
 	_bind(dairy, Step.STOCK, tr("03 Dairy"), tr("Restock milk"))
-	_back = _bind($"../Storage/StockCarton", Step.CHECK, tr("Back rack"), tr("Inspect seal"))
-	_side = _bind($"../Storage/DeliveryCarton", Step.CHECK, tr("Side rack"), tr("Inspect seal"))
-	_bind($"../Workstation/Register", Step.LOG, tr("Checkout"), tr("Log both seals"))
-	_bind(phone, Step.ANSWER, tr("Telephone"), tr("Answer"))
+	_back = _bind($"../Storage/StockCarton", Step.CHECK, tr("Back shelf"), tr("Check delivery"))
+	_side = _bind($"../Storage/DeliveryCarton", Step.CHECK, tr("Right shelf"), tr("Check delivery"))
+	_bind($"../Workstation/Register", Step.LOG, tr("Cash register"), tr("Record deliveries"))
+	_bind(phone, Step.ANSWER, tr("Counter phone"), tr("Answer phone"))
 	_panel = _bind(cabinet, Step.OPEN, tr("Main breaker"), tr("Open cabinet"))
 	dairy.top_row.visible_instance_count = dairy.top_start
 	clock.timeout.connect(_timeout)
@@ -76,17 +76,20 @@ func _enter(next: Text.Step, completed := "", notify := true) -> void:
 	_paper.enabled = step < Step.WAIT or step == Step.LIMIT
 	if notify:
 		_show_task(completed)
+	elif step == Step.SILENCE:
+		# A last-second Tab recall must not leave "Listen" on the silent line.
+		hud.dismiss_objective()
 	objective_changed.emit(step)
 
 
-func _show_task(completed := "") -> void:
-	var task := tr(Text.TASKS[step])
+func _show_task(completed := "", recall := false) -> void:
+	var instruction := tr(Text.TASKS[step][1])
 	if step == Step.CHECK:
 		if not _back.enabled:
-			task = tr("Stockroom  /  Inspect the carton on the side rack.")
+			instruction = tr(Text.SIDE_LEFT)
 		elif not _side.enabled:
-			task = tr("Stockroom  /  Inspect the carton on the back rack.")
-	hud.objective(chapter, task, completed)
+			instruction = tr(Text.BACK_LEFT)
+	hud.objective(chapter, tr(Text.TASKS[step][0]), instruction, completed, recall, step)
 
 
 func _input(event: InputEvent) -> void:
@@ -95,7 +98,7 @@ func _input(event: InputEvent) -> void:
 			_close_note()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"show_objective") and ray.accepts_gameplay_input():
-		_show_task()
+		_show_task("", true)
 		get_viewport().set_input_as_handled()
 
 
@@ -108,7 +111,7 @@ func _open_note(prop: Interactable) -> void:
 	ray.gameplay_input_enabled = false
 	$"../Player/GameplayHUD".hide()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	hud.reading(true, prop != _paper, prop == _back)
+	hud.reading(true, prop != _paper, prop == _back, step)
 
 
 func _close_note() -> void:
@@ -121,14 +124,14 @@ func _close_note() -> void:
 	if _reading != _paper:
 		_reading.enabled = false
 		if _side.enabled or _back.enabled:
-			_show_task(tr("Seal intact   /   1 of 2"))
+			_show_task(tr("1 of 2 boxes checked"))
 		else:
-			_enter(Step.LOG, tr("Both seals intact"))
+			_enter(Step.LOG, tr("Both deliveries checked"))
 			_cue(&"knocks", Vector3(-2.6, 1.5, 4.65))
 	elif step == Step.READ:
-		_enter(Step.COLLECT, tr("Closing duties read"))
+		_enter(Step.COLLECT, tr("Checklist read"))
 	else:
-		_show_task()
+		_show_task("", true)
 
 
 func _use(actor: CharacterBody3D, prop: Interactable) -> void:
@@ -147,9 +150,9 @@ func _use(actor: CharacterBody3D, prop: Interactable) -> void:
 		Step.STOCK:
 			var batch: MultiMesh = dairy.top_row
 			create_tween().tween_property(batch, "visible_instance_count", batch.instance_count, 1.4)
-			_enter(Step.CHECK, tr("Dairy restocked"))
+			_enter(Step.CHECK, tr("Milk shelf filled"))
 		Step.LOG:
-			_enter(Step.WAIT, tr("Closing duties complete"))
+			_enter(Step.WAIT, tr("Deliveries recorded"))
 			clock.start(6.5)
 		Step.ANSWER:
 			audio.stop_cue()
@@ -162,7 +165,7 @@ func _use(actor: CharacterBody3D, prop: Interactable) -> void:
 			breaker.set_power(true)
 			breaker.sound.play()
 			station.restore_supply()
-			_enter(Step.RESTORED, tr("Main breaker reset"))
+			_enter(Step.RESTORED, tr("Breaker reset"))
 			_swing(false)
 			clock.start(4.5)
 

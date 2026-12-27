@@ -14,16 +14,14 @@ The prototype opens directly into first person with the cursor captured. A small
 
 Releasing the cursor leaves physics running. Walking and sprinting have distinct step rhythms, strafing adds a slight lean, and sprinting widens the FOV. The view settles when movement stops. The player Inspector lets the creator disable camera motion and sprint FOV independently. See the [tuning defaults](ARCHITECTURE.md).
 
-## Shift overlay · Task 010
+## NORTHLINE After Hours · Task 010.1
 
-**Tab** recalls the task during gameplay. A top-left chapter label, instruction and brief completion line fade in over 0.28 s, hold seven seconds and fade out over 0.65 s. The warm paper sheet and delivery slips use the gameplay font. **E** or **Esc** closes the page. Reading hides the dot and prompt, releases capture and suspends gameplay controls. On close the previous HUD, interaction gate and focused mouse mode return. A click during reading cannot capture the mouse.
+- **Tab** brings back the current objective. The upper-left notice shows a chapter, a short task and one direction. A check mark and a separate line confirm completion. It slides 12 px over 0.32 s, holds for eight seconds and fades out over 0.55 s.
+- **E** opens the checklist or a delivery slip. **E** or **Esc** closes it. Gameplay input and the reticle are suspended while reading. Closing restores the prior HUD, interaction gate and focused mouse mode. Slips retain June’s clues. Check marks follow progress automatically.
+- **E** appears only with an available action. Locked, blocked and moving doors show status. An unpowered switch says “No power”. The 4 px dot, Inspector settings and 150 ms prompt fade remain. Prompts sit at 74% height and the caller caption at 89.5%.
 
-The phone text sits below the interaction prompt on a dark backing. Reading is unavailable during the timed call and power sequence. The last notice can be recalled with Tab. The shift overlay belongs only to the station.
+### Shared visual roles
 
-## Gameplay HUD
+[Theme](../scenes/ui/gameplay_theme.tres) sizes use a 1280 × 720 canvas. Barlow Condensed Bold carries headings (30 px objectives, 35 px documents). Source Sans 3 Regular carries 20 px instructions. Semibold carries 22 px actions, 25 px dialogue and tracked 14 px labels. See the [screen review](../reviews/task010_1/README.md).
 
-- `scenes/ui/gameplay_hud.tscn` uses a CanvasLayer with anchored controls. Every Control ignores pointer input. The 4 px dot at 720p has Inspector settings for visibility and idle opacity (55% by default, rising to 95% on focus).
-- The prompt sits at 79% of screen height. The uppercase object name uses muted `#A0A5A3` at 13 px. The action uses off-white `#E8E6DF` at 19 px beside a 26 px outlined E keycap. Sizes refer to 1280 × 720.
-- A reversible 150 ms fade eases short misses at target edges. Switching directly between targets replaces the text immediately. The HUD processes animation only during fades.
-- The shared `scenes/ui/gameplay_theme.tres` temporarily uses installed Segoe UI, then Arial and Godot’s fallback. Future screens can reuse the theme. Update the keycap alongside the binding if input remapping is introduced.
-- The door prompt follows its state. **Open door**, **Close door**, **Opening…**, **Closing…**, **Locked** or **Obstructed** appears on the targeted leaf. Electrical switches show **Turn light on** or **Turn light off**. The flashlight communicates its state through the beam.
+Use midnight `#101414` for backing, graphite `#252B2C` for ink, aged ivory `#E8E4D9` for text, muted steel `#9BA5A0` for hardware and restrained red `#AD4239` for attention marks. Keep text above paper wear. Pair color with words or a mark. Reuse the Keycap, Strip and paper styles for future screens. No persistent task list or menu.

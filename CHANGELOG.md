@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Task 010.1
+
+- Checkpointed Task 010 at bf3ff15. Partial creator approval, 13/16 at 60 FPS and 6/10 horror intensity. The final gameplay reliability check remains open.
+- Redesigned objectives, checklist, delivery slips, key prompts and caller captions. Bundled Barlow Condensed and Source Sans 3. Renamed chapters I and III Closing Time and Lights Out.
+- Clarified directions and door or power status. Fixed stale Tab feedback at the end of the call. Added [before and after captures](reviews/task010_1/README.md) and UI checks.
+- Final graphical route passed 126 checks at 60.02 FPS on Iris Xe. [Both measurements](docs/PERFORMANCE.md#task-0101-after-hours) include occasional slow frames.
+
 ## Unreleased · Task 010
 
 - Saved approved Task 009 locally at `c2484c0`. Confirmed full creator acceptance of Tasks 007–009.

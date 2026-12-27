@@ -1,5 +1,11 @@
 # Bugs
 
+## Task 010.1 · UI and reliability
+
+- A caption could retain a previous wrapped height and overlap the prompt. The centered container now fits the active line. Tightened overlapping form and notice label bounds and tested the longest line against a locked door.
+- A late Tab recall could outlast the call. The silent transition now dismisses it. A disabled electrical switch reports No power without letting E bypass the blackout.
+- The first size test compared logical canvas units with output pixels. The corrected test checks the rendered image size. Both graphical routes reached the preview and restarted. No reproducible progression blocker. Physical cursor return and the creator’s unchecked final reliability item remain open.
+
 ## Task 010 · Narrative review
 
 - The solid rack colliders hid the delivery cartons from E. Shallow targeting shapes now reach past the rack faces. Checked both with the camera ray. Corrected clipboard line spacing after 720p inspection.

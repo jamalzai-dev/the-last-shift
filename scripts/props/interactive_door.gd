@@ -153,10 +153,11 @@ func _set_obstructed(value: bool) -> void:
 
 
 func _update_prompt() -> void:
+	component.show_key = not locked and not obstructed and state in [State.CLOSED, State.OPEN]
 	if locked:
-		component.action_text = "Locked"
+		component.action_text = "The door is locked."
 	elif obstructed:
-		component.action_text = "Obstructed"
+		component.action_text = "Something is blocking the door."
 	else:
 		match state:
 			State.CLOSED: component.action_text = "Open door"

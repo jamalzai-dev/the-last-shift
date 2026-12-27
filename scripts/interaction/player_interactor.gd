@@ -1,6 +1,6 @@
 extends RayCast3D
 
-signal prompt_changed(display_name: String, action_text: String)
+signal prompt_changed(display_name: String, action_text: String, show_key: bool)
 
 @export var player: CharacterBody3D
 @export_range(0.1, 5.0, 0.1, "suffix:m") var interaction_distance: float = 2.0:
@@ -17,6 +17,8 @@ var target: Interactable
 var pending_target: Interactable
 var shown_name: String = ""
 var shown_action: String = ""
+var shown_key := false
+var _unavailable: Interactable
 
 @onready var camera: Camera3D = get_parent() as Camera3D
 
@@ -48,6 +50,7 @@ func _physics_process(_delta: float) -> void:
 		return
 
 	force_raycast_update()
+	_unavailable = null
 	target = _resolve_hit(get_collider() as Node)
 	var activate: bool = is_instance_valid(target) and target == pending_target
 	pending_target = null
@@ -65,12 +68,17 @@ func _resolve_hit(hit: Node) -> Interactable:
 			return null
 		var component := hit.get_node_or_null(^"Interactable") as Interactable
 		if component != null:
-			return component if component.can_interact(player) else null
+			if component.can_interact(player):
+				return component
+			if not component.enabled and not component.unavailable_text.is_empty():
+				_unavailable = component
+			return null
 		hit = hit.get_parent()
 	return null
 
 
 func _clear_target() -> void:
+	_unavailable = null
 	target = null
 	pending_target = null
 	_update_prompt()
@@ -79,7 +87,12 @@ func _clear_target() -> void:
 func _update_prompt() -> void:
 	var next_name: String = target.display_name if target != null else ""
 	var next_action: String = target.action_text if target != null else ""
-	if next_name != shown_name or next_action != shown_action:
+	var key := target != null and target.show_key
+	if target == null and is_instance_valid(_unavailable):
+		next_name = _unavailable.display_name
+		next_action = _unavailable.unavailable_text
+	if next_name != shown_name or next_action != shown_action or key != shown_key:
+		shown_key = key
 		shown_name = next_name
 		shown_action = next_action
-		prompt_changed.emit(shown_name, shown_action)
+		prompt_changed.emit(shown_name, shown_action, shown_key)

@@ -18,9 +18,9 @@ var has_target: bool = false
 var fade: float = 0.0
 
 @onready var dot: Panel = $Layout/Dot
-@onready var prompt: VBoxContainer = $Layout/Prompt
-@onready var object_name: Label = $Layout/Prompt/ObjectName
-@onready var action: Label = $Layout/Prompt/Row/Action
+@onready var prompt: PanelContainer = $Layout/Prompt
+@onready var object_name: Label = $Layout/Prompt/Row/Copy/ObjectName
+@onready var action: Label = $Layout/Prompt/Row/Copy/Action
 
 
 func _ready() -> void:
@@ -30,11 +30,13 @@ func _ready() -> void:
 	set_process(false)
 
 
-func set_prompt(display_name: String, action_text: String) -> void:
+func set_prompt(display_name: String, action_text: String, show_key := true) -> void:
 	has_target = not action_text.is_empty()
 	if has_target:
-		object_name.text = display_name.to_upper()
-		action.text = action_text
+		$Layout/Prompt/Row/Key.visible = show_key
+		object_name.text = tr(display_name).to_upper()
+		action.text = tr(action_text)
+		prompt.reset_size()
 		prompt.show()
 	set_process(true)
 

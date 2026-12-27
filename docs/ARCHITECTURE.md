@@ -1,5 +1,11 @@
 # Architecture
 
+## After Hours UI · Task 010.1
+
+[Gameplay theme](../scenes/ui/gameplay_theme.tres) supplies the fonts, Northline color tokens, keycaps, text roles and dark backing. [Objective art](../scripts/ui/objective_art.gd) draws behind the labels. [Paper](../scripts/ui/paper.gd) draws the clipboard, print and slip marks. [Wear](../scenes/ui/paper_wear.gdshader) shades only the page area under the type. All controls scale through the existing 1280 × 720 canvas.
+
+Step IDs select title and instruction pairs. Rereading the sheet derives check marks from existing milestones. A new notice cancels the previous tween. Tab recalls the current step and a late recall clears when the caller goes quiet. The dialogue timer remains independent of the UI.
+
 ## Shift progression · Task 010
 
 The station instances [Shift](../scenes/levels/station/shift.tscn) after the player, props and audio. Its [controller](../scripts/narrative/shift.gd) binds local Interactables to existing bodies. One chapter and one step select valid targets. The two carton seals can be read in either order and disable individually on close. The clipboard remains readable during routine tasks. The same ray and first-hit rules apply. Thin extra targeting shapes reach just beyond the solid rack colliders. Only the last row of the milk batch changes its visible instance count.
@@ -98,7 +104,7 @@ The physical W, A, S, D and Shift keys map to `move_forward`, `move_left`, `move
 - **Collision**. Keep solid world geometry, blocking objects and interactive bodies on physics layer 1. The ray uses mask 1, excludes the player and accepts only the first body hit. This includes walls and disabled props. Areas are ignored.
 - **Targeting**. Set **Interaction Distance** on PlayerInteractor, initially 2 m. Automatic ray updates are off because the script calls `force_raycast_update()` once per active physics tick after player movement. Capture, focus, the active camera and **Gameplay Input Enabled** gate targeting.
 - **Activation**. The physical E key maps to `interact`. A non-repeating press records the current component. The next physics hit must still resolve to that component within range. The component checks eligibility again and emits `interacted(player)` on success.
-- **Presentation**. The HUD receives the current name and action only when they change. Empty text dismisses the prompt. The prop handles its own response independently.
+- **Presentation**. The HUD receives name, action and key visibility when they change. A disabled component may supply unavailable_text for the first hit without becoming a usable target. Door states use show_key to suppress the keycap while locked, blocked or moving. Empty text dismisses the prompt. The prop handles its own response independently.
 
 ### Reuse on a prop
 

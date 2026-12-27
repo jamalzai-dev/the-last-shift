@@ -435,7 +435,7 @@ outline_size = 0
 
 [node name="UtilityDoor" parent="Shell" instance=ExtResource("Door")]
 position = Vector3(3.3, 0, -4.6)
-display_name = "Utility room door"
+display_name = "Electrical room"
 
 [node name="Runner1" type="MeshInstance3D" parent="Shell"]
 position = Vector3(-4.8, 3.193, 0)

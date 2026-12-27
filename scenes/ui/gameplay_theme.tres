@@ -1,24 +1,103 @@
 [gd_resource type="Theme" format=3 uid="uid://dbysrkawtvi2n"]
 
-[sub_resource type="SystemFont" id="Interface"]
-font_names = PackedStringArray("Segoe UI", "Arial")
-font_weight = 500
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-Bold.ttf" id="Heading"]
+[ext_resource type="FontFile" path="res://assets/fonts/SourceSans3-Regular.ttf" id="Body"]
+[ext_resource type="FontFile" path="res://assets/fonts/SourceSans3-Semibold.ttf" id="Strong"]
 
-[sub_resource type="FontVariation" id="Caption"]
-base_font = SubResource("Interface")
-spacing_glyph = 1
+[sub_resource type="FontVariation" id="Tracked"]
+base_font = ExtResource("Strong")
+spacing_glyph = 2
+
+[sub_resource type="StyleBoxFlat" id="Cap"]
+bg_color = Color(0.90980, 0.89412, 0.85098, 1)
+content_margin_left = 7
+content_margin_right = 7
+content_margin_top = 1
+content_margin_bottom = 1
+border_width_bottom = 2
+border_color = Color(0.60784, 0.64706, 0.62745, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="Back"]
+bg_color = Color(0.035, 0.05, 0.05, 0.9)
+content_margin_left = 18
+content_margin_right = 18
+content_margin_top = 9
+content_margin_bottom = 10
+border_width_left = 3
+border_color = Color(0.67843, 0.25882, 0.22353, 1)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.22)
 
 [resource]
-default_font = SubResource("Interface")
-default_font_size = 19
-Label/colors/font_color = Color(0.9098, 0.90196, 0.87451, 1)
-Label/colors/font_shadow_color = Color(0, 0, 0, 0.85)
-Label/colors/font_outline_color = Color(0.02, 0.025, 0.03, 0.42)
-Label/constants/outline_size = 3
-Label/constants/shadow_offset_x = 0
-Label/constants/shadow_offset_y = 1
-Label/constants/shadow_outline_size = 2
+default_font = ExtResource("Body")
+default_font_size = 20
+Label/colors/font_color = Color(0.90980, 0.89412, 0.85098, 1)
+Label/constants/line_spacing = 0
+Keycap/base_type = &"Label"
+Keycap/colors/font_color = Color(0.06275, 0.07843, 0.07843, 1)
+Keycap/font_sizes/font_size = 16
+Keycap/fonts/font = ExtResource("Strong")
+Keycap/styles/normal = SubResource("Cap")
+Strip/base_type = &"PanelContainer"
+Strip/styles/panel = SubResource("Back")
+Objective/base_type = &"Label"
+Objective/colors/font_color = Color(0.90980, 0.89412, 0.85098, 1)
+Objective/font_sizes/font_size = 30
+Objective/fonts/font = ExtResource("Heading")
+Heading/base_type = &"Label"
+Heading/colors/font_color = Color(0.90980, 0.89412, 0.85098, 1)
+Heading/font_sizes/font_size = 38
+Heading/fonts/font = ExtResource("Heading")
+Action/base_type = &"Label"
+Action/colors/font_color = Color(0.90980, 0.89412, 0.85098, 1)
+Action/font_sizes/font_size = 22
+Action/fonts/font = ExtResource("Strong")
+Dialogue/base_type = &"Label"
+Dialogue/colors/font_color = Color(0.90980, 0.89412, 0.85098, 1)
+Dialogue/font_sizes/font_size = 25
+Dialogue/fonts/font = ExtResource("Strong")
 ObjectCaption/base_type = &"Label"
-ObjectCaption/colors/font_color = Color(0.62745, 0.64706, 0.63922, 1)
-ObjectCaption/font_sizes/font_size = 13
-ObjectCaption/fonts/font = SubResource("Caption")
+ObjectCaption/colors/font_color = Color(0.74902, 0.79216, 0.77255, 1)
+ObjectCaption/font_sizes/font_size = 14
+ObjectCaption/fonts/font = SubResource("Tracked")
+Kicker/base_type = &"Label"
+Kicker/colors/font_color = Color(0.90980, 0.89412, 0.85098, 1)
+Kicker/font_sizes/font_size = 14
+Kicker/fonts/font = SubResource("Tracked")
+Hint/base_type = &"Label"
+Hint/colors/font_color = Color(0.74902, 0.79216, 0.77255, 1)
+Hint/font_sizes/font_size = 16
+Hint/fonts/font = ExtResource("Strong")
+Letterhead/base_type = &"Label"
+Letterhead/colors/font_color = Color(0.15686, 0.16078, 0.14902, 1)
+Letterhead/font_sizes/font_size = 29
+Letterhead/fonts/font = ExtResource("Heading")
+PaperHeading/base_type = &"Label"
+PaperHeading/colors/font_color = Color(0.06275, 0.07843, 0.07843, 1)
+PaperHeading/font_sizes/font_size = 35
+PaperHeading/fonts/font = ExtResource("Heading")
+PaperBody/base_type = &"Label"
+PaperBody/colors/font_color = Color(0.14510, 0.16863, 0.17255, 1)
+PaperBody/font_sizes/font_size = 20
+PaperBody/fonts/font = ExtResource("Body")
+PaperBold/base_type = &"Label"
+PaperBold/colors/font_color = Color(0.06275, 0.07843, 0.07843, 1)
+PaperBold/font_sizes/font_size = 22
+PaperBold/fonts/font = ExtResource("Strong")
+PaperMeta/base_type = &"Label"
+PaperMeta/colors/font_color = Color(0.14510, 0.16863, 0.17255, 1)
+PaperMeta/font_sizes/font_size = 14
+PaperMeta/fonts/font = SubResource("Tracked")
+Stamp/base_type = &"Label"
+Stamp/colors/font_color = Color(0.57255, 0.21961, 0.18824, 1)
+Stamp/font_sizes/font_size = 20
+Stamp/fonts/font = ExtResource("Heading")
+Northline/colors/ivory = Color(0.90980, 0.89412, 0.85098, 1)
+Northline/colors/ink = Color(0.06275, 0.07843, 0.07843, 1)
+Northline/colors/graphite = Color(0.14510, 0.16863, 0.17255, 1)
+Northline/colors/red = Color(0.67843, 0.25882, 0.22353, 1)
+Northline/colors/steel = Color(0.60784, 0.64706, 0.62745, 1)

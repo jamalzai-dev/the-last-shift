@@ -2,6 +2,18 @@
 
 A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station.
 
+## Review After Hours · Task 010.1
+
+Reload in Godot 4.8 Stable. Use **F5** at 1280 × 720. Try the first run without opening the route below. [Compare screens](reviews/task010_1/README.md).
+
+1. Let the opening task fade and press **Tab** twice. Check that only one instruction appears and you know where to start.
+2. Open the clipboard with **E**. Check all four jobs. Try movement, look, clicking, **F** and Alt+Tab while reading. Close with **Esc**, then repeat with **E**. Verify that the cursor, prompts and movement return normally.
+3. Restock the milk. Reopen the checklist and check the first two ticks. Read the deliveries in either order. Use **Tab** after the first to find the remaining box. Follow the register instruction.
+4. Answer the phone. Check all four lines against bright lights and dark shelves. Aim at a door to check prompt clearance. Press **Tab** during the last line. The listening task should clear during the silence.
+5. Check the **F** hint and the **No power** message in darkness. Restore power, test the switches and check the preview notice with **Tab**.
+6. Check readability at 1920 × 1080 and 960 × 540. Report confusing directions, clipping, FPS and stalls.
+7. **Reliability** — repeat the route with early and repeated E presses. Stop with **F8** during a call and restart with **F5**. Check for skipped jobs, stuck controls, duplicate cues or errors. Record this separately from the UI review.
+
 ## Playtest the night shift · Task 010
 
 Reload in Godot 4.8 Stable. Press **F5** at 1280 × 720 with sound. Time a first playthrough before consulting the route below. **Tab** recalls the current task. Use **E** within 2 m. Check legibility, comfort, frame pacing and whether the station gives enough direction. For the earlier free exploration and listening checks, leave the clipboard untouched.
@@ -11,7 +23,7 @@ Reload in Godot 4.8 Stable. Press **F5** at 1280 × 720 with sound. Time a first
 
 1. Start behind checkout. Try the phone early. Look down at the clipboard beside it and press **E**. Try walking, moving the mouse, clicking and pressing **F**. The sheet should stay still. Close with **E** or **Esc**. Reopen, switch away and back, then close. Check mouse capture and **Tab** after the notice fades.
 2. Leave through the rear counter gap. Open **STOCKROOM** with **E**. Take the top carton from the floor stack on the left. Go to **03 DAIRY** near the till. Face the gap on the checkout side beside the milk offer. Press **E** and watch the milk appear. Repeat E and check that nothing duplicates.
-3. Go back to the stockroom. Read the carton slips on the rear and right racks in either order. Close each with **E** or **Esc**. Check **Tab** after one. Listen for a single sequence of knocks from the shopfront after both. Leave the stockroom light off to test restoration.
+3. Go back to the stockroom. Read the delivery slips on the back and right shelves in either order. Close each with **E** or **Esc**. Check **Tab** after one. Listen for a single sequence of knocks from the shopfront after both. Leave the stockroom light off to test restoration.
 4. Return behind checkout. Use **E** on the register. Let the phone ring twice, approach and press **E**. It should stop immediately. Try E again. Check the four lines, pauses and readability while looking around. There is no voice track.
 5. After the last line, wait eight seconds. Check the shop, cooler, signs, wet reflections, canopy and hums. Rain and wind should continue. Use **F** and go through **ELECTRICAL** beside checkout. Test the wall switch. It cannot restore power.
 6. Open the cabinet under HIGH VOLTAGE with **E**. Press again during motion, then once the reset prompt appears. Check the door closes, power and hums return and the stockroom stays off. Test the wall switches again. Listen for a single set of footsteps, then check the preview notice and **Tab**. Free movement continues.
@@ -34,7 +46,7 @@ Reload in Godot 4.8 Stable. Press **F5** at 1280 × 720 with sound. Time a first
 Press **F5** in Godot 4.8 Stable to run [gas_station.tscn](scenes/levels/gas_station.tscn). Open the [test room](scenes/levels/test_room.tscn) or [asset showcase](scenes/levels/asset_showcase.tscn) and press **F6** for development checks. See the [night review and comparison](reviews/task008/README.md).
 
 1. Check the register, phone, receipts, shift sheet and view of the pumps from checkout. Leave through the rear counter gap. Walk and Shift-sprint down all four passages, including beside the cooler. Inspect glass, stock, price cards and shelf contact. Watch the rain through the windows and check the warmer light over the till.
-2. Aim at each rear door from about 1 m away. Verify the name and **E** prompt. Push against the closed door, step back, open it and walk through. Try closing while in its path. Check **Obstructed** and step clear to resume.
+2. Aim at each rear door from about 1 m away. Verify the name and **E** prompt. Push against the closed door, step back, open it and walk through. Try closing while in its path. Check **Something is blocking the door.** and step clear to resume.
 3. Look back at the wall beside each doorway. Press **E** on the switch. Only that room and its fixture should change. Use **F** to inspect the shelves, cartons and electrical cabinet in darkness. Check the beam at arm’s length and across the room, including shadow edges. Restore both lights.
 4. Open the door under EXIT. Walk to the canopy and sprint back. Walk around a pump and look back at the fascia reflections. Rain should fall beyond the canopy edges and stop at the shop roof. Test windows, wheel stops, pump islands, guardrails and the road limit. Check for snags, floating props, visible seams, light leaks and prompts through walls.
 5. Check FPS at 1280 × 720 inside, outside and with the beam on. Try Esc and left-click to recapture. Stop with **F8**. Record comfort, stalls and issues in [Progress](docs/PROGRESS.md) and [Bugs](docs/BUGS.md).
@@ -55,9 +67,9 @@ Open `scenes/levels/asset_showcase.tscn` and press **F6**. Inspect the cabinet a
 
 1. Open the test room and press **F6**. The flashlight starts off. Tap **F** to turn it on, hold it for two seconds and confirm it stays on. Release and tap again. Try **Esc** and **Alt+Tab** while using F or E. Refocus and left-click to recapture the cursor.
 2. Walk toward the far wall. The utility door is left of the old wall controls. At about 1.5 m, aim at the leaf and check **Open door**. Back past 2 m and try E. Walk into the closed door to check collision, then open it and walk through. Aim at the open leaf to see **Close door**.
-3. Stand just inside and near the center of the doorway. Aim at the open leaf to your side and press **E**. It should advance toward you, pause at **Obstructed**, and finish when you move clear. Tap E during the swing to check that the animation stays consistent.
+3. Stand just inside and near the center of the doorway. Aim at the open leaf to your side and press **E**. It should advance toward you, pause at **Something is blocking the door.**, and finish when you move clear. Tap E during the swing to check that the animation stays consistent.
 4. Inside, turn back toward the doorway. Aim at the switch beside it and press **E**. The room light and indicator should go off while the main room stays lit. Use **F** to inspect the rear wall, floor and props. Check shadows and aim near a closed door or wall seam to check for visible light leakage. Use the switch again to restore the light.
-5. Stop with **F8**. Open `scenes/levels/test_room.tscn`, select **UtilityDoor**, and enable **Starts Locked** in the Inspector. Run again and verify **Locked** at the door, including after E. Stop and restore the checkbox.
+5. Stop with **F8**. Open `scenes/levels/test_room.tscn`, select **UtilityDoor**, and enable **Starts Locked** in the Inspector. Run again and verify **The door is locked.** at the door, including after E. Stop and restore the checkbox.
 6. Retest the original switch and button, sprint, mouse look and HUD. Watch the editor FPS monitor while walking through the doorway with the flashlight on. Record feel, shadow quality and performance in [Progress](docs/PROGRESS.md).
 
 ## Task 003 regression checks

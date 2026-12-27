@@ -10,8 +10,8 @@ Build terror through isolation, uncertainty and vulnerability. Give the shift ta
 
 ## Current prototype
 
-The first shift targets 5–8 minutes of first-time exploration. A player who knows the route can finish much faster. Measure discovery time and tension with the creator.
+The After Hours interface uses the station’s printed forms and plain directions. Keep the caller’s exact words and pauses. The first shift targets 5–8 minutes of first-time exploration. A player who knows the route can finish much faster. Measure discovery time and tension with the creator.
 
-- **I · The Routine** starts behind checkout. Read the closing sheet, collect long-life milk, restock Dairy and check two deliveries. June’s slips connect bad weather, a driver and a broken bell. A knock at the glass could be ordinary. Log the seals at the till.
+- **I · Closing Time** starts behind checkout. Read the closing sheet, collect long-life milk, restock Dairy and check two deliveries. June’s slips connect bad weather, a driver and a broken bell. A knock at the glass could be ordinary. Record both deliveries at the cash register. The staff checklist reflects completed jobs when reopened.
 - **II · The Call** interrupts the routine. The telephone keeps ringing until answered. Four lines imply that the caller remembers a previous blackout. The player remains free to look anywhere.
-- **III · Power Failure** leaves rain and a working flashlight. Open the electrical cabinet and reset the breaker. Footsteps cross the unoccupied shop after power returns. A preview notice marks the development boundary. No entity or ending.
+- **III · Lights Out** leaves rain and a working flashlight. Open the electrical cabinet and reset the breaker. Footsteps cross the unoccupied shop after power returns. A preview notice marks the development boundary. No entity or ending.

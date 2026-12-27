@@ -517,7 +517,7 @@ func test_door(door: Node3D) -> void:
 	check(ray.get("target") == door.component and hud.action.text == "Close door", label + " close prompt")
 	await press(KEY_E)
 	await ticks(52)
-	check(door.obstructed and door.component.action_text == "Obstructed", label + " pauses")
+	check(door.obstructed and door.component.action_text == "Something is blocking the door.", label + " pauses")
 	aim(eye)
 	Input.action_press("move_back")
 	await ticks(26)

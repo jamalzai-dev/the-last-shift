@@ -86,6 +86,7 @@ func cut_supply() -> void:
 	_supply_snapshot[&"storage"] = $Storage/Switch.powered
 	_supply_snapshot[&"utility"] = $Utility/Switch.powered
 	for control: ElectricalSwitch in [$Storage/Switch, $Utility/Switch]:
+		control.component.unavailable_text = tr("No power")
 		control.component.enabled = false
 	for circuit in CIRCUITS:
 		set_power(circuit, false)
@@ -97,6 +98,7 @@ func restore_supply() -> void:
 	for circuit in previous:
 		set_power(circuit, previous[circuit])
 	for control: ElectricalSwitch in [$Storage/Switch, $Utility/Switch]:
+		control.component.unavailable_text = ""
 		control.component.enabled = true
 
 

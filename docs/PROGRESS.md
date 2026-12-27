@@ -126,3 +126,12 @@ Changed files include `project.godot` (Tab), `gas_station.tscn`, station shift, 
 ## Task 010 · Creator playtest
 
 - [~] Partial creator approval. 13/16 checks passed at 60 FPS. Horror intensity 6/10. Progression, phone, blackout, breaker and horror cues worked. Objectives, clipboard and typography need revision. The final gameplay reliability item was unchecked.
+
+## Task 010.1 · NORTHLINE After Hours
+
+- [x] Reviewed and saved Task 010 locally at `bf3ff15` with partial approval. No push.
+- [x] Bundled three [licensed fonts](ASSET_LICENSES.md), revised the shared theme and clarified text for Closing Time, The Call and Lights Out. Added printed forms with progress marks, temporary objectives, caller captions and distinct unavailable prompts. [Before and after](../reviews/task010_1/README.md).
+- [x] [UI review](../tools/ui_review.gd) checked output pixels, layout, 164 font/character combinations, all objective steps, Tab, modal input, checklist state and prompt clearance at 960 × 540, 1280 × 720 and 1920 × 1080. Inspected captures on bright and dark backgrounds. See [refinements](BUGS.md).
+- [x] Clean project import, 23 script parses and three 120-frame scene launches. The graphical shift passed 124 checks, then 126 including late Tab recall. [720p results](PERFORMANCE.md#task-0101-after-hours) averaged 59.92 and 60.02 FPS. Counts overlap.
+- [x] Normal-speed WASAPI regression checks passed for station (166) and audio (84). The headless shift route passed 112 checks. Input and focus simulation cannot establish physical control reliability.
+- [ ] Creator review of legibility, first-run navigation, cursor recovery, frame pacing and the outstanding gameplay reliability item. Use the [review checklist](../README.md#review-after-hours--task-0101).
