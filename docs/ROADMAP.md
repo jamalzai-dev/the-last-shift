@@ -11,8 +11,9 @@
 - [x] Task 007 · [Furnished station](../reviews/task007/README.md) and F5 launch. Local checkpoint `cff05ca`. Creator approved all 14 checks.
 - [x] Task 008 · [Night lighting, rain, wet pavement and flashlight](../reviews/task008/README.md). Full creator approval.
 - [x] Task 009 · [Spatial audio](ARCHITECTURE.md#station-audio--task-009) implemented and tested. Creator approved all 14 checks at 60 FPS with no reported issues.
-- [~] Task 010 · [Three playable chapters](../README.md#playtest-the-night-shift--task-010) through breaker restoration. Partial creator approval, 13/16 at 60 FPS. Final reliability check open.
-- [~] Task 010.1 · NORTHLINE After Hours UI, readable documents and clearer objectives. Creator review pending.
+- [~] Task 010 · [Three playable chapters](../README.md#playtest-the-night-shift--task-010) through breaker restoration. Partial creator approval, 13/16 at 60 FPS. Gameplay reliability confirmed during 010.1.
+- [~] Task 010.1 · NORTHLINE After Hours UI, readable documents and clearer objectives. 13/14 creator checks passed.
+- [~] Task 010.2 · Creator approved the cinematic HUD and subtitles, 8/9 checks and 9/10 UI. Tab recall remains unchecked.
 
 ## Proposed milestones
 

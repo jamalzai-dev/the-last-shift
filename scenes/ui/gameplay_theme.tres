@@ -4,6 +4,12 @@
 [ext_resource type="FontFile" path="res://assets/fonts/SourceSans3-Regular.ttf" id="Body"]
 [ext_resource type="FontFile" path="res://assets/fonts/SourceSans3-Semibold.ttf" id="Strong"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/BebasNeue-Regular.ttf" id="Bebas"]
+
+[sub_resource type="FontVariation" id="Cinema"]
+base_font = ExtResource("Bebas")
+spacing_glyph = 1
+
 [sub_resource type="FontVariation" id="Tracked"]
 base_font = ExtResource("Strong")
 spacing_glyph = 2
@@ -46,12 +52,12 @@ Strip/base_type = &"PanelContainer"
 Strip/styles/panel = SubResource("Back")
 Objective/base_type = &"Label"
 Objective/colors/font_color = Color(0.90980, 0.89412, 0.85098, 1)
-Objective/font_sizes/font_size = 30
-Objective/fonts/font = ExtResource("Heading")
+Objective/font_sizes/font_size = 36
+Objective/fonts/font = SubResource("Cinema")
 Heading/base_type = &"Label"
 Heading/colors/font_color = Color(0.90980, 0.89412, 0.85098, 1)
 Heading/font_sizes/font_size = 38
-Heading/fonts/font = ExtResource("Heading")
+Heading/fonts/font = SubResource("Cinema")
 Action/base_type = &"Label"
 Action/colors/font_color = Color(0.90980, 0.89412, 0.85098, 1)
 Action/font_sizes/font_size = 22
@@ -101,3 +107,51 @@ Northline/colors/ink = Color(0.06275, 0.07843, 0.07843, 1)
 Northline/colors/graphite = Color(0.14510, 0.16863, 0.17255, 1)
 Northline/colors/red = Color(0.67843, 0.25882, 0.22353, 1)
 Northline/colors/steel = Color(0.60784, 0.64706, 0.62745, 1)
+Chapter/base_type = &"Label"
+Chapter/fonts/font = SubResource("Cinema")
+Chapter/font_sizes/font_size = 19
+Direction/base_type = &"Label"
+Direction/fonts/font = ExtResource("Body")
+Direction/font_sizes/font_size = 21
+Chapter/colors/font_shadow_color = Color(0, 0, 0, 0.95)
+Chapter/constants/shadow_offset_x = 0
+Chapter/constants/shadow_offset_y = 1
+Chapter/constants/shadow_outline_size = 2
+Chapter/colors/font_outline_color = Color(0.01, 0.015, 0.015, 0.58)
+Chapter/constants/outline_size = 2
+Objective/colors/font_shadow_color = Color(0, 0, 0, 0.95)
+Objective/constants/shadow_offset_x = 0
+Objective/constants/shadow_offset_y = 1
+Objective/constants/shadow_outline_size = 2
+Objective/colors/font_outline_color = Color(0.01, 0.015, 0.015, 0.58)
+Objective/constants/outline_size = 2
+Heading/colors/font_shadow_color = Color(0, 0, 0, 0.95)
+Heading/constants/shadow_offset_x = 0
+Heading/constants/shadow_offset_y = 1
+Heading/constants/shadow_outline_size = 2
+Heading/colors/font_outline_color = Color(0.01, 0.015, 0.015, 0.58)
+Heading/constants/outline_size = 2
+Kicker/colors/font_shadow_color = Color(0, 0, 0, 0.95)
+Kicker/constants/shadow_offset_x = 0
+Kicker/constants/shadow_offset_y = 1
+Kicker/constants/shadow_outline_size = 2
+Kicker/colors/font_outline_color = Color(0.01, 0.015, 0.015, 0.58)
+Kicker/constants/outline_size = 2
+Dialogue/colors/font_shadow_color = Color(0, 0, 0, 0.95)
+Dialogue/constants/shadow_offset_x = 0
+Dialogue/constants/shadow_offset_y = 1
+Dialogue/constants/shadow_outline_size = 2
+Dialogue/colors/font_outline_color = Color(0.01, 0.015, 0.015, 0.58)
+Dialogue/constants/outline_size = 2
+Direction/colors/font_shadow_color = Color(0, 0, 0, 0.95)
+Direction/constants/shadow_offset_x = 0
+Direction/constants/shadow_offset_y = 1
+Direction/constants/shadow_outline_size = 2
+Direction/colors/font_outline_color = Color(0.01, 0.015, 0.015, 0.58)
+Direction/constants/outline_size = 2
+Hint/colors/font_shadow_color = Color(0, 0, 0, 0.95)
+Hint/constants/shadow_offset_x = 0
+Hint/constants/shadow_offset_y = 1
+Hint/constants/shadow_outline_size = 2
+Hint/colors/font_outline_color = Color(0.01, 0.015, 0.015, 0.58)
+Hint/constants/outline_size = 2

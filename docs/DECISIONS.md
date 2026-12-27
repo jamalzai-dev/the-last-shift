@@ -1,5 +1,9 @@
 # Decisions
 
+## Task 010.2
+
+The creator approved the print design and interaction prompts but found the objective display too much like a dashboard. Keep the world visible behind objectives and phone dialogue. Establish hierarchy through type, spacing and a fixed fade. Keep the original dialogue clock and use glyph shadows for contrast. Review new UI against actual bright and dark scenes using the [native UI skill](../.agents/skills/godot-horror-ui/SKILL.md).
+
 ## Task 009
 
 Use individually credited [SoundBible downloads](ASSET_LICENSES.md#task-009-audio-credits) that permit redistribution in a source checkout. The [Mixkit SFX license](https://mixkit.co/license/modal/sfxFree/) allows game use but excludes distribution with source files. No restricted packs, new dependencies or paid downloads. Filter and crossfade recordings offline. Use the open entrance and player location for the indoor mix, with no per-frame acoustic rays. Keep horror playback opt-in.

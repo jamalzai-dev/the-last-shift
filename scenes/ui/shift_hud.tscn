@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://scripts/ui/shift_hud.gd" id="UI"]
 [ext_resource type="Theme" path="res://scenes/ui/gameplay_theme.tres" id="Theme"]
-[ext_resource type="Script" path="res://scripts/ui/objective_art.gd" id="Art"]
 [ext_resource type="Script" path="res://scripts/ui/paper.gd" id="Paper"]
 [ext_resource type="Shader" path="res://scenes/ui/paper_wear.gdshader" id="Wear"]
 
@@ -19,93 +18,37 @@ anchor_bottom = 1.0
 mouse_filter = 2
 theme = ExtResource("Theme")
 
-[node name="Notice" type="Control" parent="Layout"]
-offset_left = 38
-offset_top = 34
-offset_right = 553
-offset_bottom = 214
+[node name="Notice" type="VBoxContainer" parent="Layout"]
+offset_left = 54
+offset_top = 44
+offset_right = 490
 mouse_filter = 2
-script = ExtResource("Art")
+theme_override_constants/separation = 5
 
 [node name="Kind" type="Label" parent="Layout/Notice"]
-offset_left = 52
-offset_top = 7
-offset_right = 228
-offset_bottom = 33
 theme_type_variation = &"Kicker"
-text = "NEW OBJECTIVE"
-horizontal_alignment = 0
-vertical_alignment = 1
 
 [node name="Chapter" type="Label" parent="Layout/Notice"]
-offset_left = 234
-offset_top = 7
-offset_right = 408
-offset_bottom = 33
-theme_type_variation = &"ObjectCaption"
-text = ""
-horizontal_alignment = 2
-vertical_alignment = 1
+theme_type_variation = &"Chapter"
 
 [node name="Title" type="Label" parent="Layout/Notice"]
-offset_left = 20
-offset_top = 34
-offset_right = 440
-offset_bottom = 70
 theme_type_variation = &"Objective"
-text = ""
-horizontal_alignment = 0
-vertical_alignment = 1
+uppercase = true
 
 [node name="Task" type="Label" parent="Layout/Notice"]
-offset_left = 20
-offset_top = 75
-offset_right = 414
-offset_bottom = 75
-theme_type_variation = &"Label"
-text = ""
-horizontal_alignment = 0
-vertical_alignment = 1
+theme_type_variation = &"Direction"
 autowrap_mode = 2
 
-[node name="Foot" type="Control" parent="Layout/Notice"]
-offset_left = 0
-offset_top = 142
-offset_right = 420
-offset_bottom = 178
+[node name="Foot" type="VBoxContainer" parent="Layout/Notice"]
 mouse_filter = 2
+theme_override_constants/separation = 2
 
 [node name="Done" type="Label" parent="Layout/Notice/Foot"]
-offset_left = 45
-offset_top = 0
-offset_right = 270
-offset_bottom = 27
 theme_type_variation = &"Hint"
-text = ""
-horizontal_alignment = 0
-vertical_alignment = 1
-theme_override_colors/font_color = Color(0.73,0.83,0.75,1)
-
-[node name="Tab" type="Label" parent="Layout/Notice/Foot"]
-offset_left = 283
-offset_top = 1
-offset_right = 326
-offset_bottom = 25
-theme_type_variation = &"Keycap"
-text = "TAB"
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 14
 
 [node name="Hint" type="Label" parent="Layout/Notice/Foot"]
-offset_left = 333
-offset_top = 0
-offset_right = 417
-offset_bottom = 27
 theme_type_variation = &"Hint"
-text = "Objective"
-horizontal_alignment = 0
-vertical_alignment = 1
+text = "Tab — View objective"
 
 [node name="CaptionArea" type="CenterContainer" parent="Layout"]
 anchor_left = 0.5
@@ -118,16 +61,15 @@ offset_top = -65
 offset_bottom = 65
 mouse_filter = 2
 
-[node name="Speech" type="PanelContainer" parent="Layout/CaptionArea"]
+[node name="Speech" type="VBoxContainer" parent="Layout/CaptionArea"]
 mouse_filter = 2
-theme_type_variation = &"Strip"
 
 [node name="Lines" type="VBoxContainer" parent="Layout/CaptionArea/Speech"]
 mouse_filter = 2
 theme_override_constants/separation = 1
 
 [node name="Caller" type="Label" parent="Layout/CaptionArea/Speech/Lines"]
-theme_type_variation = &"ObjectCaption"
+theme_type_variation = &"Kicker"
 text = "CALLER"
 horizontal_alignment = 1
 

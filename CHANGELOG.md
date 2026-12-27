@@ -1,8 +1,14 @@
 # Changelog
 
-## Unreleased · Task 010.1
+## Unreleased · Task 010.2
 
-- Checkpointed Task 010 at bf3ff15. Partial creator approval, 13/16 at 60 FPS and 6/10 horror intensity. The final gameplay reliability check remains open.
+- Checkpointed 010.1 locally at 4186d06. Creator confirmed gameplay reliability and approximately 60 FPS. UI scored 8/10 with 13/14 checks passed.
+- Removed objective and telephone panels, trim, objective icons, boxed Tab hint and slide motion. Added Bebas Neue headings, plain completion text and centered caller subtitles. [Visual review](reviews/task010_2/README.md) approved with 8/9 checks and 9/10 UI. Tab recall remains unchecked.
+- Added a repository skill for native Godot UI and expanded graphical regression coverage.
+
+## Task 010.1
+
+- Checkpointed Task 010 at bf3ff15. Partial creator approval, 13/16 at 60 FPS and 6/10 horror intensity. The final gameplay reliability check was open at that point.
 - Redesigned objectives, checklist, delivery slips, key prompts and caller captions. Bundled Barlow Condensed and Source Sans 3. Renamed chapters I and III Closing Time and Lights Out.
 - Clarified directions and door or power status. Fixed stale Tab feedback at the end of the call. Added [before and after captures](reviews/task010_1/README.md) and UI checks.
 - Final graphical route passed 126 checks at 60.02 FPS on Iris Xe. [Both measurements](docs/PERFORMANCE.md#task-0101-after-hours) include occasional slow frames.

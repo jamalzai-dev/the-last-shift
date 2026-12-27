@@ -2,7 +2,7 @@ extends "res://tools/station_review.gd"
 ## UI stress cases and preview captures. Full movement and timing live in shift_review.
 const Text := preload("res://scripts/narrative/shift_text.gd")
 const Step := Text.Step
-const OUT := "res://reviews/task010_1/"
+const OUT := "res://reviews/task010_2/"
 var ui: CanvasLayer
 var shift: Node
 var glyphs := {}
@@ -24,8 +24,12 @@ func run() -> void:
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().get_size() == root.size, "native output")
 	check(ui.task.get_theme_font("font").font_name == "Source Sans 3", "body font")
-	check(ui.get_node("Layout/Notice/Title").get_theme_font("font").font_name == "Barlow Condensed", "heading font")
+	check(ui.get_node("Layout/Notice/Title").get_theme_font("font").base_font.font_name == "Bebas Neue", "heading font")
 	await inspect("opening")
+	aim(Vector3(4.8, 3, -1.7))
+	await ticks(12)
+	await inspect("bright")
+	aim(Vector3(0, 1.5, 4.6))
 	await press(KEY_TAB)
 	await ticks(23)
 	check(ui.get_node("Layout/Notice/Kind").text == "CURRENT OBJECTIVE", "recall")
@@ -40,14 +44,19 @@ func run() -> void:
 	await ticks(24)
 	check(not ui.note.visible and ray.accepts_gameplay_input(), "gate restored")
 	await inspect("completed")
-	check(ui.notice.done and not ui.get_node("Layout/Notice/Foot/Done").text.is_empty(), "completion")
+	check(ui.get_node("Layout/Notice/Foot/Done").visible and not ui.get_node("Layout/Notice/Foot/Done").text.is_empty(), "completion")
 	await press(KEY_TAB)
-	check(not ui.notice.done and ui.get_node("Layout/Notice/Foot/Done").text.is_empty(), "no stale completion")
+	await ticks(20)
+	await inspect("recalled")
+	check(not ui.get_node("Layout/Notice/Foot/Done").visible and ui.get_node("Layout/Notice/Foot/Done").text.is_empty(), "no stale completion")
 	for step: int in Text.TASKS:
 		var chapter := 0 if step < Step.ANSWER else (1 if step < Step.OPEN else 2)
 		ui.objective(chapter, Text.TASKS[step][0], Text.TASKS[step][1], "Both deliveries checked", false, step)
 		await ticks(2)
 		await inspect("task " + str(step), false)
+		if step == Step.LOG:
+			await ticks(18)
+			await inspect("new")
 		check(ui.get_node("Layout/Notice/Title").text == Text.TASKS[step][0], "task " + str(step))
 	# Direct document previews follow the controller’s modal HUD gate.
 	hud.hide()
@@ -68,6 +77,12 @@ func run() -> void:
 		await ticks(6)
 		await inspect("phone", words == Text.LINES[2])
 	ui.line(Text.LINES[2])
+	aim(Vector3(0, 3.6, 4.6))
+	await ticks(6)
+	await inspect("window_call")
+	aim(Vector3(4.8, 3, -1.7))
+	await ticks(6)
+	await inspect("bright_call")
 	aim(Vector3(-3.3, 1.5, -4.6))
 	await stand(Vector3(-3.3, 0, -3.55), Vector3(-3.3, 1.5, -4.6))
 	var door: Node = scene.get_node("Shop/Shell/StorageDoor")
@@ -85,7 +100,13 @@ func run() -> void:
 	await stand(Vector3(3.3, 0, -3.55), Vector3(3.3, 1.5, -4.6))
 	await ticks(14)
 	check(ray.shown_key and hud.action.text == "Open door", "valid prompt")
+	ui.objective(2, Text.TASKS[Step.OPEN][0], Text.TASKS[Step.OPEN][1], "", false, Step.OPEN)
+	await ticks(18)
 	await inspect("dark")
+	ui.line(Text.LINES[2])
+	await ticks(6)
+	await inspect("dark_call")
+	ui.line("")
 	ui.objective(0, "Test", "Test", "", false, Step.READ)
 	await ticks(550)
 	check(not ui.notice.visible, "notice dismissed")
@@ -126,7 +147,8 @@ func inspect(id: String, save := true) -> void:
 			boxes.append(box)
 			paths.append(label.get_path())
 	if save and "sizes" in OS.get_cmdline_user_args() and id in ["completed", "clipboard", "locked"]:
-		var path := "user://after-%d-%s.png" % [root.size.x, id]
+		var path := "user://cinema-%d-%s.png" % [root.size.x, id]
 		check(root.get_texture().get_image().save_png(path) == OK, path)
-	if snapshots and save:
+	if snapshots and save and id in ["opening", "current", "new", "recalled", "bright",
+			"completed", "phone", "window_call", "bright_call", "dark", "dark_call", "locked"]:
 		check(root.get_texture().get_image().save_png(OUT + id + ".png") == OK, id)

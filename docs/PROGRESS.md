@@ -134,4 +134,13 @@ Changed files include `project.godot` (Tab), `gas_station.tscn`, station shift, 
 - [x] [UI review](../tools/ui_review.gd) checked output pixels, layout, 164 font/character combinations, all objective steps, Tab, modal input, checklist state and prompt clearance at 960 × 540, 1280 × 720 and 1920 × 1080. Inspected captures on bright and dark backgrounds. See [refinements](BUGS.md).
 - [x] Clean project import, 23 script parses and three 120-frame scene launches. The graphical shift passed 124 checks, then 126 including late Tab recall. [720p results](PERFORMANCE.md#task-0101-after-hours) averaged 59.92 and 60.02 FPS. Counts overlap.
 - [x] Normal-speed WASAPI regression checks passed for station (166) and audio (84). The headless shift route passed 112 checks. Input and focus simulation cannot establish physical control reliability.
-- [ ] Creator review of legibility, first-run navigation, cursor recovery, frame pacing and the outstanding gameplay reliability item. Use the [review checklist](../README.md#review-after-hours--task-0101).
+- [~] Creator passed 13/14 checks, rated UI 8/10 and confirmed gameplay reliability at approximately 60 FPS. Clipboard, checklist, simplified English, chapter names, interaction prompts and narrative approved. Objective appearance still open.
+
+## Task 010.2 · Cinematic HUD
+
+- [x] Local 010.1 checkpoint `4186d06`. Removed objective and caller backing art, trim, boxed Tab hint and slide motion. Added licensed Bebas Neue headings. Preserved approved copy, prompts and paper.
+- [x] Verified discovery of frontend-skill and repository-local godot-horror-ui. See [review and reproduction steps](../reviews/task010_2/README.md).
+- [x] Godot 4.8 import, controller parse and 120 headless frames passed. Graphical UI checks passed at 960 × 540, 1280 × 720 and 1920 × 1080 including 191 font/character pairs per run, every step, recall, dismissal, modal gates and caption clearance. Inspected rendered captures.
+- [x] Normal-speed 720p Iris Xe route passed 126 checks including dialogue pauses, late Tab, blackout, restoration and restart. 6,138 frames in 102.417 s averaged 59.93 FPS. Frame times reached 17.09 ms at p95, 19.49 ms at p99 and 50.56 ms maximum. Excluded an interrupted run with an 83-minute frame gap and subsequent waypoint failures.
+- [x] Creator passed 8/9 manual checks and rated UI 9/10. Cinematic typography, text-only objective HUD, clipboard, subtitles, narrative and gameplay approved. No observations. The 59.93 FPS figure is the automated result.
+- [ ] Tab objective recall was unchecked. Physical input confirmation remains pending.

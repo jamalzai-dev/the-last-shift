@@ -1,5 +1,9 @@
 # Asset licenses
 
+## Task 010.2 · Cinematic headings
+
+[Bebas Neue Regular](https://github.com/google/fonts/tree/main/ofl/bebasneue) · Copyright © 2010 by Dharma Type. Unmodified [TTF](../assets/fonts/BebasNeue-Regular.ttf) distributed under [SIL OFL 1.1](../assets/fonts/BebasNeue-OFL.txt) for chapters, objectives and shift updates.
+
 ## Task 010.1 · NORTHLINE After Hours
 
 Bundled three unmodified TTFs in [assets/fonts](../assets/fonts/) at $0. Verified each font and both license files against the Git blob IDs from the official repositories. Retain copyright and SIL Open Font License 1.1 texts with distributed copies.
@@ -86,7 +90,7 @@ The station architecture, NORTHLINE placeholder lettering, lighting, prop wrappe
 | Task 003 switch and button | Temporary original Godot box and cylinder meshes with shared materials. Replace with realistic models during production. |
 | Task 004 door, frame, room and storage | Temporary original Godot primitives. Replace visual parts with realistic models while retaining the pivot, clearance, layers and colliders. |
 | Task 004 audio | Door, switch and flashlight hooks populated in Task 009 above. |
-| HUD typography | Bundled Barlow Condensed and Source Sans 3. See Task 010.1 above. |
+| HUD typography | Bebas Neue, Barlow Condensed and Source Sans 3. See Tasks 010.2 and 010.1 above. |
 | `icon.svg` | Existing Godot project icon, left unchanged. Review branding and usage terms or replace it with original artwork before distribution. |
 
 For each future asset, record its file path, creator or generator, source URL, license or generation terms, required credit and modifications. Verify permissions for use and redistribution before importing. Keep a copy of applicable license terms and attribution with the project.

@@ -2,11 +2,10 @@ extends CanvasLayer
 
 const Text := preload("res://scripts/narrative/shift_text.gd")
 const Step := Text.Step
-const HOME := Vector2(38, 34)
 
 @onready var notice: Control = $Layout/Notice
 @onready var note: ColorRect = $Layout/Note
-@onready var speech: PanelContainer = $Layout/CaptionArea/Speech
+@onready var speech: VBoxContainer = $Layout/CaptionArea/Speech
 @onready var subtitle: Label = $Layout/CaptionArea/Speech/Lines/Subtitle
 @onready var task: Label = $Layout/Notice/Task
 var _fade: Tween
@@ -29,24 +28,14 @@ func objective(chapter: int, title: String, instruction: String, completed: Stri
 	$Layout/Notice/Kind.text = kind
 	$Layout/Notice/Chapter.text = tr(Text.TITLES[chapter])
 	$Layout/Notice/Title.text = title
-	task.text = instruction
-	task.reset_size()
-	task.size.x = 394
-	notice.size.y = task.position.y + task.get_minimum_size().y + 55
-	notice.columns = chapter + 1
-	notice.done = not completed.is_empty()
-	$Layout/Notice/Foot.position.y = notice.size.y - 38
+	task.text = instruction.replace(". ", ".\n")
+	$Layout/Notice/Chapter.visible = recall
+	$Layout/Notice/Foot/Done.visible = not completed.is_empty()
 	$Layout/Notice/Foot/Done.text = completed
-	$Layout/Notice/Foot/Tab.position.x = 283 if notice.done else 20
-	$Layout/Notice/Foot/Hint.position.x = 333 if notice.done else 71
-	$Layout/Notice/Foot/Hint.text = tr("Objective") if notice.done else tr("Show again")
-	notice.queue_redraw()
 	notice.modulate.a = 0.0
-	notice.position = HOME - Vector2(12, 0)
 	notice.show()
 	_fade = create_tween()
 	_fade.tween_property(notice, "modulate:a", 1.0, 0.22)
-	_fade.parallel().tween_property(notice, "position", HOME, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_fade.tween_interval(8.0)
 	_fade.tween_property(notice, "modulate:a", 0.0, 0.55)
 	_fade.tween_callback(notice.hide)

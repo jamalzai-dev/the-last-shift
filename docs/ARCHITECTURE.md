@@ -1,8 +1,8 @@
 # Architecture
 
-## After Hours UI · Task 010.1
+## After Hours UI · Task 010.2
 
-[Gameplay theme](../scenes/ui/gameplay_theme.tres) supplies the fonts, Northline color tokens, keycaps, text roles and dark backing. [Objective art](../scripts/ui/objective_art.gd) draws behind the labels. [Paper](../scripts/ui/paper.gd) draws the clipboard, print and slip marks. [Wear](../scenes/ui/paper_wear.gdshader) shades only the page area under the type. All controls scale through the existing 1280 × 720 canvas.
+[Gameplay theme](../scenes/ui/gameplay_theme.tres) supplies the fonts, Northline color tokens, keycaps, text roles and dark backing. [Shift HUD](../scripts/ui/shift_hud.gd) fills native Label nodes in transparent layout containers. The notice stacks sentences and optional chapter and completion lines. The caller caption measures each line with its themed font and wraps at 710 logical pixels. Neither surface draws backing art. [Paper](../scripts/ui/paper.gd) draws the clipboard, print and slip marks. [Wear](../scenes/ui/paper_wear.gdshader) shades only the page area under the type. All controls scale through the existing 1280 × 720 canvas.
 
 Step IDs select title and instruction pairs. Rereading the sheet derives check marks from existing milestones. A new notice cancels the previous tween. Tab recalls the current step and a late recall clears when the caller goes quiet. The dialogue timer remains independent of the UI.
 
