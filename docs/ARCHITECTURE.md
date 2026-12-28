@@ -1,5 +1,19 @@
 # Architecture
 
+## V2.4 · Private station entry points
+
+[F5 NORTHLINE](../scenes/levels/northline.tscn) and the [separate V2 review](../scenes/levels/visitor_v2_review.tscn) inherit the [base station](../scenes/levels/gas_station.tscn) independently. Both use the [same adapter](../scripts/entities/visitor_candidate.gd) derived from station lighting. It substitutes the Model child before the actor binds and moves the local Aisle marker from Z −2.91 to −3.07 m for wrist clearance. The cue follows the same mark. Re-entering the tree with V2 installed leaves that offset alone.
+
+The base station remains directly playable with V1 through F6 and has no dependency on V2. The V2 entry points preload the approved GLB. A missing V2 file requires launching the base scene directly. Both versions use the same controller, story, lighting circuits and encounter clock. [Character verification](VISITOR_V2_RUNTIME.md).
+
+## Task 013 · Optional sightings
+
+[Encounters](../scenes/levels/station/encounters.tscn) is a sibling of Shift in the station. Its [director](../scripts/narrative/encounters.gd) wakes on the first WINDOW objective after Maintenance. A window visit and an approach to the stockroom call Shift.reach in order. The second objective follows 2.2 seconds after arrival or sooner on departure. The journal counts these two linear steps separately from discoveries. Revisiting a paper cannot reset the route.
+
+The director checks two Inspector rectangles in station X/Z and samples three local markers. A gaze cone and first-hit ray distinguish the panes from opaque storefront shapes. The outside silhouette clears a frustum plane before removal. Proximity fades cover direct approaches. Idle, turn, walk and the final light dip share a physics clock gated by the existing interactor. Only the presentation depends on gaze. The finite bearing sound uses Audio/Cue once at the aisle. It can finish while reading.
+
+One [Visitor scene](../scenes/entities/visitor.tscn) owns the GLB and [controller](../scripts/entities/visitor.gd). It places the rig, samples clips manually, carries the quarter turn into local movement at 0.52 m/s and stops playback while hidden. No physics body or E target. The contact sprite uses a small radial gradient. Local light layers are 16 outside and 4 inside. Transitions use private material copies. The dip scales six light energies and a private copy of the rear tube surface, restoring them without changing switch state, supply, flashlight or camera. The director sleeps again after both the route and performance finish. Recreation discards all run state.
+
 ## Task 012 · Locks and item use
 
 - Put [ItemLock](../scripts/interaction/item_lock.gd) on the existing Interactable node. Set required_item, use_text, missing_text and optionally consume. Bind the shift inventory and player. The lock watches inventory changes, checks the actor and ownership again on use, emits unlocked once and delegates later interactions to the host. Both station items are reusable.
@@ -30,7 +44,7 @@ The station snapshots all six circuits including current rear switch positions. 
 
 ## Gas station · Tasks 006–008
 
-[GasStation](../scenes/levels/gas_station.tscn) is the F5 entry point. It owns WorldEnvironment, one Player and local [section scenes](../scenes/levels/station/). All sections use station coordinates in metres. The tile surface is Y = 0. The front faces +Z. The player starts at (4.83, 0.02, −1.65) behind checkout.
+[GasStation](../scenes/levels/gas_station.tscn) is the base of the [F5 station](../scenes/levels/northline.tscn). It owns WorldEnvironment, one Player and local [section scenes](../scenes/levels/station/). All sections use station coordinates in metres. The tile surface is Y = 0. The front faces +Z. The player starts at (4.83, 0.02, −1.65) behind checkout.
 
 | Section | Interior or footprint | Contents |
 | --- | --- | --- |

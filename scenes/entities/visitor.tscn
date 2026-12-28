@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/visitor.glb" id="Rig"]
+[ext_resource type="Script" path="res://scripts/entities/visitor.gd" id="Controller"]
+
+[sub_resource type="Gradient" id="Falloff"]
+offsets = PackedFloat32Array(0, 0.44, 1)
+colors = PackedColorArray(0, 0, 0, 0.78, 0, 0, 0, 0.38, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="Footprint"]
+gradient = SubResource("Falloff")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Visitor" type="Node3D"]
+visible = false
+script = ExtResource("Controller")
+
+[node name="Model" parent="." instance=ExtResource("Rig")]
+
+[node name="Contact" type="Sprite3D" parent="."]
+position = Vector3(0, 0.004, 0.055)
+rotation = Vector3(-1.570796, 0, 0)
+pixel_size = 0.012
+texture = SubResource("Footprint")

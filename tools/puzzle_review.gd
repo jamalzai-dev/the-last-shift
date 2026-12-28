@@ -96,8 +96,18 @@ func run() -> void:
 	await take_tool()
 	await message()
 	await press(KEY_TAB)
-	check(shift.step == Step.LIMIT and ui.notice.visible, "endpoint after reading")
+	check(shift.step == Step.WINDOW and ui.notice.visible, "forecourt handoff after reading")
+	await stand(Vector3(-1.52, 0, 3.56), Vector3(-1.52, 1.4, 12.28))
+	await ticks(145)
+	check(shift.step == Step.RETURN, "window after maintenance")
+	await stand(Vector3(-3.3, 0, -3.55), Vector3(-3.3, 1.4, -4.6))
+	await ticks(110)
+	await press(KEY_TAB)
+	check(shift.step == Step.LIMIT and ui.notice.visible, "preview endpoint after returning")
 	await press(KEY_J)
+	await ticks(15)
+	check(journal.content.get_child(-1).get_child_count() == Text.OBJECTIVES.size(),
+		"all completed tasks at preview")
 	await shot("complete")
 	await tab(1)
 	var scroll: ScrollContainer = journal.content.get_child(0)
@@ -147,7 +157,7 @@ func run() -> void:
 	check(search.locker.state == search.locker.State.OPEN, "door resumes")
 	shift._enter(Step.FOOTSTEPS)
 	shift._timeout()
-	check(shift.step == Step.LIMIT and shift.documents.size() == 1, "early progress reconciled after story")
+	check(shift.step == Step.WINDOW and shift.documents.size() == 1, "early progress reconciled after story")
 	var lock := ItemLock.new()
 	lock.required_item = &"spare_key"
 	lock.consume = true
@@ -203,6 +213,10 @@ func shot(id: String) -> void:
 	await ticks(17)
 	if journal.visible:
 		check(journal.content.get_global_rect().end.y <= journal.get_node("Page/Desk/Footer").global_position.y, "journal fit " + id)
+		if id == "complete" and graphical and "endpoint" in OS.get_cmdline_user_args():
+			await RenderingServer.frame_post_draw
+			var output := "res://reviews/task013/journal.png" if root.size.x == 1280 else "user://endpoint-%d.png" % root.size.x
+			check(root.get_texture().get_image().save_png(output) == OK, "capture all objectives")
 	if not graphical or shift.step == Step.READ or id in ["wall", "memo", "objectives", "documents", "clues"]:
 		return
 	if measure and id in ["lock", "inside"]:

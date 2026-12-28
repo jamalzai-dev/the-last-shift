@@ -146,7 +146,7 @@ func inspect(id: String, save := true) -> void:
 					check(false, id + " overlap " + str(paths[j]) + " / " + str(label.get_path()))
 			boxes.append(box)
 			paths.append(label.get_path())
-	if save and "sizes" in OS.get_cmdline_user_args() and id in ["completed", "clipboard", "locked"]:
+	if save and "sizes" in OS.get_cmdline_user_args() and id in ["completed", "clipboard", "locked", "bright", "dark"]:
 		var path := "user://cinema-%d-%s.png" % [root.size.x, id]
 		check(root.get_texture().get_image().save_png(path) == OK, path)
 	if snapshots and save and id in ["opening", "current", "new", "recalled", "bright",

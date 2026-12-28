@@ -1,5 +1,19 @@
 # Bugs
 
+## V2.4 · Accepted technical debt
+
+The first Field Journal opening can still miss refreshes. Keep the approved detached-canvas glyph preparation. The creator accepted current performance with this limitation. [First-open measurements](PERFORMANCE.md#v24--approved-private-default) remain the comparison point for future profiling. No change to journal input, layout or timing in V2.4.
+
+## Task 013 · The Visitor
+
+- The first skin export accumulated offsets between keyframes. The coat stretched and the feet sank. Isolated the temporary hip transform and verified all three clips after reimport in Godot. Switching from extracted textures to embedded mode 2 initially left stale image UIDs. The runtime GLB is self-contained.
+- The first gaze check counted walking past the counter as looking through the glass. A narrower outside cone and the offscreen check preserve the canopy shot. The first doorway cue also fired before the turn past Pantry. Moved the mark left, narrowed the cone and added a hold before dimming. [New views](../reviews/task013/README.md).
+- A journal run and an import read an incomplete script during a refactor. The journal process returned 0 despite parser errors. Discarded both runs. Always inspect the logs.
+- The 17th completed objective pushed the grid into the footer. Removed one spacer and tightened the gaps for that list. The corrected 720p [journal](../reviews/task013/journal.png) passed the footer and count checks. The separate journal suite passed 182 checks cleanly.
+- The accelerated dummy audio run left the spatial stream marked playing, failing the repeat probe even after a wall-clock wait. The test now stops dummy playback explicitly before re-entry. WASAPI verified natural completion and no new cue. No runtime audio change.
+- **Initial performance finding.** The [first journal opening](PERFORMANCE.md#task-013--the-visitor) can stall even with the encounter director asleep. The first 137.07 ms measurement lacked a marker. A separate test reproduced a 187.75 ms frame on first open. The [V2.3 investigation](PERFORMANCE.md#r4--v23--private-review) isolated a large first-use glyph cost. Loading the first page’s glyphs early mitigated the stall. A smaller opening spike remains.
+- A continuous approach can shorten the exit or skip the last sighting. A direct approach to the pumps fades the figure for camera clearance. From unusual side angles the aisle fade can be visible. These choices keep the route passable. The projected flashlight can make the tape bright. The contact shadow is approximate. Check the timing, beam and spatial cue on a [physical playthrough](../README.md#playtest-task-013--the-visitor).
+
 ## Task 012 · Maintenance
 
 - Creator confirmed physical Tab and all 16 Task 011 checks. Keep the isolated 124.86 ms frame below open for recurrence only.

@@ -1,0 +1,200 @@
+disposition	group	path
+private checkpoint	docs	CHANGELOG.md
+private checkpoint	docs	README.md
+private checkpoint	V1 source	art_source/original/visitor.blend
+private checkpoint	V1 source	art_source/third_party/cesium_man/CC-BY-4.0.txt
+private checkpoint	V1 source	art_source/third_party/cesium_man/CesiumMan.glb
+private checkpoint	V1 source	art_source/third_party/cesium_man/README.md
+private checkpoint	V1 source	art_source/third_party/cesium_man/mark.txt
+private checkpoint	V2 source	asset_sources/.gdignore
+local only	V2 source	asset_sources/visitor_v2/archive/1132b9d9.glb
+private checkpoint	V2 source	asset_sources/visitor_v2/raw/visitor_v2_raw.glb
+private checkpoint	V2 source	asset_sources/visitor_v2/references/01_original_turnaround.png
+private checkpoint	V2 source	asset_sources/visitor_v2/references/02_original_ingame_target.png
+private checkpoint	V2 source	asset_sources/visitor_v2/references/03_visitor_v2_concept_sheet.png
+private checkpoint	V2 source	asset_sources/visitor_v2/references/04_visitor_v2_neutral_a_pose.png
+local only	V2 source	asset_sources/visitor_v2/textures/source_color.png
+private checkpoint	V2 source	asset_sources/visitor_v2/textures/v23/v23_color.png
+private checkpoint	V2 source	asset_sources/visitor_v2/textures/v23/v23_normal.png
+private checkpoint	V2 source	asset_sources/visitor_v2/textures/v23/v23_orm.png
+private checkpoint	V2 source	asset_sources/visitor_v2/textures/visitor_color.png
+private checkpoint	V2 source	asset_sources/visitor_v2/textures/visitor_normal.png
+private checkpoint	V2 source	asset_sources/visitor_v2/textures/visitor_orm.png
+local only	V2 source	asset_sources/visitor_v2/working/feasibility.blend
+private checkpoint	V2 source	asset_sources/visitor_v2/working/visitor_v2_corrected.blend
+private checkpoint	V2 source	asset_sources/visitor_v2/working/visitor_v2_refined.blend
+private checkpoint	V2 source	asset_sources/visitor_v2/working/visitor_v2_rigged.blend
+private checkpoint	runtime	assets/models/visitor.glb
+private checkpoint	runtime	assets/models/visitor.glb.import
+private checkpoint	runtime	assets/models/visitor_v2.glb
+private checkpoint	runtime	assets/models/visitor_v2.glb.import
+local only	legacy	assets/visitor_v2/raw/visitor_v2_raw.glb
+local only	legacy	assets/visitor_v2/raw/visitor_v2_raw.glb.import
+local only	legacy	assets/visitor_v2/raw/visitor_v2_raw_0.png
+local only	legacy	assets/visitor_v2/raw/visitor_v2_raw_0.png.import
+private checkpoint	docs	docs/ARCHITECTURE.md
+private checkpoint	docs	docs/ART_DIRECTION.md
+private checkpoint	docs	docs/ASSET_LICENSES.md
+private checkpoint	docs	docs/ASSET_PIPELINE.md
+private checkpoint	docs	docs/BUGS.md
+private checkpoint	docs	docs/GAME_DESIGN.md
+private checkpoint	docs	docs/PERFORMANCE.md
+private checkpoint	docs	docs/PROGRESS.md
+private checkpoint	docs	docs/ROADMAP.md
+private checkpoint	docs	docs/VISITOR_V2_ASSET_INSPECTION.md
+private checkpoint	docs	docs/VISITOR_V2_CHECKPOINT.tsv
+private checkpoint	docs	docs/VISITOR_V2_CLOSURE.md
+private checkpoint	docs	docs/VISITOR_V2_PRODUCTION.md
+private checkpoint	docs	docs/VISITOR_V2_RUNTIME.md
+main scene hunk only	runtime	project.godot
+private checkpoint	reviews	reviews/task013/README.md
+local only	reviews	reviews/task013/aisle.png
+local only	reviews	reviews/task013/beam.png
+private checkpoint	reviews	reviews/task013/close.png
+local only	reviews	reviews/task013/dip.png
+local only	reviews	reviews/task013/empty.png
+local only	reviews	reviews/task013/gait.png
+local only	reviews	reviews/task013/gone.png
+private checkpoint	reviews	reviews/task013/journal.png
+local only	reviews	reviews/task013/model.png
+local only	reviews	reviews/task013/outside.png
+local only	reviews	reviews/task013/turn.png
+local only	reviews	reviews/task013/walk.png
+private checkpoint	reviews	reviews/visitor_v24/aisle.png
+private checkpoint	reviews	reviews/visitor_v24/beam.png
+private checkpoint	reviews	reviews/visitor_v24/close.png
+private checkpoint	reviews	reviews/visitor_v24/outside.png
+private checkpoint	reviews	reviews/visitor_v24/verification.txt
+local only	reviews	reviews/visitor_v2_correction/comparison_face.png
+local only	reviews	reviews/visitor_v2_correction/comparison_linear.png
+local only	reviews	reviews/visitor_v2_correction/comparison_neutral.png
+local only	reviews	reviews/visitor_v2_correction/comparison_shoulders.png
+private checkpoint	reviews	reviews/visitor_v2_correction/deformation.txt
+local only	reviews	reviews/visitor_v2_correction/face.png
+local only	reviews	reviews/visitor_v2_correction/face_clay.png
+local only	reviews	reviews/visitor_v2_correction/feet.png
+local only	reviews	reviews/visitor_v2_correction/flashlight.png
+local only	reviews	reviews/visitor_v2_correction/hair.png
+local only	reviews	reviews/visitor_v2_correction/hand.png
+local only	reviews	reviews/visitor_v2_correction/maps.png
+local only	reviews	reviews/visitor_v2_correction/material.png
+local only	reviews	reviews/visitor_v2_correction/motion_10.png
+local only	reviews	reviews/visitor_v2_correction/motion_15.png
+local only	reviews	reviews/visitor_v2_correction/motion_5.png
+local only	reviews	reviews/visitor_v2_correction/neutral_back.png
+local only	reviews	reviews/visitor_v2_correction/neutral_front.png
+local only	reviews	reviews/visitor_v2_correction/neutral_side.png
+local only	reviews	reviews/visitor_v2_correction/neutral_three_quarter.png
+local only	reviews	reviews/visitor_v2_correction/shoulder_topology.png
+local only	reviews	reviews/visitor_v2_correction/signature_front.png
+local only	reviews	reviews/visitor_v2_correction/signature_side.png
+local only	reviews	reviews/visitor_v2_correction/signature_three_quarter.png
+local only	reviews	reviews/visitor_v2_correction/uv.png
+private checkpoint	reviews	reviews/visitor_v2_correction/validation.txt
+local only	reviews	reviews/visitor_v2_inspection/back.png
+local only	reviews	reviews/visitor_v2_inspection/elbow_wire.png
+local only	reviews	reviews/visitor_v2_inspection/face.png
+local only	reviews	reviews/visitor_v2_inspection/face_clay.png
+local only	reviews	reviews/visitor_v2_inspection/face_color.png
+local only	reviews	reviews/visitor_v2_inspection/face_oblique.png
+local only	reviews	reviews/visitor_v2_inspection/feet.png
+local only	reviews	reviews/visitor_v2_inspection/front.png
+local only	reviews	reviews/visitor_v2_inspection/hand_negative.png
+local only	reviews	reviews/visitor_v2_inspection/hand_negative_wire.png
+local only	reviews	reviews/visitor_v2_inspection/hand_positive.png
+local only	reviews	reviews/visitor_v2_inspection/hand_positive_wire.png
+local only	reviews	reviews/visitor_v2_inspection/hips_wire.png
+local only	reviews	reviews/visitor_v2_inspection/knee_wire.png
+local only	reviews	reviews/visitor_v2_inspection/material.png
+local only	reviews	reviews/visitor_v2_inspection/profile.png
+local only	reviews	reviews/visitor_v2_inspection/shoulder_wire.png
+local only	reviews	reviews/visitor_v2_inspection/three_quarter.png
+local only	reviews	reviews/visitor_v2_inspection/uv.png
+local only	reviews	reviews/visitor_v2_inspection/wireframe.png
+local only	reviews	reviews/visitor_v2_production/clay.png
+local only	reviews	reviews/visitor_v2_production/comparison.png
+private checkpoint	reviews	reviews/visitor_v2_production/deformation.txt
+local only	reviews	reviews/visitor_v2_production/elbow_wire.png
+local only	reviews	reviews/visitor_v2_production/face.png
+local only	reviews	reviews/visitor_v2_production/face_clay.png
+local only	reviews	reviews/visitor_v2_production/feet.png
+local only	reviews	reviews/visitor_v2_production/flashlight.png
+local only	reviews	reviews/visitor_v2_production/gate_0.png
+local only	reviews	reviews/visitor_v2_production/gate_1.png
+local only	reviews	reviews/visitor_v2_production/gate_2.png
+local only	reviews	reviews/visitor_v2_production/gate_3.png
+local only	reviews	reviews/visitor_v2_production/gate_4.png
+local only	reviews	reviews/visitor_v2_production/hands.png
+local only	reviews	reviews/visitor_v2_production/light_sweep.png
+local only	reviews	reviews/visitor_v2_production/maps.png
+local only	reviews	reviews/visitor_v2_production/material_left.png
+local only	reviews	reviews/visitor_v2_production/material_right.png
+local only	reviews	reviews/visitor_v2_production/neutral_back.png
+local only	reviews	reviews/visitor_v2_production/neutral_front.png
+local only	reviews	reviews/visitor_v2_production/neutral_side.png
+local only	reviews	reviews/visitor_v2_production/neutral_three_quarter.png
+local only	reviews	reviews/visitor_v2_production/shoulder_wire.png
+local only	reviews	reviews/visitor_v2_production/signature_front.png
+local only	reviews	reviews/visitor_v2_production/signature_side.png
+local only	reviews	reviews/visitor_v2_production/signature_three_quarter.png
+local only	reviews	reviews/visitor_v2_production/transition_1.png
+local only	reviews	reviews/visitor_v2_production/transition_2.png
+local only	reviews	reviews/visitor_v2_production/transition_3.png
+local only	reviews	reviews/visitor_v2_production/uv.png
+private checkpoint	reviews	reviews/visitor_v2_production/validation.txt
+local only	reviews	reviews/visitor_v2_production/wireframe.png
+local only	reviews	reviews/visitor_v2_runtime/aisle.png
+local only	reviews	reviews/visitor_v2_runtime/animation.mp4
+local only	reviews	reviews/visitor_v2_runtime/beam.png
+local only	reviews	reviews/visitor_v2_runtime/close.png
+local only	reviews	reviews/visitor_v2_runtime/dip.png
+local only	reviews	reviews/visitor_v2_runtime/empty.png
+local only	reviews	reviews/visitor_v2_runtime/gone.png
+local only	reviews	reviews/visitor_v2_runtime/outside.png
+local only	reviews	reviews/visitor_v2_runtime/turn.png
+private checkpoint	reviews	reviews/visitor_v2_runtime/verification.txt
+local only	reviews	reviews/visitor_v2_runtime/walk.png
+private checkpoint	runtime	scenes/entities/visitor.tscn
+private checkpoint	runtime	scenes/levels/gas_station.tscn
+private checkpoint	runtime	scenes/levels/northline.tscn
+private checkpoint	runtime	scenes/levels/station/encounters.tscn
+private checkpoint	runtime	scenes/levels/visitor_v2_review.tscn
+private checkpoint	runtime	scripts/entities/visitor.gd
+private checkpoint	runtime	scripts/entities/visitor.gd.uid
+private checkpoint	runtime	scripts/entities/visitor_candidate.gd
+private checkpoint	runtime	scripts/entities/visitor_candidate.gd.uid
+private checkpoint	runtime	scripts/narrative/encounters.gd
+private checkpoint	runtime	scripts/narrative/encounters.gd.uid
+private checkpoint	runtime	scripts/narrative/maintenance.gd
+private checkpoint	runtime	scripts/narrative/shift.gd
+private checkpoint	runtime	scripts/narrative/shift_text.gd
+private checkpoint	runtime	scripts/ui/journal.gd
+private checkpoint	tools	tools/blender/visitor.py
+private checkpoint	tools	tools/blender/visitor_v2/atlas.py
+private checkpoint	tools	tools/blender/visitor_v2/bake.py
+private checkpoint	tools	tools/blender/visitor_v2/build.py
+private checkpoint	tools	tools/blender/visitor_v2/clothes.py
+private checkpoint	tools	tools/blender/visitor_v2/detail.py
+private checkpoint	tools	tools/blender/visitor_v2/head.py
+private checkpoint	tools	tools/blender/visitor_v2/review.py
+private checkpoint	tools	tools/blender/visitor_v2/sheets.py
+private checkpoint	tools	tools/blender/visitor_v2/sweep.py
+private checkpoint	tools	tools/blender/visitor_v2/test.py
+private checkpoint	tools	tools/blender/visitor_v2/verify.py
+private checkpoint	tools	tools/blender/visitor_v23/anatomy.py
+private checkpoint	tools	tools/blender/visitor_v23/check.py
+private checkpoint	tools	tools/blender/visitor_v23/correct.py
+private checkpoint	tools	tools/blender/visitor_v23/gallery.py
+private checkpoint	tools	tools/blender/visitor_v23/hair.py
+private checkpoint	tools	tools/blender/visitor_v23/lights.py
+private checkpoint	tools	tools/blender/visitor_v23/motion.py
+private checkpoint	tools	tools/blender/visitor_v23/preview.py
+private checkpoint	tools	tools/blender/visitor_v23/review.py
+private checkpoint	tools	tools/blender/visitor_v23/surface.py
+private checkpoint	tools	tools/blender/visitor_v23/verify_motion.py
+private checkpoint	tools	tools/journal_timing.gd
+private checkpoint	tools	tools/puzzle_review.gd
+private checkpoint	tools	tools/station_review.gd
+private checkpoint	tools	tools/ui_review.gd
+private checkpoint	tools	tools/visitor_fit.gd
+private checkpoint	tools	tools/visitor_review.gd

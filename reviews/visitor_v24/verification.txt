@@ -1,0 +1,1287 @@
+V2.4 private build · Godot 4.8 · automated tests only
+
+=== fresh · exit 0 · 0 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+[  72% ] [90m[1m_update_scan_actions[22m | visitor.glb[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | visitor_v2.glb[39m[0m
+[  95% ] [90m[1mreimport[22m | visitor_v2.glb[39m[0m
+[  96% ] [90m[1mreimport[22m | visitor.glb[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+
+=== parse · exit 0 · 0 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== headless · exit 0 · 0 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== launch · exit 0 · 0 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+=== workspace · exit 0 · 0 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+=== binding · exit 0 · 6 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS res://scenes/levels/northline.tscn entry 1 visual res://assets/models/visitor_v2.glb aisle -3.07000017166138
+PASS res://scenes/levels/northline.tscn entry 2 visual res://assets/models/visitor_v2.glb aisle -3.07000017166138
+PASS res://scenes/levels/visitor_v2_review.tscn entry 1 visual res://assets/models/visitor_v2.glb aisle -3.07000017166138
+PASS res://scenes/levels/visitor_v2_review.tscn entry 2 visual res://assets/models/visitor_v2.glb aisle -3.07000017166138
+PASS res://scenes/levels/gas_station.tscn entry 1 visual res://assets/models/visitor.glb aisle -2.91000008583069
+PASS res://scenes/levels/gas_station.tscn entry 2 visual res://assets/models/visitor.glb aisle -2.91000008583069
+DONE errors=0
+
+=== measure · exit 0 · 71 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS V2 production station
+PASS dormant on fresh shift
+PASS reset input, cue and story
+(1280, 720) Intel(R) Iris(R) Xe Graphics WASAPI
+PASS skinned canopy placement
+PASS imported skeleton
+PASS Idle duration
+PASS Turn duration
+PASS Walk duration
+PASS HeadSnap duration
+PASS Twitch duration
+PASS Observation duration
+PASS Idle
+PASS Turn
+PASS Walk
+PASS route (4.83, 0.0, -3.85)
+PASS route (2.23, 0.0, -3.85)
+PASS route (2.23, 0.0, 0.0)
+PASS route (2.23, 0.0, 2.5)
+PASS route (-1.52, 0.0, 2.5)
+PASS route (-1.52, 0.0, 3.63)
+PASS through glazing
+PASS still in rain
+Long frame ms=36.912 beat=OUTSIDE seconds=7.74999999999998 position=(-1.519828, 0.000264, 3.617608)
+PASS journal pauses sight
+PASS window reached without breaking gaze
+PASS spatial cue at aisle
+PASS left view
+PASS empty on return
+PASS route (-2.15, 0.0, 3.63)
+PASS aisle sight
+PASS turn leads
+PASS walk behind Grocery
+PASS door staged out of sight
+Horror bus peak dB -34.6821250915527
+PASS bearing mixed
+PASS route (-2.15, 0.0, 0.12)
+PASS route (-2.15, 0.0, -2.51)
+Long frame ms=33.524 beat=DOOR seconds=3.14999999999999 position=(-2.150829, 0.000264, -2.479302)
+PASS flashlight close
+PASS local dip
+PASS lights restored, independent beam and stopped skin
+PASS route (-3.3, 0.0, -3.66)
+PASS destination after close sight
+Long frame ms=37.422 beat=DONE seconds=0.78333333333333 position=(-3.28849, 0.000264, -3.648172)
+PASS journal after end
+PASS one-shot ended
+PASS no repeats
+Segment OUTSIDE n=603 fps=60.0579723771174 p95=17.043 max=18.523
+Segment journal n=20 fps=60.0560923902925 p95=36.912 max=36.912
+Segment AISLE n=133 fps=60.0394002921616 p95=18.075 max=19.352
+Segment Idle n=1 fps=60.7718018839259 p95=16.455 max=16.455
+Segment Turn n=74 fps=60.0200174869132 p95=16.996 max=17.1
+Segment Walk n=123 fps=60.0365783836103 p95=17.011 max=17.546
+Segment  n=1 fps=60.2010715790741 p95=16.611 max=16.611
+Segment DOOR n=188 fps=60.0312737390958 p95=17.035 max=18.137
+Segment beam n=107 fps=60.0491392769635 p95=16.986 max=33.524
+Segment hidden n=259 fps=60.042808899967 p95=17.062 max=37.422
+Route frames=1509 seconds=25.130436 fps=60.046709893931 p95=17.078 p99=18.075 max=37.422 CPU=1.24699997901917 GPU=11.0120000839233
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS V2 production station
+PASS dormant on fresh shift
+PASS reset input, cue and story
+PASS missed window
+PASS missed all, free exit
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS V2 production station
+PASS dormant on fresh shift
+PASS reset input, cue and story
+PASS restart during turn
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS no stale callbacks
+DONE errors=0
+
+=== shots · exit 0 · 80 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS V2 production station
+PASS dormant on fresh shift
+PASS reset input, cue and story
+(1280, 720) Intel(R) Iris(R) Xe Graphics WASAPI
+PASS skinned canopy placement
+PASS imported skeleton
+PASS Idle duration
+PASS Turn duration
+PASS Walk duration
+PASS HeadSnap duration
+PASS Twitch duration
+PASS Observation duration
+PASS Idle
+PASS Turn
+PASS Walk
+PASS route (4.83, 0.0, -3.85)
+PASS route (2.23, 0.0, -3.85)
+PASS route (2.23, 0.0, 0.0)
+PASS route (2.23, 0.0, 2.5)
+PASS route (-1.52, 0.0, 2.5)
+PASS route (-1.52, 0.0, 3.63)
+PASS through glazing
+PASS still in rain
+PASS outside
+PASS journal pauses sight
+PASS window reached without breaking gaze
+PASS spatial cue at aisle
+PASS left view
+PASS gone
+PASS empty on return
+PASS route (-2.15, 0.0, 3.63)
+PASS aisle sight
+PASS aisle
+PASS turn leads
+PASS turn
+PASS walk behind Grocery
+PASS walk
+PASS door staged out of sight
+Horror bus peak dB -34.6821212768555
+PASS bearing mixed
+PASS route (-2.15, 0.0, 0.12)
+PASS route (-2.15, 0.0, -2.51)
+PASS close
+PASS flashlight close
+PASS beam
+PASS local dip
+PASS dip
+PASS lights restored, independent beam and stopped skin
+PASS empty
+PASS route (-3.3, 0.0, -3.66)
+PASS destination after close sight
+PASS journal after end
+PASS one-shot ended
+PASS no repeats
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS V2 production station
+PASS dormant on fresh shift
+PASS reset input, cue and story
+PASS missed window
+PASS missed all, free exit
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS V2 production station
+PASS dormant on fresh shift
+PASS reset input, cue and story
+PASS restart during turn
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS no stale callbacks
+DONE errors=0
+
+=== fit · exit 0 · 15 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS V2 production station
+PASS dormant on fresh shift
+PASS reset input, cue and story
+PASS 17800 triangles
+PASS PBR maps
+PASS shadow policy
+Station static boxes 114
+Canopy broad A-pose envelope []
+Canopy vertex contacts {  }
+PASS Canopy pose clearance
+Doorway broad A-pose envelope ["Shell", "Shell", "Header", "Stops", "LeftJamb", "Hinge"]
+Doorway vertex contacts {  }
+PASS Doorway pose clearance
+Aisle broad A-pose envelope []
+Aisle vertex contacts {  }
+PASS Aisle pose clearance
+Width 1.28486108779907 sphere 1.13053643703461 floor min/max -0.00140706531238 0.00140704994556
+PASS frustum and floor
+DONE errors=0
+
+=== v1 · exit 0 · 60 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor.glb
+PASS dormant on fresh shift
+PASS reset input, cue and story
+(64, 64)  Dummy
+PASS skinned canopy placement
+PASS imported skeleton
+PASS Idle
+PASS Turn
+PASS Walk
+PASS route (4.83, 0.0, -3.85)
+PASS route (2.23, 0.0, -3.85)
+PASS route (2.23, 0.0, 0.0)
+PASS route (2.23, 0.0, 2.5)
+PASS route (-1.52, 0.0, 2.5)
+PASS route (-1.52, 0.0, 3.63)
+PASS through glazing
+PASS still in rain
+PASS journal pauses sight
+PASS window reached without breaking gaze
+PASS spatial cue at aisle
+PASS left view
+PASS empty on return
+PASS route (-2.15, 0.0, 3.63)
+PASS aisle sight
+PASS turn leads
+PASS walk behind Grocery
+PASS door staged out of sight
+Horror bus peak dB -51.9491577148438
+PASS route (-2.15, 0.0, 0.12)
+PASS route (-2.15, 0.0, -2.51)
+PASS flashlight close
+PASS local dip
+PASS lights restored, independent beam and stopped skin
+PASS route (-3.3, 0.0, -3.66)
+PASS destination after close sight
+PASS journal after end
+PASS no repeats
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor.glb
+PASS dormant on fresh shift
+PASS reset input, cue and story
+PASS missed window
+PASS missed all, free exit
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor.glb
+PASS dormant on fresh shift
+PASS reset input, cue and story
+PASS restart during turn
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS no stale callbacks
+DONE errors=0
+
+=== v2 · exit 0 · 66 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS dormant on fresh shift
+PASS reset input, cue and story
+(64, 64)  Dummy
+PASS skinned canopy placement
+PASS imported skeleton
+PASS Idle duration
+PASS Turn duration
+PASS Walk duration
+PASS HeadSnap duration
+PASS Twitch duration
+PASS Observation duration
+PASS Idle
+PASS Turn
+PASS Walk
+PASS route (4.83, 0.0, -3.85)
+PASS route (2.23, 0.0, -3.85)
+PASS route (2.23, 0.0, 0.0)
+PASS route (2.23, 0.0, 2.5)
+PASS route (-1.52, 0.0, 2.5)
+PASS route (-1.52, 0.0, 3.63)
+PASS through glazing
+PASS still in rain
+PASS journal pauses sight
+PASS window reached without breaking gaze
+PASS spatial cue at aisle
+PASS left view
+PASS empty on return
+PASS route (-2.15, 0.0, 3.63)
+PASS aisle sight
+PASS turn leads
+PASS walk behind Grocery
+PASS door staged out of sight
+Horror bus peak dB -48.3786964416504
+PASS route (-2.15, 0.0, 0.12)
+PASS route (-2.15, 0.0, -2.51)
+PASS flashlight close
+PASS local dip
+PASS lights restored, independent beam and stopped skin
+PASS route (-3.3, 0.0, -3.66)
+PASS destination after close sight
+PASS journal after end
+PASS no repeats
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS dormant on fresh shift
+PASS reset input, cue and story
+PASS missed window
+PASS missed all, free exit
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS station circuits retained
+PASS loaded visual res://assets/models/visitor_v2.glb
+PASS dormant on fresh shift
+PASS reset input, cue and story
+PASS restart during turn
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS no stale callbacks
+DONE errors=0
+
+=== station · exit 0 · 167 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS projected shadow light
+PASS outdoor rain
+PASS shelter exclusion
+PASS shelter exclusion
+PASS shelter exclusion
+PASS shelter exclusion
+visible drops 6646
+PASS zero rain
+PASS rain off
+PASS rain restored
+PASS Asphalt001 reused
+PASS optional effects off
+PASS optional effects on
+PASS circuit main_shop
+PASS main_shop fixtures and power false
+PASS main_shop fixtures and power true
+PASS circuit checkout
+PASS checkout fixtures and power false
+PASS checkout fixtures and power true
+PASS circuit storage
+PASS storage fixtures and power false
+PASS storage fixtures and power true
+PASS circuit utility
+PASS utility fixtures and power false
+PASS utility fixtures and power true
+PASS circuit canopy
+PASS canopy fixtures and power false
+PASS canopy fixtures and power true
+PASS circuit signage
+PASS signage fixtures and power false
+PASS signage fixtures and power true
+PASS checkout spawn
+PASS camera, flashlight and reticle
+PASS cartons
+PASS Shop/Shell/Tiles normal and scale
+PASS res://assets/textures/floor_tiles_08/floor_tiles_08_diff_2k.jpg
+PASS res://assets/textures/floor_tiles_08/floor_tiles_08_nor_gl_2k.jpg
+PASS res://assets/textures/floor_tiles_08/floor_tiles_08_rough_2k.jpg
+PASS Storage/Floor normal and scale
+PASS res://assets/textures/Concrete010/Concrete010_2K-JPG_Color.jpg
+PASS res://assets/textures/Concrete010/Concrete010_2K-JPG_NormalGL.jpg
+PASS res://assets/textures/Concrete010/Concrete010_2K-JPG_Roughness.jpg
+PASS Utility/Floor normal and scale
+PASS res://assets/textures/Concrete010/Concrete010_2K-JPG_Color.jpg
+PASS res://assets/textures/Concrete010/Concrete010_2K-JPG_NormalGL.jpg
+PASS res://assets/textures/Concrete010/Concrete010_2K-JPG_Roughness.jpg
+PASS Forecourt/Paving/Asphalt normal and scale
+PASS res://assets/textures/Asphalt001/Asphalt001_2K-JPG_Color.jpg
+PASS res://assets/textures/Asphalt001/Asphalt001_2K-JPG_NormalGL.jpg
+PASS res://assets/textures/Asphalt001/Asphalt001_2K-JPG_Roughness.jpg
+PASS carton PBR
+PASS carton floor contact
+PASS station is F5
+PASS retail runs
+PASS Bay11 stocked
+PASS Bay12 stocked
+PASS Bay13 stocked
+PASS Bay21 stocked
+PASS Bay22 stocked
+PASS Bay23 stocked
+PASS Bay31 stocked
+PASS Bay32 stocked
+1017 products in 29 batches, 308056 full-detail triangles
+PASS Retail/Cooler material door_1_frame
+PASS Retail/Cooler material door_1_glass
+PASS Retail/Cooler material door_2_frame
+PASS Retail/Cooler material door_2_glass
+PASS Retail/Cooler material door_3_frame
+PASS Retail/Cooler material door_3_glass
+PASS Retail/Cooler material door_4_frame
+PASS Retail/Cooler material door_4_glass
+PASS Retail/Cooler material door_5_frame
+PASS Retail/Cooler material door_5_glass
+PASS Retail/Cooler material fridge_cabinet
+PASS Retail/Cooler material fridge_led_strips
+PASS Retail/Cooler material fridge_stock
+PASS Retail/Cooler aligned bounds
+PASS Retail/Cooler base contact
+PASS Retail/Bay11 material Gondola
+PASS Retail/Bay11 aligned bounds
+PASS Retail/Bay11 base contact
+PASS Workstation/Register material CashRegister_01_body
+PASS Workstation/Register material CashRegister_011_drawer
+PASS Workstation/Register aligned bounds
+PASS Workstation/Register base contact
+PASS Workstation/Telephone material Mesh
+PASS Workstation/Telephone aligned bounds
+PASS Workstation/Telephone base contact
+PASS Dispensers/EastPump material Mesh
+PASS Dispensers/EastPump aligned bounds
+PASS Dispensers/EastPump base contact
+PASS Dispensers/WestPump material Mesh
+PASS Dispensers/WestPump aligned bounds
+PASS Dispensers/WestPump base contact
+PASS route (4.83, 0.0, -3.85)
+PASS route (0.0, 0.0, -3.85)
+PASS route (0.0, 0.0, 0.0)
+PASS route (-4.31, 0.0, 2.38)
+PASS sprint aisle -4.31
+PASS route (-2.15, 0.0, 2.38)
+PASS sprint aisle -2.15
+PASS route (0.0, 0.0, 2.38)
+PASS sprint aisle 0.0
+PASS route (2.24, 0.0, 2.38)
+PASS sprint aisle 2.24
+PASS UtilityDoor targeted HUD
+PASS UtilityDoor closed collision
+PASS UtilityDoor clearance guard at direct contact
+PASS UtilityDoor full opening
+PASS route (3.3, 0.0, -6.4)
+PASS UtilityDoor close prompt
+PASS UtilityDoor pauses
+PASS UtilityDoor resumes after retreat
+PASS UtilityDoor opens from opposite side at normal range
+PASS route (3.3, 0.0, -3.83)
+PASS StorageDoor targeted HUD
+PASS StorageDoor closed collision
+PASS StorageDoor clearance guard at direct contact
+PASS StorageDoor full opening
+PASS route (-3.3, 0.0, -6.4)
+PASS StorageDoor close prompt
+PASS StorageDoor pauses
+PASS StorageDoor resumes after retreat
+PASS StorageDoor opens from opposite side at normal range
+PASS route (-3.3, 0.0, -3.83)
+PASS Entrance targeted HUD
+PASS Entrance closed collision
+PASS Entrance clearance guard at direct contact
+PASS Entrance full opening
+PASS route (0.0, 0.0, 6.4)
+PASS Entrance close prompt
+PASS Entrance pauses
+PASS Entrance resumes after retreat
+PASS Entrance opens from opposite side at normal range
+PASS route (-0.0, 0.0, 3.83)
+PASS Storage wall blocks targeting
+PASS Storage switch prompt
+PASS Storage circuit off
+PASS independent circuits
+PASS Storage flashlight
+PASS restored
+PASS Utility wall blocks targeting
+PASS Utility switch prompt
+PASS Utility circuit off
+PASS independent circuits
+PASS Utility flashlight
+PASS restored
+PASS first hit Shop/Checkout
+PASS first hit Shop/Shell
+PASS first hit Shop/Shell
+PASS first hit Storefront
+PASS first hit Storage/LowerCarton
+PASS first hit Storage/Rack4
+PASS first hit Utility/Cabinet
+PASS first hit Forecourt/Canopy
+PASS first hit Retail/Cooler
+PASS first hit Retail/Bay22
+PASS first hit Workstation/Telephone
+PASS first hit Workstation/Register
+PASS first hit Dispensers/EastPump
+PASS first hit Dispensers/ServiceTag
+PASS first hit Dispensers/WestPump
+PASS limit (-8.529053, 0.0, 12.0)
+PASS limit (-7.6, 0.0, 5.020557)
+PASS limit (8.529053, 0.0, 12.0)
+PASS limit (7.6, 0.0, 5.020557)
+PASS limit (-0.0, 0.0, 19.37906)
+DONE errors=0
+
+=== shift · exit 0 · 128 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS  hit Telephone:<StaticBody3D#81872817016>
+PASS early phone
+PASS Read checklist hit Paper:<StaticBody3D#82040589186>
+PASS modal blocks walk, torch and reticle
+PASS close and restore
+PASS Read checklist hit Paper:<StaticBody3D#82040589186>
+PASS reread and Tab
+PASS route (4.83, 0.0, -3.85)
+Stopped at (4.83, 0.000264, -3.841109) error m=0.0088945440948 grounded=true
+PASS route (0.0, 0.0, -3.85)
+Stopped at (0.025561, 0.000264, -3.849947) error m=0.02556231059134 grounded=true
+PASS route (-3.3, 0.0, -3.85)
+Stopped at (-3.285548, 0.000264, -3.848813) error m=0.01450279634446 grounded=true
+PASS Open door hit Hinge:<AnimatableBody3D#71001180400>
+PASS route (-3.3, 0.0, -6.9)
+Stopped at (-3.299904, 0.000264, -6.879888) error m=0.02011447586119 grounded=true
+PASS  hit StockCarton:<StaticBody3D#75598137858>
+PASS Take milk box hit UpperCarton:<StaticBody3D#75531028990>
+PASS single box
+PASS route (-3.3, 0.0, -3.85)
+Stopped at (-3.299997, 0.000264, -3.848784) error m=0.00124424300157 grounded=true
+PASS route (2.23, 0.0, -3.85)
+Stopped at (2.204444, 0.000264, -3.849993) error m=0.02555721253157 grounded=true
+PASS route (2.23, 0.0, -0.36)
+Stopped at (2.230052, 0.000264, -0.352308) error m=0.00769667699933 grounded=true
+PASS Restock milk hit Bay32:<StaticBody3D#81386277723>
+PASS milk restored once
+PASS route (2.23, 0.0, -3.85)
+Stopped at (2.229998, 0.000264, -3.850083) error m=0.00027677323669 grounded=true
+PASS route (-3.3, 0.0, -3.85)
+Stopped at (-3.274443, 0.000264, -3.849999) error m=0.02555816434324 grounded=true
+PASS route (-3.3, 0.0, -6.9)
+Stopped at (-3.29984, 0.000264, -6.881009) error m=0.01899397931993 grounded=true
+PASS Check delivery hit StockCarton:<StaticBody3D#75598137858>
+PASS back delivery slip
+PASS distinct cartons required
+PASS route (-2.42, 0.0, -6.9)
+Stopped at (-2.415601, 0.000264, -6.900095) error m=0.00440846616402 grounded=true
+PASS Check delivery hit DeliveryCarton:<StaticBody3D#75665246726>
+PASS knock waits for inspection
+PASS storefront knock
+PASS route (-2.42, 0.0, -5.98)
+Stopped at (-2.419812, 0.000264, -6.01566) error m=0.03566173836589 grounded=true
+PASS Turn light off hit Switch:<StaticBody3D#74776054225>
+PASS route (-3.3, 0.0, -5.98)
+Stopped at (-3.303533, 0.000264, -5.979898) error m=0.00354418368079 grounded=true
+PASS route (-3.3, 0.0, -3.85)
+Stopped at (-3.300092, 0.000264, -3.882124) error m=0.03212573379278 grounded=true
+PASS route (0.0, 0.0, -3.85)
+Stopped at (-0.035802, 0.000264, -3.850352) error m=0.03580475971103 grounded=true
+PASS route (4.83, 0.0, -3.85)
+Stopped at (4.815305, 0.000264, -3.849459) error m=0.0147070037201 grounded=true
+PASS route (4.83, 0.0, -1.65)
+Stopped at (4.829947, 0.000264, -1.658396) error m=0.00840022042394 grounded=true
+PASS Record deliveries hit Register:<StaticBody3D#81788930931>
+PASS till and discoveries
+PASS ring at checkout
+PASS ring repeats
+PASS Answer phone hit Telephone:<StaticBody3D#81872817016>
+PASS answer once
+PASS call gate
+PASS pause 0
+PASS line 0
+PASS pause 1
+PASS line 1
+PASS pause 2
+PASS line 2
+PASS pause 3
+PASS line 3
+PASS recall during final line
+PASS no stale call objective
+PASS silence before trip
+PASS warning recorded after call
+PASS blackout Tab
+PASS blackout and rain
+PASS WestBackDiffuser dark
+PASS WestBack off
+PASS WestFrontDiffuser dark
+PASS WestFront off
+PASS EastFrontDiffuser dark
+PASS EastFront off
+PASS WestFill off
+PASS EastFill off
+PASS CoolerSpill off
+PASS RearBounce off
+PASS ExitSign dark
+PASS fridge_led_strips dark
+PASS EastBackDiffuser dark
+PASS EastBack off
+PASS TillBounce off
+PASS LeftPanel1 dark
+PASS LeftPanel3 dark
+PASS LeftDownlight off
+PASS LeftRearDownlight off
+PASS RightPanel1 dark
+PASS RightPanel3 dark
+PASS RightDownlight off
+PASS RightRearDownlight off
+PASS SoffitBounce off
+PASS Fascia dark
+PASS FasciaTrim dark
+PASS Blade1 dark
+PASS Strip1 dark
+PASS Porch1 off
+PASS Blade3 dark
+PASS Strip3 dark
+PASS Porch3 off
+PASS Valance dark
+PASS Edge dark
+PASS LeftFlag dark
+PASS RightFlag dark
+PASS reflections
+PASS torch available
+PASS route (4.83, 0.0, -3.85)
+Stopped at (4.829994, 0.000264, -3.849505) error m=0.00056073284941 grounded=true
+PASS route (3.3, 0.0, -3.85)
+Stopped at (3.292217, 0.000264, -3.850001) error m=0.00778717035428 grounded=true
+PASS Open door hit Hinge:<AnimatableBody3D#71689046297>
+PASS route (3.3, 0.0, -6.1)
+Stopped at (3.299957, 0.000264, -6.087751) error m=0.01225143391639 grounded=true
+PASS No power hit Switch:<StaticBody3D#77779176068>
+PASS no switch bypass
+PASS route (3.3, 0.0, -7.54)
+Stopped at (3.299905, 0.000264, -7.532195) error m=0.00781038915738 grounded=true
+PASS Open cabinet hit Cabinet:<StaticBody3D#78064388757>
+PASS ignore E during swing
+PASS hinged mesh
+PASS Reset main breaker hit Cabinet:<StaticBody3D#78064388757>
+PASS restore previous states
+PASS footsteps once
+PASS footsteps recorded
+PASS discovery begins
+PASS Read memo hit KeyNote:<StaticBody3D#78534150833>
+PASS memo discovered
+PASS memo updates Tab
+PASS route (3.3, 0.0, -3.85)
+Stopped at (3.299998, 0.000264, -3.847756) error m=0.00225898553617 grounded=true
+PASS route (-3.3, 0.0, -3.85)
+Stopped at (-3.277774, 0.000264, -3.850007) error m=0.02222742326558 grounded=true
+PASS route (-3.3, 0.0, -6.5)
+Stopped at (-3.300071, 0.000264, -6.507694) error m=0.00769909378141 grounded=true
+PASS route (-2.18, 0.0, -7.2)
+Stopped at (-2.19074, 0.000264, -7.193963) error m=0.01232361420989 grounded=true
+PASS Pick up key hit SpareKey:<StaticBody3D#75782687245>
+PASS key collected once
+PASS toast gives way to locker
+PASS journal after pickup
+PASS maintenance handoff
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS restart
+DONE errors=0
+
+=== journal · exit 0 · 182 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+(1280, 720)
+PASS opening recall
+PASS expired
+PASS echo ignored
+PASS repeated Tab replaces fade
+PASS focus loss
+PASS wait for recapture
+PASS recaptured Tab
+PASS journal open
+PASS no gameplay leak
+PASS mouse tab 1
+PASS empty section
+PASS mouse tab 2
+PASS empty section
+PASS mouse tab 3
+PASS empty section
+PASS content clear empty[P: (433.0, 224.0), S: (755.0, 73.0)]
+PASS bounds Page
+PASS bounds Desk
+PASS bounds Brand
+PASS bounds Title
+PASS bounds Chapter
+PASS bounds Rule
+PASS bounds Tabs
+PASS bounds @Button@71
+PASS bounds @Button@72
+PASS bounds @Button@73
+PASS bounds @Button@74
+PASS bounds Grain
+PASS bounds Content
+PASS bounds @Label@85
+PASS bounds @Label@86
+PASS bounds Footer
+PASS bounds Close
+PASS keyboard navigation
+PASS J restore
+PASS unfocused close
+PASS recapture after journal
+PASS no stacked modals
+PASS after checklist
+PASS transition gate
+PASS memo opens
+PASS content clear objectives[P: (433.0, 224.0), S: (755.0, 322.0)]
+PASS bounds Page
+PASS bounds Desk
+PASS bounds Brand
+PASS bounds Title
+PASS bounds Chapter
+PASS bounds Rule
+PASS bounds Tabs
+PASS bounds @Button@71
+PASS bounds @Button@72
+PASS bounds @Button@73
+PASS bounds @Button@74
+PASS bounds Grain
+PASS bounds Content
+PASS bounds @Label@95
+PASS bounds @Label@96
+PASS bounds @Label@97
+PASS bounds @Control@98
+PASS bounds @Label@99
+PASS bounds @GridContainer@100
+PASS bounds @Label@101
+PASS bounds @Label@102
+PASS bounds @Label@103
+PASS bounds @Label@104
+PASS bounds @Label@105
+PASS bounds @Label@106
+PASS bounds @Label@107
+PASS bounds @Label@108
+PASS bounds @Label@109
+PASS bounds Footer
+PASS bounds Close
+PASS mouse tab 2
+PASS content clear documents[P: (433.0, 224.0), S: (755.0, 279.0)]
+PASS bounds Page
+PASS bounds Desk
+PASS bounds Brand
+PASS bounds Title
+PASS bounds Chapter
+PASS bounds Rule
+PASS bounds Tabs
+PASS bounds @Button@71
+PASS bounds @Button@72
+PASS bounds @Button@73
+PASS bounds @Button@74
+PASS bounds Grain
+PASS bounds Content
+PASS bounds @Label@110
+PASS bounds @Button@111
+PASS bounds @Button@112
+PASS bounds @Button@113
+PASS bounds @Button@114
+PASS bounds Footer
+PASS bounds Close
+PASS review 0
+PASS live marks
+PASS review returns to document
+PASS review 1
+PASS review returns to document
+PASS review 2
+PASS review returns to document
+PASS review 3
+PASS review returns to document
+PASS mouse tab 3
+PASS content clear clues[P: (433.0, 224.0), S: (755.0, 333.0)]
+PASS bounds Page
+PASS bounds Desk
+PASS bounds Brand
+PASS bounds Title
+PASS bounds Chapter
+PASS bounds Rule
+PASS bounds Tabs
+PASS bounds @Button@71
+PASS bounds @Button@72
+PASS bounds @Button@73
+PASS bounds @Button@74
+PASS bounds Grain
+PASS bounds Content
+PASS bounds @Label@115
+PASS bounds @Label@116
+PASS bounds @Control@117
+PASS bounds @Label@118
+PASS bounds @Label@119
+PASS bounds @Control@120
+PASS bounds @Label@121
+PASS bounds @Label@122
+PASS bounds @Control@123
+PASS bounds @Label@124
+PASS bounds @Label@125
+PASS bounds @Control@126
+PASS bounds Footer
+PASS bounds Close
+PASS mouse close
+PASS out of range
+PASS intervening solid
+PASS visible full-size key
+PASS rests on rack 0.0001300573349
+PASS focus gate on key
+PASS first hit key
+PASS stale target
+PASS modal blocks key
+PASS pickup notice
+PASS single pickup
+PASS duplicate and empty ID
+PASS mouse tab 1
+PASS content clear items[P: (433.0, 224.0), S: (755.0, 350.0)]
+PASS bounds Page
+PASS bounds Desk
+PASS bounds Brand
+PASS bounds Title
+PASS bounds Chapter
+PASS bounds Rule
+PASS bounds Tabs
+PASS bounds @Button@71
+PASS bounds @Button@72
+PASS bounds @Button@73
+PASS bounds @Button@74
+PASS bounds Grain
+PASS bounds Content
+PASS bounds @ScrollContainer@162
+PASS bounds @VBoxContainer@163
+PASS bounds @HBoxContainer@164
+PASS bounds @TextureRect@165
+PASS bounds @VBoxContainer@166
+PASS bounds @Label@167
+PASS bounds @Label@168
+PASS bounds @Label@169
+PASS bounds Footer
+PASS bounds Close
+PASS one visible preview with owned texture
+PASS removal and signals
+PASS mouse tab 1
+PASS scrollable unbounded inventory
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS new shift
+PASS early pickup preserves routine
+PASS no memo prerequisite or second key
+DONE errors=0
+
+=== puzzle · exit 0 · 78 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+(1280, 720) Device Intel(R) Iris(R) Xe Graphics
+PASS no stacked modals
+PASS after checklist
+PASS transition gate
+PASS memo opens
+PASS journal fit objectives
+PASS mouse tab 2
+PASS journal fit documents
+PASS review 0
+PASS live marks
+PASS review returns to document
+PASS review 1
+PASS review returns to document
+PASS review 2
+PASS review returns to document
+PASS review 3
+PASS review returns to document
+PASS mouse tab 3
+PASS journal fit clues
+PASS mouse close
+PASS locked leaf blocks note
+PASS missing key
+PASS key handoff and recall
+PASS wrong item
+PASS spare retained, clear swing and note hit
+PASS maintenance discovered
+PASS no tag spoiler
+PASS two clues once
+PASS mouse tab 3
+PASS journal fit evidence
+PASS lid blocks tool
+PASS dial opens
+PASS modal gates
+PASS progressive hints
+PASS cancel restores capture
+PASS wrap selection and digit
+PASS wrong attempt
+PASS mouse wheel button
+PASS lock fits canvas
+PASS 027 mouse confirm and restore
+PASS lid and pickup collision
+PASS one screwdriver
+PASS contextual use
+PASS reusable tool and reveal before reading
+PASS exact letter once
+PASS forecourt handoff after reading
+PASS window after maintenance
+PASS preview endpoint after returning
+PASS all completed tasks at preview
+PASS journal fit complete
+PASS mouse tab 1
+PASS journal fit items
+PASS both items fit without scrolling
+PASS mouse tab 2
+PASS journal fit papers
+PASS review hidden letter
+PASS return to letter entry
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS full reset
+PASS lid blocks tool
+PASS dial opens
+PASS unfocused mouse cancel
+PASS early solution without discoveries
+PASS early box and code in completed list before first pickup
+PASS lid and pickup collision
+PASS one screwdriver
+PASS contextual use
+PASS reusable tool and reveal before reading
+PASS exact letter once
+PASS early letter preserves checklist
+PASS player blocks moving door
+PASS door resumes
+PASS early progress reconciled after story
+PASS opt-in consumption
+DONE errors=0
+
+=== audio · exit 0 · 84 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS Master
+PASS Ambience
+PASS Environment
+PASS Footsteps
+PASS Interactions
+PASS Horror
+PASS Voice
+PASS Music
+PASS UI
+PASS Master protection
+PASS muffled at checkout
+PASS silent cues and torch
+PASS Interior looping
+PASS Exterior looping
+PASS Wind looping
+PASS Roof looping
+PASS Shop looping
+PASS Checkout looping
+PASS Cooler looping
+PASS Storage looping
+PASS Cabinet looping
+PASS stationary
+PASS torch on
+PASS walk cadence
+PASS tile
+PASS unlatch
+PASS door crossfade
+PASS wet exterior
+PASS torch off
+PASS sprint cadence
+PASS back inside
+PASS wind survives loop
+PASS recorded stereo mix
+Route [&"tile", &"tile", &"tile", &"tile", &"tile", &"tile", &"wet", &"wet", &"wet", &"wet", &"wet", &"wet", &"wet", &"wet", &"wet", &"wet", &"wet", &"tile", &"tile"] frames [136, 169, 202, 236, 271, 369, 402, 435, 469, 502, 535, 569, 667, 691, 715, 739, 763, 787, 812]
+PASS no impact while obstructed
+PASS closed impact
+PASS locked
+PASS no blocked steps
+PASS no airborne steps
+PASS Storage switch and hum off
+PASS Storage restored
+PASS Storage concrete
+PASS Utility switch and hum off
+PASS Utility restored
+PASS Utility concrete
+PASS Shop power cutoff
+PASS Checkout power cutoff
+PASS Storage power cutoff
+PASS Cooler power cutoff
+PASS Cabinet power cutoff
+PASS rain independent
+PASS particle budget independent
+PASS dry
+PASS weather restored and thunder
+PASS mute and fade
+PASS Shop position
+PASS Checkout position
+PASS Cabinet position
+PASS Cooler position
+PASS Storage position
+PASS over canopy lane
+PASS ring single voice
+PASS positioned cue
+PASS stopped
+PASS knocks single voice
+PASS positioned cue
+PASS stopped
+PASS strides single voice
+PASS positioned cue
+PASS stopped
+PASS bearing single voice
+PASS positioned cue
+PASS stopped
+Peak dB { &"Master": -10.7981863021851, &"Ambience": -15.4992361068726, &"Environment": -36.0105133056641, &"Footsteps": -12.8549633026123, &"Interactions": -14.2627391815186, &"Horror": -16.9480304718018, &"Voice": -200.0, &"Music": -200.0, &"UI": -200.0 }
+PASS Ambience signal
+PASS Environment signal
+PASS Footsteps signal
+PASS Interactions signal
+PASS Horror signal
+PASS mixed headroom
+PASS old mix released
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS fresh station starts independently
+DONE errors=0
+
+=== ui960x540 · exit 0 · 57 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PASS simulate OS mouse mode
+PASS simulate focus
+(960, 540)
+PASS native output
+PASS body font
+PASS heading font
+PASS opening
+PASS bright
+PASS recall
+PASS current
+PASS note gate
+PASS gate restored
+PASS completed
+PASS completion
+PASS recalled
+PASS no stale completion
+PASS task 0
+PASS task 1
+PASS task 2
+PASS task 3
+PASS new
+PASS task 4
+PASS task 5
+PASS task 6
+PASS task 7
+PASS task 8
+PASS task 9
+PASS task 10
+PASS task 11
+PASS task 12
+PASS task 13
+PASS task 14
+PASS task 15
+PASS task 16
+PASS task 17
+PASS task 18
+PASS task 19
+PASS task 20
+PASS task 21
+PASS reopened checklist marks
+PASS caption safe
+PASS caption safe
+PASS caption safe
+PASS phone
+PASS caption safe
+PASS caption safe
+PASS window_call
+PASS caption safe
+PASS bright_call
+PASS locked state hides key
+PASS caption safe
+PASS locked
+PASS outage status
+PASS valid prompt
+PASS dark
+PASS caption safe
+PASS dark_call
+PASS notice dismissed
+Glyphs checked 196
+DONE errors=0
+
+=== ui1280x720 · exit 0 · 57 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PASS simulate OS mouse mode
+PASS simulate focus
+(1280, 720)
+PASS native output
+PASS body font
+PASS heading font
+PASS opening
+PASS bright
+PASS recall
+PASS current
+PASS note gate
+PASS gate restored
+PASS completed
+PASS completion
+PASS recalled
+PASS no stale completion
+PASS task 0
+PASS task 1
+PASS task 2
+PASS task 3
+PASS new
+PASS task 4
+PASS task 5
+PASS task 6
+PASS task 7
+PASS task 8
+PASS task 9
+PASS task 10
+PASS task 11
+PASS task 12
+PASS task 13
+PASS task 14
+PASS task 15
+PASS task 16
+PASS task 17
+PASS task 18
+PASS task 19
+PASS task 20
+PASS task 21
+PASS reopened checklist marks
+PASS caption safe
+PASS caption safe
+PASS caption safe
+PASS phone
+PASS caption safe
+PASS caption safe
+PASS window_call
+PASS caption safe
+PASS bright_call
+PASS locked state hides key
+PASS caption safe
+PASS locked
+PASS outage status
+PASS valid prompt
+PASS dark
+PASS caption safe
+PASS dark_call
+PASS notice dismissed
+Glyphs checked 196
+DONE errors=0
+
+=== ui1920x1080 · exit 0 · 57 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PASS simulate OS mouse mode
+PASS simulate focus
+(1920, 1080)
+PASS native output
+PASS body font
+PASS heading font
+PASS opening
+PASS bright
+PASS recall
+PASS current
+PASS note gate
+PASS gate restored
+PASS completed
+PASS completion
+PASS recalled
+PASS no stale completion
+PASS task 0
+PASS task 1
+PASS task 2
+PASS task 3
+PASS new
+PASS task 4
+PASS task 5
+PASS task 6
+PASS task 7
+PASS task 8
+PASS task 9
+PASS task 10
+PASS task 11
+PASS task 12
+PASS task 13
+PASS task 14
+PASS task 15
+PASS task 16
+PASS task 17
+PASS task 18
+PASS task 19
+PASS task 20
+PASS task 21
+PASS reopened checklist marks
+PASS caption safe
+PASS caption safe
+PASS caption safe
+PASS phone
+PASS caption safe
+PASS caption safe
+PASS window_call
+PASS caption safe
+PASS bright_call
+PASS locked state hides key
+PASS caption safe
+PASS locked
+PASS outage status
+PASS valid prompt
+PASS dark
+PASS caption safe
+PASS dark_call
+PASS notice dismissed
+Glyphs checked 196
+DONE errors=0
+
+=== test_room · exit 0 · 0 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+=== asset_showcase · exit 0 · 0 checks ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics

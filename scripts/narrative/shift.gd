@@ -135,8 +135,15 @@ func _found(item: KeyItem) -> void:
 
 
 func progress_search(notify := true) -> void:
-	if step >= Step.FIND:
+	if step >= Step.FIND and step < Step.WINDOW:
 		_enter(search.next_step(), "", notify)
+
+
+func reach(destination: Text.Step) -> void:
+	if step == Step.WINDOW and destination == Step.WINDOW:
+		_enter(Step.RETURN)
+	elif step == Step.RETURN and destination == Step.RETURN:
+		_enter(Step.LIMIT)
 
 
 func _input(event: InputEvent) -> void:
@@ -236,7 +243,7 @@ func _close_note() -> void:
 			_enter(Step.LOG, tr("Both deliveries checked"))
 			_cue(&"knocks", Vector3(-2.6, 1.5, 4.65))
 	elif not _reading:
-		if step >= Step.FIND:
+		if step >= Step.FIND and step < Step.WINDOW:
 			progress_search()
 		else:
 			_show_task("", true)

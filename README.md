@@ -2,6 +2,40 @@
 
 A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station.
 
+## V2.4 · Private development build
+
+**Visitor V2 is the default.** The creator passed all 20 manual checks and approved the character, motion, encounters, integration and performance. Character production is closed. The current sightings are predictable and need more variation in future encounter design. First opening the Field Journal can still cause a short hitch.
+
+| Launch in Godot 4.8 | Scene | Visitor |
+| --- | --- | --- |
+| **F5** | [NORTHLINE](scenes/levels/northline.tscn) | Approved V2 |
+| **F6** with the review scene open | [V2 review](scenes/levels/visitor_v2_review.tscn) | Same V2 for visual checks |
+| **F6** with the base station open | [Gas station](scenes/levels/gas_station.tscn) | Original V1 fallback |
+
+From the project root run `& 'D:\Softwares\godot\Godot_v4.8-stable_win64_console.exe' --path .` in PowerShell for the default build. No scene argument or model flag is needed.
+
+[In-game views](docs/VISITOR_V2_CLOSURE.md#automated-verification) · [Production and verification](docs/VISITOR_V2_RUNTIME.md) · [Private checkpoint](docs/VISITOR_V2_CLOSURE.md). Keep the build private. Generated-output and reference redistribution rights remain unverified.
+
+## Playtest Task 013 · The Visitor
+
+Start **F5** in Godot 4.8 Stable, Mobile / Direct3D 12 at 1280 × 720. Focus the game, keep normal sound levels and leave the flashlight off for the first pass. Complete [maintenance](#playtest-task-012--maintenance) through the vent letter. Try the next two objectives without checking the images first. Press **Tab** if you lose the thread.
+
+<details>
+<summary>Creator route and acceptance checks · spoilers</summary>
+
+1. During the earlier pump tag trip and the blackout, check for an empty station. The figure should first be possible after closing the hidden letter and completing the earlier shift jobs.
+2. Leave the till via the rear passage. Follow the counter side of Dairy to the front. Turn toward **01 Pantry**, then stand about a metre back from the glass between Pantry and the entrance. Face out between the pumps. Look slightly toward pump **01**. Give the view a second. Check the lowered head and raised, uneven arms against the rain.
+3. Keep looking as the objective changes. The figure stays still. Turn a full quarter turn to face along the windows, then look back. Check that the space is empty. No forced camera movement or input lock should occur.
+4. Listen for a low mechanical swell behind you. Face down the gap between **01 Pantry** and **02 Grocery** from the window. Wait about five seconds. Check the hand heights, subtle idle, head-led turn, planted feet and slow exit behind Grocery. Watch above the shelf for a hard cut.
+5. Walk down that gap. At the back end of Pantry, stop and turn left toward **STOCKROOM**. Check the near figure just left of the frame. Stay there through a single smooth light dip. The room should recover with the figure gone. Repeat with **F** already on and check that the beam stays on.
+6. Approach the stockroom threshold. Check **End of preview**, free movement, the door, both rear switches, **Tab** and **J**. Review the letter, return to the front and walk back again. Nothing should replay or roll back.
+7. On another pass, open **J**, close it, release the pointer with **Esc**, switch focus and click back in. The scene should wait for gameplay input to resume. Stop with **F8** during a sighting and restart with **F5**. Expect a fresh checklist, restored lighting, no figure, no leftover cue and empty inventory.
+8. Try looking at the floor, walking to the window, waiting three seconds, then sprinting by a different aisle to the stockroom. The two locations alone must finish the preview. Check that the figure never obstructs movement or E.
+
+Report which sightings you noticed without guidance, any visible pop or clipping, tension out of 10, cue direction, physical input reliability and FPS or stalls. [V2 captures and checks](docs/VISITOR_V2_RUNTIME.md) · [Original V1 captures](reviews/task013/README.md).
+
+</details>
+
 ## Playtest Task 012 · Maintenance
 
 Open Godot 4.8 Stable, press **F5** at 1280 × 720 and focus the game. Use **E** within 2 m. Try the puzzle unaided first. **Tab** recalls the objective and **J** opens the Field Journal. The lock offers optional **H** hints. [Actual game frames and checks](reviews/task012/README.md) contain spoilers.
@@ -14,7 +48,7 @@ Open Godot 4.8 Stable, press **F5** at 1280 × 720 and focus the game. Use **E**
 3. Read the maintenance note inside. Leave through the shop entrance, walk between the pumps and inspect the yellow **SERVICE 02** plate on the left pump as you approach from the shop. Check both clues and the ordering note in **J**.
 4. Return to the red toolbox beside the locker. Open with **E**. Test **W**, **F**, **J**, mouse look and Alt+Tab. The game should ignore gameplay input while the dial is open. Try **H** repeatedly, **Esc** and mouse Back. Check capture, recapturing with left-click after focus loss if needed.
 5. Reopen. Use Left/Right to select and Up/Down to turn, or click the upper/lower wheel and try scrolling. Submit a wrong code with **Enter**. Retry with **027**, preserving the zero. Click **Unlock**. Check the lid swing and take the screwdriver with **E**. Repeated presses must give only one tool.
-6. Face the loose wall vent behind the till. Press **E** to use the screwdriver, then **E** on the exposed paper. Close with **Esc**. Check the preview notice, free movement, Tab, both items, completed objectives and paper review in **J**.
+6. Face the loose wall vent behind the till. Press **E** to use the screwdriver, then **E** on the exposed paper. Close with **Esc**. Check the forecourt objective, free movement, Tab, both items, completed objectives and paper review in **J**.
 7. **F8**, then **F5**. Check empty journal, closed locks, covered message and original shift. Try typing the correct digits before finding any clues, taking the tool early and finishing the shift. Check for invented entries, duplicated cues or stuck input.
 8. Report legibility at 960 × 540 and 1920 × 1080, hint use, discovery time, physical controls, tension, FPS and any repeated stalls.
 
@@ -71,7 +105,7 @@ Reload in Godot 4.8 Stable. Press **F5** at 1280 × 720 with sound. Time a first
 
 ## Playtest the rainy station · Task 008
 
-Press **F5** in Godot 4.8 Stable to run [gas_station.tscn](scenes/levels/gas_station.tscn). Open the [test room](scenes/levels/test_room.tscn) or [asset showcase](scenes/levels/asset_showcase.tscn) and press **F6** for development checks. See the [night review and comparison](reviews/task008/README.md).
+Press **F5** in Godot 4.8 Stable to run [northline.tscn](scenes/levels/northline.tscn). Open the [test room](scenes/levels/test_room.tscn) or [asset showcase](scenes/levels/asset_showcase.tscn) and press **F6** for development checks. See the [night review and comparison](reviews/task008/README.md).
 
 1. Check the register, phone, receipts, shift sheet and view of the pumps from checkout. Leave through the rear counter gap. Walk and Shift-sprint down all four passages, including beside the cooler. Inspect glass, stock, price cards and shelf contact. Watch the rain through the windows and check the warmer light over the till.
 2. Aim at each rear door from about 1 m away. Verify the name and **E** prompt. Push against the closed door, step back, open it and walk through. Try closing while in its path. Check **Something is blocking the door.** and step clear to resume.

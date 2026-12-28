@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/gas_station.tscn" id="Station"]
+[ext_resource type="Script" path="res://scripts/entities/visitor_candidate.gd" id="VisitorV2"]
+
+[node name="GasStation" instance=ExtResource("Station")]
+script = ExtResource("VisitorV2")

@@ -67,7 +67,7 @@ func next_step() -> Text.Step:
 	for task: Text.Step in [Step.FIND, Step.LOCKER, Step.CODE, Step.BOX, Step.TOOL, Step.MESSAGE]:
 		if not completed(task):
 			return task
-	return Step.LIMIT
+	return Step.WINDOW
 
 
 func completed(task: Text.Step) -> bool:

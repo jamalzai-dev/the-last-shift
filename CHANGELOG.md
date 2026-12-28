@@ -1,5 +1,36 @@
 # Changelog
 
+## Unreleased · V2.4 · Visitor production closed
+
+- Recorded 20/20 manual passes. Promoted Visitor V2 to the private F5 build, retained the original F6 fallback and separate V2 review scene, and made the automated route check the configured main scene and loaded model.
+- Retained the Field Journal prewarming change. First-open latency remains technical debt. The creator accepted the existing encounters and flagged their predictability and limited fear response for later design work.
+- Documented [regressions and the local private checkpoint](docs/VISITOR_V2_CLOSURE.md). No new scares, environment changes or Task 014 work.
+
+## Unreleased · R4 / V2.3 Phases B and C
+
+- Recorded Phase A candidate approval. Added the [rigged Visitor, six clips and private review scene](docs/VISITOR_V2_RUNTIME.md). Adjusted only the candidate aisle position for shelf clearance. F5 keeps the original Visitor.
+- Prepared Field Journal glyphs during loading. Added timing, clearance and comparison checks, first-person views and a silent animation preview. Creator playtesting and release rights remain pending.
+
+## Unreleased · R4 / V2.3 Phase A
+
+- Recorded acceptance of V2.2's technical foundation and the request for artistic correction. Added a [private corrected study](docs/VISITOR_V2_PRODUCTION.md), revised shoulder and neck binding, facial contours, wet hair, clothing, 2K maps and matched comparisons. Visual approval remains pending. The playable Visitor is unchanged.
+
+## Unreleased · R4 / V2.2
+
+- Recorded Game Director approval of V2.1. Added a private [Visitor V2 Blender study](docs/VISITOR_V2_PRODUCTION.md), matched deformation comparisons, 2K color, normal and ORM maps, temporary pose checks and review images. Creator review and targeted corrections remain pending. No changes to the in-game Visitor.
+
+## Unreleased · R4 / V2.1
+
+- Inspected the supplied Visitor V2 source in Blender and recorded [technical findings and 20 review images](docs/VISITOR_V2_ASSET_INSPECTION.md). Licensing remains unverified. The existing Visitor and encounters are unchanged.
+
+## Unreleased · Task 013
+
+- Recorded creator approval and saved Task 012 locally at `bd02409` above `e317c93`.
+- Added [The Visitor](reviews/task013/README.md), a reusable skinned figure with an oilskin coat and three animations. [Cesium Man attribution and changes](docs/ASSET_LICENSES.md). Cost $0.
+- Extended Lights Out after maintenance through the front window and back to the stockroom. Three optional sightings share one actor, a spatial cue and a local light transition. Existing movement, input, collision and renderer settings remain in place.
+- Added a graphical encounter route, extended puzzle coverage through the new endpoint and checked the HUD in bright and dark views. [Creator instructions](README.md#playtest-task-013--the-visitor).
+- Fit all 17 objectives above the journal footer. [Iris Xe traversal](docs/PERFORMANCE.md#task-013--the-visitor) averaged 60.05 FPS with the journal deferred. First opening can still hitch.
+
 ## Task 012
 
 - Creator approved all 16 checks. Puzzle enjoyment 7/10, moderate difficulty.

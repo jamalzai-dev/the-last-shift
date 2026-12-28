@@ -1,5 +1,15 @@
 # Art direction
 
+## V2.4 · Approved Visitor
+
+Use the [approved V2 silhouette](VISITOR_V2_RUNTIME.md) in the private build. Preserve the asymmetric raised arms, forward lowered head, exposed face, wet hair and distressed motorist clothing. Let the canopy establish the outline, the aisle show the uneven gait and the stockroom reveal the face. The creator accepted the character. Future variation belongs in staging, pose selection, environment lighting and encounter design.
+
+## Task 013 · Original Visitor fallback
+
+At first it could be someone waiting for the rain to ease. Use the same bowed hood, near-black wet work coat, interrupted ochre tape and hands near the knees in all three views. The hood lining stays dark under the beam. Keep the face unreadable and the origin unexplained.
+
+Frame the first sighting between the white canopy lights and the red window rail. In the shop use the opposing weekly offers as a frame and let the shelves take the walking figure out of view. At the rear, place the hood against the pale wall beside the stockroom sign. One falling pool of light replaces a cut or flash. [Comparison frames](../reviews/task013/README.md).
+
 ## Prototype
 
 Use a simple room to judge scale and visibility. The grey floor, pale walls, muted green paint and dark baseboards mark the room boundaries. The low ochre crate breaks up the grey fixtures. Two ceiling lights provide cool and warm pools of light. Only the west light casts shadows. Ambient light keeps corners readable.

@@ -16,6 +16,7 @@
 - [x] Task 010.2 · Full approval, including physical Tab recall. HUD rated 9/10.
 - [x] Task 011 · All 16 manual checks passed at 60 FPS. Field Journal rated 8/10.
 - [x] Task 012 · [Locks and maintenance puzzle](../reviews/task012/README.md) approved. All 16 checks passed, enjoyment 7/10, moderate difficulty.
+- [x] Task 013 · [Visitor V2.4](VISITOR_V2_CLOSURE.md) accepted after 20/20 manual checks. Character production closed. Encounter variety, environment and progression changes remain future work. Task 014 is deferred.
 
 ## Proposed milestones
 

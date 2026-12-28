@@ -29,6 +29,41 @@ func _ready() -> void:
 		button.add_theme_font_size_override("font_size", 29)
 	_style(close)
 	close.pressed.connect(close_requested.emit)
+	if DisplayServer.get_name() != "headless":
+		_prepare_type()
+
+
+func _prepare_type() -> void:
+	# Allocate the first page's glyph atlases during scene loading. This canvas
+	# item has no parent and can't display the page or claim keyboard focus.
+	var canvas := RenderingServer.canvas_item_create()
+	var titles := ""
+	for task: Array in Text.TASKS.values():
+		titles += tr(task[0])
+	var tab_text := ""
+	for title: String in TABS:
+		tab_text += tr(title)
+	var chapters := ""
+	for chapter: String in Text.TITLES:
+		chapters += tr(chapter)
+	_prime(canvas, "Heading", 70, tr($Page/Desk/Title.text))
+	_prime(canvas, "Heading", 29, tab_text)
+	_prime(canvas, "Heading", 46, titles.to_upper())
+	_prime(canvas, "Chapter", 24, chapters)
+	_prime(canvas, "Action", 21, tr(close.text))
+	_prime(canvas, "ObjectCaption", 14, tr("CURRENT OBJECTIVE") + tr("COMPLETED") + tr($Page/Desk/Brand.text))
+	_prime(canvas, "Label", 18, titles)
+	_prime(canvas, "Label", get_theme_font_size("font_size", "Label"), titles)
+	_prime(canvas, "Direction", 21, tr(Text.TASKS[Text.Step.READ][1]))
+	RenderingServer.free_rid(canvas)
+
+
+func _prime(canvas: RID, role: String, pixels: int, words: String) -> void:
+	var font := get_theme_font("font", role)
+	font.draw_string(canvas, Vector2.ZERO, words, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels)
+	var outline := get_theme_constant("outline_size", role)
+	if outline > 0:
+		font.draw_string_outline(canvas, Vector2.ZERO, words, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, outline)
 
 
 func open(shift: Node) -> void:
@@ -87,11 +122,15 @@ func _objectives() -> void:
 	_label(content, _shift.current_instruction(), "Direction")
 	var completed: Array[int] = []
 	for index: int in Text.OBJECTIVES:
-		var done: bool = _shift.search.completed(index) if index >= Text.Step.FIND else index < current
+		var discovery := index >= Text.Step.FIND and index < Text.Step.WINDOW
+		var done: bool = _shift.search.completed(index) if discovery else index < current
 		if done:
 			completed.append(index)
 	var dense := completed.size() >= 10
-	_gap(4 if dense else 14)
+	if completed.size() > 16:
+		content.add_theme_constant_override("separation", 3)
+	else:
+		_gap(4 if dense else 14)
 	_label(content, tr("COMPLETED"), "ObjectCaption")
 	if completed.is_empty():
 		_label(content, tr("No objectives completed yet."))

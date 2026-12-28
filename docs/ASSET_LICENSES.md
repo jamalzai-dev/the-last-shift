@@ -1,5 +1,37 @@
 # Asset licenses
 
+## V2.4 · Private default
+
+Creator approval covers the current private development build. F5 now depends on the derived Visitor V2 model. Generated-output and reference redistribution rights remain **unverified**. Keep the project, runtime builds and reviews private. Retain V1 attribution and license materials with the fallback. No new third-party assets, costs or license grants in V2.4.
+
+## R4 / V2.3 · Private rig and runtime
+
+The [rigged blend](../asset_sources/visitor_v2/working/visitor_v2_rigged.blend), [GLB](../assets/models/visitor_v2.glb), screenshots and silent preview inherit the private restrictions below. New root, animation keys, tests and scene adapter were authored locally for this project. No external motion capture, audio or new source art. Cost $0. Generator licensing remains distinct from the **unverified generated-output and reference rights**. Exclude the source, review scene, model, derived data and reviews from public builds or distribution pending clearance. The default scene alone does not exclude files from an all-resources export.
+
+## R4 / V2.3 · Private artistic correction
+
+The [Phase A study](VISITOR_V2_PRODUCTION.md#r4--v23--phase-a-artistic-review) uses the same creator-supplied TRELLIS source and four references recorded below. In addition to the previous transfer, the corrected maps use projected detail from the supplied concept portrait and neutral A-pose. No new external assets. Generated-output, reference and distribution permissions remain unverified. Keep the corrected Blender file, textures and review images private. Cost $0.
+
+## R4 / V2.2 · Visitor V2 private development
+
+**Underlying model.** The creator reports [microsoft/TRELLIS-image-large](https://huggingface.co/microsoft/TRELLIS-image-large). Its model card lists MIT. Microsoft's [TRELLIS repository](https://github.com/microsoft/TRELLIS) publishes the [MIT license](https://github.com/microsoft/TRELLIS/blob/main/LICENSE), copyright Microsoft Corporation. Retain the applicable license and copyright notices with any covered software. No generator software or model weights were added to the project.
+
+**Generated character and references · output rights UNVERIFIED.** The exact Space, model revision, service terms at generation time and input clearances remain unknown. The model license alone does not establish rights in this output. Creator authorization covers isolated private development only. Keep the supplied GLB, reference art, texture transfers, Blender files and review images private and out of releases. Verify input and output rights before distribution or commercial use. Cost $0.
+
+The [production study](VISITOR_V2_PRODUCTION.md) uses the creator's `asset_sources/visitor_v2/raw/visitor_v2_raw.glb` with the V2.1 hash below. The read-only archive is `asset_sources/visitor_v2/archive/1132b9d9.glb`. The four creator-supplied PNGs under `references/` guide the form, pose and surface. The neutral A-pose also supplies projected color detail. The study rebuilds the mesh and UVs, transfers color and adds authored surface properties. Existing V1 credits remain separate.
+
+## R4 / V2.1 · Visitor V2 source
+
+**UNVERIFIED · internal inspection only.** The creator supplied `assets/visitor_v2/visitor_v2_raw.glb` (3,891,896 bytes, SHA-256 `1132b9d9be5154dbd43deffec3e79258d798a535f618896dc7854b916455564c`) as an AI-generated output from a Hugging Face-hosted generator. The exact Space, model revision, input rights and terms governing outputs have not been supplied. The serializer field does not resolve provenance. No production, modification or redistribution rights assumed. Keep the source, extracted image and review renders out of releases pending verification. The existing Visitor's license applies only to its own source and adaptation. [Inspection and preservation notes](VISITOR_V2_ASSET_INSPECTION.md).
+
+## Task 013 · The Visitor
+
+**Attribution to retain with distribution** — The Visitor adapts [Cesium Man](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan), © 2017 Cesium, under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Modified for The Last Shift by Codex. Changed proportions, adapted the limb mesh, skeleton and skin, replaced the torso and original surface with a hooded slicker, gloves, boots and new materials, and replaced the original animation with idle, walk and turn. No endorsement implied. Cost $0.
+
+The [original GLB](../art_source/third_party/cesium_man/CesiumMan.glb) came from the [Khronos repository](https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb), 438,044 bytes, SHA-256 `b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9`. Retain the [source notice](../art_source/third_party/cesium_man/README.md), [license](../art_source/third_party/cesium_man/CC-BY-4.0.txt) and [separate mark notice](../art_source/third_party/cesium_man/mark.txt). The original includes a Cesium mark © 2015 Cesium. No separate trademark rights are granted. The mark and original texture are absent from the editable adaptation and runtime file. Keep the original outside game exports.
+
+[Blender source](../art_source/original/visitor.blend) · [generator](../tools/blender/visitor.py) · [runtime GLB](../assets/models/visitor.glb). The contact gradient and surface maps are original project work. The aisle uses the existing project recording `bearing.ogg` unchanged, described under [Task 009](#task-009-audio-credits).
+
 ## Task 012 · Maintenance
 
 - [Flathead Screwdriver](https://polyhaven.com/a/flathead_screwdriver) by Dylan Detwiller, Poly Haven, [CC0 1.0](https://polyhaven.com/license). Credit retained voluntarily. [Source manifest](../art_source/third_party/flathead_screwdriver/manifest.json) from the [files API](https://api.polyhaven.com/files/flathead_screwdriver). All five files matched published lengths and MD5 checksums. Original geometry and three 1K JPEGs repacked into [GLB](../assets/models/flathead_screwdriver.glb). [Journal render](../assets/textures/screwdriver.png) made locally in Blender.

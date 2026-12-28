@@ -1,5 +1,21 @@
 # Blender to Godot
 
+## R4 / V2.4 · Approved private character
+
+Use the [rebuild and verification commands](VISITOR_V2_RUNTIME.md#reproduction) with the unchanged Phase A checkpoint. Keep its linear skinning, neutral rest pose and 2K maps. The new 40-joint GLB uses named skin bindings, 24 Hz animation import, embedded textures mode 2, no generated LOD and explicit constant tracks to reset previous clip transforms. Keep the A-pose out of gameplay. F5 and the inherited review scene both use the approved model. F6 on the base station checks V1. See the [checkpoint inventory](VISITOR_V2_CLOSURE.md) for source, review and cache boundaries. The earlier duplicate raw import under `assets/visitor_v2/raw/` is outside the checkpoint. Editor scans can rewrite its metadata. Preserve those sources and check status before and after imports.
+
+## Task 013 · The Visitor
+
+Run Blender 5.3.1 with a new output path. The [generator](../tools/blender/visitor.py) reads the licensed rest mesh and joint hierarchy, rebuilds the skin in metres, authors the coat, bakes two 512² maps, solves leg poses, checks the export options and verifies the GLB on reimport.
+
+```powershell
+$blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+$revision = Join-Path $env:TEMP ('Visitor-' + [guid]::NewGuid())
+& $blender -b --factory-startup --python-exit-code 1 -P tools/blender/visitor.py -- $revision
+```
+
+Review before copying the blend to art_source/original and GLB to assets/models. Keep the tracked import preset with embedded textures mode 2, named skin and full silhouette at distance. One mesh, 9,325 triangles, five materials, 19 joints, 1,070,160 runtime source bytes. Bounds about 0.713 × 2.046 × 0.506 m in Godot, soles at zero, front +Z. Idle runs 4 s, Turn 1.25 s and Walk 2 s. The coat uses sRGB oilskin color and linear roughness. Check [neutral and station frames](../reviews/task013/README.md) and the [license](ASSET_LICENSES.md).
+
 ## Task 012 · Maintenance
 
 The [locker](../scenes/props/staff_locker.tscn) has a 0.52 × 1.87 m facade, 0.50 m case depth and a 102° swept leaf. The [toolbox](../scenes/props/toolbox.tscn) has a 0.54 × 0.33 m footprint on a 0.942 m high bench. Its separate lid turns 90°. Reused BoxMesh resources, enamel, metal and box collision keep pivots editable. The 0.325 m yellow tag and 0.53 m vent have larger aim targets. All use the existing room light masks.

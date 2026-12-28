@@ -9,9 +9,14 @@ var ray: RayCast3D
 var hud: CanvasLayer
 var torch: SpotLight3D
 var failures: int = 0
+var station_path: String = ProjectSettings.get_setting("application/run/main_scene")
 
 
 func _initialize() -> void:
+	if "v1" in OS.get_cmdline_user_args():
+		station_path = "res://scenes/levels/gas_station.tscn"
+	elif "v2" in OS.get_cmdline_user_args():
+		station_path = "res://scenes/levels/visitor_v2_review.tscn"
 	call_deferred("run")
 
 
@@ -24,7 +29,7 @@ func check(ok: bool, label: String) -> void:
 
 
 func setup(simulate_modals := false) -> void:
-	scene = load("res://scenes/levels/gas_station.tscn").instantiate()
+	scene = load(station_path).instantiate()
 	player = scene.get_node("Player")
 	cam = player.get_node("Head/CameraEffects/Camera3D")
 	ray = cam.get_node("PlayerInteractor")

@@ -1,5 +1,56 @@
 # Performance baseline
 
+## V2.4 · Approved private default
+
+The creator accepted performance after 20/20 manual tests. A separate automated run used the configured F5 scene from a fresh import, Godot 4.8 Stable, Mobile / D3D12, Intel Iris Xe, 1280 × 720, default VSync and WASAPI. The normal-speed route ran without screenshot readback. It measured 1,509 completed-draw intervals in 25.130 s, **60.05 FPS**, p95 **17.08 ms**, p99 **18.08 ms** and maximum **37.42 ms**. Median viewport render times were 1.25 ms CPU and 11.01 ms GPU. These short display-capped samples include missed refreshes.
+
+The initial journal opening at the glass peaked at **36.91 ms**. The route maximum occurred later at the stockroom endpoint. The earlier prewarming correction remains unchanged. Residual first-open latency is accepted technical debt. The exact cause of the original unmarked 137.07 ms interval remains uncertain. See [verification and scope](VISITOR_V2_CLOSURE.md).
+
+## R4 / V2.3 · Private review
+
+Godot 4.8 Stable, Mobile / D3D12 12_0, Intel Iris Xe, 1280 × 720, default VSync, WASAPI. Same [station traversal](../tools/visitor_review.gd), synthetic movement and mouse gates, real collision and completed draws. No screenshots in timing runs. Scene load and subsequent restart tests excluded. V1 and V2 use the same journal change. V2 includes the 16 cm clearance correction and inherited lighting. CPU and GPU times are median viewport render samples. They overlap and exclude some engine work.
+
+| Run | Frames / seconds | FPS | p95 / p99 / max ms | CPU / GPU ms | First J peak ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| V1 | 1,509 / 25.163 | 59.97 | 22.38 / 26.48 / 50.40 | 1.27 / 6.73 | 43.21 |
+| V2 | 1,510 / 25.157 | 60.02 | 17.10 / 19.06 / 46.35 | 1.06 / 9.37 | 37.96 |
+| V2 repeat | 1,510 / 25.151 | 60.04 | 17.07 / 17.55 / 41.08 | 1.33 / 10.77 | 41.08 |
+
+The first V2 run overlapped other desktop work near the end. Use the separate repeat for comparison. Numbers close to 60 reflect the display cap and timing precision. The higher measured V2 GPU time warrants longer tests. Whole-route variation, including scenes with the actor outside the view, prevents attributing that delta entirely to the skin. These are short samples with missed refreshes.
+
+| Encounter state | V1 FPS / p95 ms | V2 repeat FPS / p95 ms |
+| --- | ---: | ---: |
+| Canopy active, including approach | 60.03 / 17.11 | 60.03 / 17.05 |
+| Aisle | 60.04 / 17.17 | 60.05 / 17.12 |
+| Turn | 60.05 / 17.12 | 60.06 / 17.05 |
+| Walk including fade | 59.81 / 21.90 | 60.03 / 17.02 |
+| Doorway before beam | 60.00 / 25.09 | 60.03 / 17.07 |
+| Beam including dip | 59.85 / 24.57 | 60.04 / 17.05 |
+| Hidden after dip | 59.78 / 25.37 | 60.03 / 17.13 |
+
+These buckets follow the encounter clock, including time the player faces away. Two single-frame state transitions are included only in the route totals. V2 repeat peaked at 33.36 ms under the beam and 41.08 ms at first journal display. Neither actor casts real-time shadows. Both use the contact sprite, station lights and the existing flashlight.
+
+### First journal open
+
+The initial V1 diagnostic reproduced 112.74 and 51.57 ms frames with the outside clock frozen at 10.25 s. One approach waypoint failed that run, so its longer route is excluded above. The historic unmarked 137.07 ms event cannot be individually attributed.
+
+The [timing probe](../tools/journal_timing.gd) sends J after a completed draw, logs synchronous input cost and the following 18 draw intervals. In separate pre-fix processes the first peak was 75.53 ms with two canvas pipeline compilations, 98.53 ms without paper grain and 136.93 ms with both grain and polygon mark hidden and **zero** canvas compilations. Priming fonts alone with both graphics present reduced the peak to 34.70 ms. The broad alphabet experiment cost 425.54 ms upfront and was discarded.
+
+The retained change prepares the first page's fonts, outlines and common glyphs on a detached canvas item in Journal ready, then frees it. No visible page, fake entry, focus changes or permanent renderer item. A standalone cold startup probe took 52.06 ms in that function. The post-change three-open probe measured peaks of 44.21, 26.11 and 23.22 ms with synchronous input costs of 20.52, 16.66 and 9.48 ms. This supports first-use glyph generation and atlas preparation as a major contributor. Residual page creation, draw and scheduling costs remain. The change trades some scene-load time for a smaller hitch. Other tabs, locales, font scaling and long sessions could still stall. V2 remained opt-in through V2.3. The creator accepted the remaining hitch at V2.4.
+
+## Task 013 · The Visitor
+
+Godot 4.8 Stable, Mobile / Direct3D 12, Intel Iris Xe, 1280 × 720, default VSync. [Graphical route](../tools/visitor_review.gd) at normal speed, WASAPI and no screenshots. Frame intervals are measured between completed draws. GPU and CPU columns give median viewport render times. The route includes scripted walking, stops, turns, flashlight, all three sightings and a return to the window.
+
+| Sample | Frames / seconds | Mean FPS | p95 / p99 / max ms | GPU / CPU ms |
+| --- | ---: | ---: | ---: | ---: |
+| With journal | 1,495 / 25.097 | 59.57 | 21.29 / 24.50 / 137.07 | 6.24 / 1.24 |
+| With journal, repeat | 1,504 / 25.148 | 59.81 | 21.46 / 21.83 / 110.74 | 4.72 / 1.16 |
+| Journal deferred | 1,510 / 25.145 | 60.05 | 17.03 / 17.73 / 33.53 | 11.07 / 1.28 |
+| Three openings after traversal | 255 / 4.447 | 57.34 | 17.33 / 28.36 / 187.75 | 10.06 / 1.14 |
+
+The initial 137.07 ms frame had no event marker. The repeat logged 110.74 and 48.62 ms while opening the journal at the glass, with the outside clock frozen at 7.75 s. A 35.51 ms frame occurred after the doorway encounter. To isolate the hitch, a temporary harness replaced the two journal sequences with 26 and 8 physics ticks respectively, then measured three openings separately after the director stopped. The traversal had three frames over 30 ms. The first deferred opening produced 187.75 and 69.29 ms frames. Neither later opening exceeded 30 ms. This implicates first display of the journal. The underlying cause and the original frame's exact attribution remain unresolved. The short samples reach roughly 60 FPS on average, with occasional missed refreshes. No sustained 60 FPS guarantee.
+
 ## Task 012 · Maintenance
 
 Godot 4.8 Stable, Mobile / Direct3D 12, Iris Xe, 1280 × 720, default VSync. [Puzzle review](../tools/puzzle_review.gd) with measure, no captures. Five seconds per stationary view after settling.

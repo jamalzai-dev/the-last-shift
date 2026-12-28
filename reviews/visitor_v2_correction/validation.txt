@@ -1,0 +1,18 @@
+Shells, minimum signed volume 73 5.833070254115914e-09
+Mesh 9046 18098 9198 17800
+v23_color.png sRGB (2048, 2048) 4593406
+v23_orm.png Non-Color (2048, 2048) 2754129
+v23_normal.png Non-Color (2048, 2048) 4694193
+REST bounds [-7.04327464e-01 -2.27048263e-01 -1.56164166e-08] [0.70432746 0.16326001 2.13831854] intersections Counter({('body', 'clump'): 576, ('body', 'lock'): 152, ('clump', 'lock'): 140, ('lock', 'lock'): 18, ('clump', 'clump'): 8})
+Highest palm or digit 1.1911420822143555
+POSE bounds [-7.24635959e-01 -7.28906572e-01 -1.85310824e-07] [0.52106416 0.23100001 1.94445455] intersections Counter({('body', 'clump'): 576, ('body', 'lock'): 152, ('clump', 'lock'): 140, ('lock', 'lock'): 18, ('clump', 'clump'): 8})
+Highest palm or digit 1.944454550743103
+Reopened study passed
+shoulder reselected 486 area 0.19328714240317646 0.24736474249269252 ratio 1.27977856890613 local p5/50/95 [0.35478707 1.26787456 4.87748486]
+neck reselected 316 area 0.05841398850162209 0.07023849025649669 ratio 1.2024258582265144 local p5/50/95 [0.65074332 1.00001398 2.45574759]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+INTEGRITY 9046 9198 nonmanifold 0 0 degenerate 0
+ATLAS 17800 coverage 0.5768609767491815 overlaps 0 degenerate 0
+MATERIAL 2419700 texels 0.0

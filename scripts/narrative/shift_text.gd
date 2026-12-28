@@ -1,7 +1,7 @@
 extends RefCounted
 
 enum Chapter { ROUTINE, CALL, FAILURE }
-enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, OPEN, RESET, RESTORED, FOOTSTEPS, FIND, LOCKER, CODE, BOX, TOOL, MESSAGE, LIMIT }
+enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, OPEN, RESET, RESTORED, FOOTSTEPS, FIND, LOCKER, CODE, BOX, TOOL, MESSAGE, WINDOW, RETURN, LIMIT }
 
 enum Document { CHECKLIST, BACK, SIDE, MEMO, MAINTENANCE, MESSAGE }
 enum Clue { KNOCK, WARNING, BLACKOUT, STEPS, PUMP, LOCKER }
@@ -19,7 +19,7 @@ const CLUES := {
 	Clue.STEPS: ["Footsteps", "I heard footsteps in the shop when the lights came back on."],
 }
 const OBJECTIVES := [Step.READ, Step.COLLECT, Step.STOCK, Step.CHECK, Step.LOG,
-	Step.ANSWER, Step.LISTEN, Step.OPEN, Step.RESET, Step.FIND, Step.LOCKER, Step.CODE, Step.BOX, Step.TOOL, Step.MESSAGE]
+	Step.ANSWER, Step.LISTEN, Step.OPEN, Step.RESET, Step.FIND, Step.LOCKER, Step.CODE, Step.BOX, Step.TOOL, Step.MESSAGE, Step.WINDOW, Step.RETURN]
 
 const BACK_NOTE := "The driver had to turn back at the bridge. No more deliveries until the water goes down. Save a can for the morning crew."
 const SIDE_NOTE := "The bell outside is broken again. If the driver comes back for his papers, he’ll knock on the window by the pumps."
@@ -45,6 +45,8 @@ const TASKS := {
 	Step.BOX: ["Open the toolbox", "Try the lock beside the stockroom locker. Check your journal with J."],
 	Step.TOOL: ["Take the screwdriver", "Look inside the open toolbox in the stockroom."],
 	Step.MESSAGE: ["Find the hidden message", "Use the screwdriver on the loose wall vent behind checkout."],
+	Step.WINDOW: ["Check the forecourt", "Go to the front window beside aisle 01, Pantry."],
+	Step.RETURN: ["Check the stockroom", "Walk between Pantry and Grocery to the stockroom door."],
 	Step.LIMIT: ["End of preview", "The next chapter is still in development."],
 }
 const BACK_LEFT := "Check the box on the shelf at the back of the stockroom."

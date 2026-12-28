@@ -168,3 +168,56 @@ Changed files include `project.godot` (Tab), `gas_station.tscn`, station shift, 
 ## Task 012 · Creator playtest
 
 - [x] Creator approved the [maintenance route](../README.md#playtest-task-012--maintenance). All 16 checks passed. Puzzle enjoyment 7/10, moderate difficulty. Tasks 001–012 approved.
+
+## Task 013 · The Visitor and automated review
+
+- [x] Saved creator-approved Task 012 locally as `bd02409` above `e317c93`. No push. Task 013 followed in the V2.4 checkpoint.
+- [x] Adapted [Cesium Man](ASSET_LICENSES.md) in Blender 5.3.1 for $0. Reimported the 19-joint rig and inspected three clips, floor contact, coat and beam in Godot. [Captured frames](../reviews/task013/README.md).
+- [x] Added one reusable Visitor, three scene-local sightings, two destination objectives in Lights Out and the existing spatial bearing cue. No new input actions, renderer changes, enemy AI or further chapter.
+- [x] Godot 4.8 Stable project and clean-copy imports, player controller check, 120-frame main launches, fresh test room and asset showcase passed. Headless WASAPI regressions passed 142 shift, 167 station and 84 audio checks.
+- [x] The graphical visitor capture run passed 64 checks. Both timed runs passed 56 each. Fresh-copy visitor tests passed 55 with WASAPI and 54 with dummy audio after the repeat probe correction. Verified ordering, gaze, disappearance, lighting, flashlight, cue, missed route, repeat visits and restart during the turn. [Test issues](BUGS.md).
+- [x] Corrected 720p puzzle and journal reviews passed 79 and 182 checks. Verified [17 completed tasks](../reviews/task013/journal.png). UI review passed 50 checks and 196 glyph pairs per size at 960 × 540, 1280 × 720 and 1920 × 1080. Inspected bright and dark outputs. Counts overlap. OS focus, capture, aim and inputs were simulated.
+- [~] [Measured traversal](PERFORMANCE.md#task-013--the-visitor) averaged 59.57 and 59.81 FPS including journal use, 60.05 FPS with openings deferred. First journal display still hitches.
+
+Changed runtime files include `gas_station.tscn`, `station/encounters.tscn`, `entities/visitor.tscn`, their controllers and UIDs, the visitor GLB and import preset, maintenance, shift, shift text and journal scripts. Added the Blender generator, editable blend, licensed source, visitor review and captures. Extended puzzle and UI reviews. Updated README, changelog, architecture, art direction, asset pipeline, licenses, bugs, design, performance, progress and roadmap.
+
+## Task 013 · Creator playtest
+
+- [x] The creator approved the three existing sightings with Visitor V2 at V2.4. The original actor remains available as a fallback. Encounter predictability and weak fear response are accepted design limitations.
+
+## R4 / V2.1 · Visitor V2 source inspection
+
+- [x] Verified the supplied GLB checksum and inspected a separate copy in Blender 5.3.1. Recorded [geometry, UV, material and rigging findings](VISITOR_V2_ASSET_INSPECTION.md) and [20 inspection images](VISITOR_V2_ASSET_INSPECTION.md#inspection-images). No refinement, posing or gameplay changes.
+- [!] [License unverified](ASSET_LICENSES.md#r4--v21--visitor-v2-source). The source was already in the Godot scan path. Editor import files appeared during inspection and remain untouched. Resolve provenance and source isolation before production.
+- [x] Game Director approved V2.1 inspection and authorized isolated private V2.2 development. At inspection time Task 013 was awaiting approval and the journal hitch was under investigation.
+
+## R4 / V2.2 · Visitor V2 private character development
+
+- [x] Preserved both raw GLBs, previous import artifacts, references and V2.1 reviews. Added a read-only archival copy. Recorded [model and output terms](ASSET_LICENSES.md#r4--v22--visitor-v2-private-development) separately.
+- [x] Completed five matched upper-body tests and built a [15,512-triangle study](VISITOR_V2_PRODUCTION.md) with an exposed face, individual digits, a temporary rig, one UV layer and three packed 2K maps. Reopened the file in Blender 5.3.1. Checked 21 positions with each of two skinning methods. No body crossings detected beyond intentional hair-root contacts.
+- [~] Conditional go. Shoulder and neck strain, hair, ear, mouth and clothing detail need targeted correction. [Review evidence](VISITOR_V2_PRODUCTION.md#review-images). No production rig, animation, runtime integration or frame-rate measurement.
+- [!] Generated-output and input rights remain unverified for release.
+- [x] Director accepted the V2.2 technical foundation. The artistic appearance was not approved.
+
+## R4 / V2.3 · Phase A artistic correction
+
+- [x] Saved a separate [Blender study](../asset_sources/visitor_v2/working/visitor_v2_corrected.blend), corrected maps, [24 visual reviews and measurements](VISITOR_V2_PRODUCTION.md#r4--v23--phase-a-artistic-review). Verified the packed file in Blender 5.3.1. The original GLB, V2.2 file, V1 actor and gameplay remain intact.
+- [x] Tested 21 configurations under each skinning method. The saved linear setup has zero detected body crossings. Preserve Volume produces cuff contacts. Hair contacts and residual local shoulder strain are documented.
+- [~] Conditional pass. Manual finishing remains around the face, hair and fabric.
+- [x] Director approved Phase A as the current production candidate and authorized Phases B and C. Final in-game approval followed at V2.4.
+
+## R4 / V2.3 · Rig and private NORTHLINE review
+
+- [x] Preserved the corrected study, added a 40-joint linear rig, six actions and a separately reimported GLB. [Verification and captures](VISITOR_V2_RUNTIME.md).
+- [x] Profiled the Field Journal, moved glyph preparation to scene loading and checked repeated openings. [Measurements](PERFORMANCE.md#r4--v23--private-review). Some missed refreshes remain.
+- [x] Tested the inherited station, V1 fallback, three sightings, clearance, flashlight, audio and restart. Kept the original start scene and gameplay systems.
+- [x] [Creator playtest](../README.md#playtest-task-013--the-visitor) completed with 20/20 manual passes. V2 selected at V2.4. Task 014 remains deferred.
+- [!] Output and reference rights remain unverified. Private use only.
+
+## V2.4 · Character production closed
+
+- [x] **Creator acceptance, 20/20 manual checks.** Approved Visitor V2 visuals, animations, existing encounters, gameplay integration and performance for the current private build. No additional character reconstruction is required.
+- [x] Promoted V2 to [F5](../scenes/levels/northline.tscn). Preserved the separate review scene and the playable V1 base station. Retained the accepted Field Journal prewarming correction and all source checkpoints.
+- [x] Local checkpoint **Close Task 013 and promote creator-approved Visitor V2.4**, parent `bd02409`. See [verification and scope](VISITOR_V2_CLOSURE.md#private-git-checkpoint) and the [file inventory](VISITOR_V2_CHECKPOINT.tsv). No push.
+- [~] First-open journal hitch is accepted technical debt. The predictable sightings have limited fear impact. Future staging, environment, lighting, progression and Encounter Director work remain deferred, including Task 014.
+- [!] Generated-output and reference redistribution rights remain unverified. Private development only, $0.
