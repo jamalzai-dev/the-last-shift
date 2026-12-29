@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/station/enamel.tres" id="Enamel"]
+[ext_resource type="Material" path="res://assets/materials/station/trim.tres" id="Trim"]
+[ext_resource type="Material" path="res://assets/materials/station/rubber.tres" id="Rubber"]
+[ext_resource type="Material" path="res://assets/materials/station/red.tres" id="Red"]
+[sub_resource type="StandardMaterial3D" id="Laminate"]
+albedo_color = Color(0.45, 0.49, 0.46, 1)
+roughness = 0.34
+
+[sub_resource type="BoxMesh" id="Mesh_LongBase22"]
+material = ExtResource("Enamel")
+size = Vector3(0.76, 0.97, 3.65)
+
+[sub_resource type="BoxShape3D" id="Shape_LongBase6"]
+size = Vector3(0.76, 0.97, 3.65)
+
+[sub_resource type="BoxMesh" id="Mesh_LongFoot23"]
+material = ExtResource("Rubber")
+size = Vector3(0.78, 0.16, 3.67)
+
+[sub_resource type="BoxMesh" id="Mesh_LongTop24"]
+material = SubResource("Laminate")
+size = Vector3(0.84, 0.08, 3.73)
+
+[sub_resource type="BoxShape3D" id="Shape_LongTop7"]
+size = Vector3(0.84, 0.08, 3.73)
+
+[sub_resource type="BoxMesh" id="Mesh_LongStripe25"]
+material = ExtResource("Red")
+size = Vector3(0.774, 0.045, 3.664)
+
+[sub_resource type="BoxMesh" id="Mesh_ReturnBase26"]
+material = ExtResource("Enamel")
+size = Vector3(2.24, 0.97, 0.76)
+
+[sub_resource type="BoxShape3D" id="Shape_ReturnBase8"]
+size = Vector3(2.24, 0.97, 0.76)
+
+[sub_resource type="BoxMesh" id="Mesh_ReturnFoot27"]
+material = ExtResource("Rubber")
+size = Vector3(2.23, 0.16, 0.78)
+
+[sub_resource type="BoxMesh" id="Mesh_ReturnTop28"]
+material = SubResource("Laminate")
+size = Vector3(2.22, 0.08, 0.84)
+
+[sub_resource type="BoxShape3D" id="Shape_ReturnTop9"]
+size = Vector3(2.22, 0.08, 0.84)
+
+[sub_resource type="BoxMesh" id="Mesh_ReturnStripe29"]
+material = ExtResource("Red")
+size = Vector3(2.233, 0.045, 0.774)
+
+[sub_resource type="BoxMesh" id="Mesh_CounterMat30"]
+material = ExtResource("Trim")
+size = Vector3(0.6, 0.01, 0.86)
+
+[sub_resource type="BoxMesh" id="Mesh_TillPad31"]
+material = ExtResource("Trim")
+size = Vector3(0.84, 0.01, 0.58)
+
+[node name="Checkout" type="StaticBody3D"]
+
+[node name="LongBase" type="MeshInstance3D" parent="."]
+position = Vector3(3.34, 0.51, -1.34)
+layers = 4
+mesh = SubResource("Mesh_LongBase22")
+
+[node name="LongBaseCollision" type="CollisionShape3D" parent="."]
+position = Vector3(3.34, 0.51, -1.34)
+shape = SubResource("Shape_LongBase6")
+
+[node name="LongFoot" type="MeshInstance3D" parent="."]
+position = Vector3(3.34, 0.08, -1.34)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_LongFoot23")
+
+[node name="LongTop" type="MeshInstance3D" parent="."]
+position = Vector3(3.34, 1.025, -1.34)
+layers = 4
+mesh = SubResource("Mesh_LongTop24")
+
+[node name="LongTopCollision" type="CollisionShape3D" parent="."]
+position = Vector3(3.34, 1.025, -1.34)
+shape = SubResource("Shape_LongTop7")
+
+[node name="LongStripe" type="MeshInstance3D" parent="."]
+position = Vector3(3.34, 0.89, -1.34)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_LongStripe25")
+
+[node name="ReturnBase" type="MeshInstance3D" parent="."]
+position = Vector3(4.84, 0.51, 0.105)
+layers = 4
+mesh = SubResource("Mesh_ReturnBase26")
+
+[node name="ReturnBaseCollision" type="CollisionShape3D" parent="."]
+position = Vector3(4.84, 0.51, 0.105)
+shape = SubResource("Shape_ReturnBase8")
+
+[node name="ReturnFoot" type="MeshInstance3D" parent="."]
+position = Vector3(4.845, 0.08, 0.105)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_ReturnFoot27")
+
+[node name="ReturnTop" type="MeshInstance3D" parent="."]
+position = Vector3(4.87, 1.025, 0.105)
+layers = 4
+mesh = SubResource("Mesh_ReturnTop28")
+
+[node name="ReturnTopCollision" type="CollisionShape3D" parent="."]
+position = Vector3(4.87, 1.025, 0.105)
+shape = SubResource("Shape_ReturnTop9")
+
+[node name="ReturnStripe" type="MeshInstance3D" parent="."]
+position = Vector3(4.8435, 0.89, 0.105)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_ReturnStripe29")
+
+[node name="CounterMat" type="MeshInstance3D" parent="."]
+position = Vector3(3.34, 1.07, -1.43)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_CounterMat30")
+
+[node name="TillPad" type="MeshInstance3D" parent="."]
+position = Vector3(4.45, 1.07, 0.114)
+layers = 4
+cast_shadow = 0
+mesh = SubResource("Mesh_TillPad31")
+
+[node name="Service" type="Label3D" parent="."]
+position = Vector3(4.83, 0.58, 0.5)
+layers = 4
+pixel_size = 0.0025
+double_sided = false
+modulate = Color(0.96, 0.98, 0.94, 1)
+text = "CHECKOUT"
+font_size = 96
+outline_size = 0

@@ -9,7 +9,7 @@ var ray: RayCast3D
 var hud: CanvasLayer
 var torch: SpotLight3D
 var failures: int = 0
-var station_path: String = ProjectSettings.get_setting("application/run/main_scene")
+var station_path: String = "res://scenes/levels/northline.tscn"
 
 
 func _initialize() -> void:
@@ -360,7 +360,7 @@ func tests() -> void:
 	check(cardboard.albedo_texture and cardboard.normal_texture and cardboard.roughness_texture, "carton PBR")
 	var bounds: AABB = carton.global_transform * carton.get_aabb()
 	check(absf(bounds.position.y) < 0.002 and absf(bounds.size.y - 0.342) < 0.002, "carton floor contact")
-	check(ProjectSettings.get_setting("application/run/main_scene") == scene.scene_file_path, "station is F5")
+	check(scene.scene_file_path == "res://scenes/levels/northline.tscn", "original station")
 	check_furnishings()
 	await walk_to(Vector3(4.83, 0, -3.85))
 	await walk_to(Vector3(0, 0, -3.85))

@@ -1,5 +1,17 @@
 # Blender to Godot
 
+## Milestone A · Offline sources
+
+Use Blender 5.3.1 with a fresh directory. The [fleet generator](../tools/blender/northline_fleet.py) checks GLB export options and writes five separate blend and GLB pairs, with planar UVs and component pivots. Compare the printed triangle counts against the [report](NORTHLINE_EXPANSION.md). Keep reviewed blends in `art_source/original/fleet` and copy runtime GLBs into `assets/models/fleet` with their reviewed Godot presets.
+
+```powershell
+$blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+$out = Join-Path $env:TEMP ('Fleet-' + [guid]::NewGuid())
+& $blender -b --factory-startup --python-exit-code 1 -P tools/blender/northline_fleet.py -- $out
+```
+
+Run [northline_print.py](../tools/northline_print.py) from a staging copy with Python 3.12, Pillow 13 and NumPy 2.6. It writes the 16-product atlas, two-page fictional weather card, contact, soil and finish maps plus a nine-second mono receiver loop. Retain the spatial textures’ mipmaps. The [walkthrough harness](../tools/expanded_walkthrough.gd) uses a fresh output directory after `--` at `--fixed-fps 24`. Encode consecutive north_%04d.jpg frames from zero at 24 fps. No external runtime plug-ins.
+
 ## R4 / V2.4 · Approved private character
 
 Use the [rebuild and verification commands](VISITOR_V2_RUNTIME.md#reproduction) with the unchanged Phase A checkpoint. Keep its linear skinning, neutral rest pose and 2K maps. The new 40-joint GLB uses named skin bindings, 24 Hz animation import, embedded textures mode 2, no generated LOD and explicit constant tracks to reset previous clip transforms. Keep the A-pose out of gameplay. F5 and the inherited review scene both use the approved model. F6 on the base station checks V1. See the [checkpoint inventory](VISITOR_V2_CLOSURE.md) for source, review and cache boundaries. The earlier duplicate raw import under `assets/visitor_v2/raw/` is outside the checkpoint. Editor scans can rewrite its metadata. Preserve those sources and check status before and after imports.

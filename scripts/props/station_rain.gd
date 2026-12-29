@@ -20,6 +20,8 @@ const MARGIN := 0.56 # Maximum horizontal drift, jitter and half a streak width.
 		for zone: MultiMeshInstance3D in get_children():
 			zone.multimesh.visible_instance_count = roundi(zone.multimesh.instance_count * amount)
 
+var areas: Array[Rect2] = ZONES
+var density := DENSITY
 var material := ShaderMaterial.new()
 
 
@@ -29,12 +31,12 @@ func _ready() -> void:
 	streak.material = material
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 809
-	for area in ZONES:
+	for area in areas:
 		var drops := MultiMesh.new()
 		drops.transform_format = MultiMesh.TRANSFORM_3D
 		drops.use_custom_data = true
 		drops.mesh = streak
-		drops.instance_count = roundi(area.get_area() * DENSITY)
+		drops.instance_count = roundi(area.get_area() * density)
 		for i in drops.instance_count:
 			var x := rng.randf_range(area.position.x + MARGIN, area.end.x - MARGIN)
 			var z := rng.randf_range(area.position.y + 0.03, area.end.y - 0.03)

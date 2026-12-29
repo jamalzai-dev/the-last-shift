@@ -1,5 +1,9 @@
 # Performance baseline
 
+## Milestone A · F6 measurements
+
+See the [side-by-side report](NORTHLINE_EXPANSION.md) and [recorded runs](../reviews/northline_expanded/verification.txt) for the new 720p Mobile / D3D12 comparison. The original timed V2 route measured 60.07 FPS with 17.11 ms p95, 18.88 ms p99 and a 34.66 ms maximum. The final expanded shift ran 5,474 intervals in 91.25 s at 59.99 FPS with 17.10 ms p95, 18.27 ms p99 and a 35.31 ms maximum. Median render CPU and GPU times were 2.52 ms and 10.45 ms. The routes differ in duration and coverage. The expanded station has higher draw and memory costs and occasional missed refreshes. Runs with captures are excluded from timings. No desktop result has been supplied.
+
 ## V2.4 · Approved private default
 
 The creator accepted performance after 20/20 manual tests. A separate automated run used the configured F5 scene from a fresh import, Godot 4.8 Stable, Mobile / D3D12, Intel Iris Xe, 1280 × 720, default VSync and WASAPI. The normal-speed route ran without screenshot readback. It measured 1,509 completed-draw intervals in 25.130 s, **60.05 FPS**, p95 **17.08 ms**, p99 **18.08 ms** and maximum **37.42 ms**. Median viewport render times were 1.25 ms CPU and 11.01 ms GPU. These short display-capped samples include missed refreshes.

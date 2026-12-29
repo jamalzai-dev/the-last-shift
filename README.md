@@ -1,6 +1,10 @@
 # The Last Shift
 
-A first-person psychological horror game about a rainy overnight shift at an isolated roadside gas station.
+## Milestone A · Private default
+
+**F5** launches [expanded NORTHLINE](scenes/levels/northline_expanded_review.tscn) in Godot 4.8 Stable. Runtime batches appear on play. **F8** stops it. Use **F6** with [the earlier station](scenes/levels/northline.tscn) to replay the smaller layout. [Route and results](docs/NORTHLINE_EXPANSION.md) · [Gallery](reviews/northline_expanded/README.md)
+
+Start behind checkout. Follow the clipboard. After the call use F and exit through STAFF or the main doors. Electrical is outside, north along the parking wall. Return through the main doors. The push bar only works from inside. Tab recalls directions. Earlier sections below describe the builds at their respective checkpoints.
 
 ## V2.4 · Private development build
 
@@ -8,7 +12,7 @@ A first-person psychological horror game about a rainy overnight shift at an iso
 
 | Launch in Godot 4.8 | Scene | Visitor |
 | --- | --- | --- |
-| **F5** | [NORTHLINE](scenes/levels/northline.tscn) | Approved V2 |
+| **F6** | [NORTHLINE](scenes/levels/northline.tscn) | Approved V2 |
 | **F6** with the review scene open | [V2 review](scenes/levels/visitor_v2_review.tscn) | Same V2 for visual checks |
 | **F6** with the base station open | [Gas station](scenes/levels/gas_station.tscn) | Original V1 fallback |
 

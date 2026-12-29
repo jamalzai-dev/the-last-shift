@@ -66,7 +66,11 @@ func _power(on: bool, speaker: AudioStreamPlayer3D) -> void:
 		speaker.stop()
 
 
+var east_wall := INF
+
 func _exposure() -> float:
+	if _player.position.x > east_wall - 0.25:
+		return smoothstep(east_wall - 0.25, east_wall + 0.55, _player.position.x)
 	var z := _player.position.z - _entrance.position.z
 	# Closed glazing stays muffled. An open entrance admits rain near the gap.
 	var opening := smoothstep(-1.5, 1.25, z)

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Milestone A · Environment closed
+
+- [x] Promoted [expanded NORTHLINE](NORTHLINE_EXPANSION.md) after positive creator review. Environmental polish is deferred.
+- [ ] Milestone B will investigate the missing key and revise the outage. Encounter variation and survival remain deferred.
+
 ## Current milestone
 
 - [x] Task 001 · Project foundation and first-person prototype. Implementation and automated checks complete.

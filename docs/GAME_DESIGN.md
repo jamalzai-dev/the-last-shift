@@ -1,5 +1,9 @@
 # Game design
 
+## Milestone A · Expanded station
+
+The [F5 route](NORTHLINE_EXPANSION.md) keeps the same three chapters. The office gives the employee a short way out. The return trip crosses the lot to the glazed storefront. The electrical room has one exterior entrance and remains accessible. The crash is environmental evidence only. The existing brass key still belongs to locker 7. No key search, vehicle interaction, pursuit or new scare starts here.
+
 ## Approved concept
 
 The player works an overnight shift alone at an isolated roadside gas station during heavy rain. The familiar setting gives the player time to learn what belongs there. Small changes in the environment, sound and lighting can then make ordinary spaces feel unsafe.

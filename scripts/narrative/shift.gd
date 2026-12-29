@@ -7,6 +7,8 @@ const Document := Text.Document
 const Clue := Text.Clue
 
 var inventory := KeyInventory.new()
+var directions: Dictionary = {}
+var knocks_at := Vector3(-2.6, 1.5, 4.65)
 var documents: Array[Text.Document] = []
 var clues: Array[Text.Clue] = []
 
@@ -109,7 +111,7 @@ func current_instruction() -> String:
 		return tr("Go outside and check the yellow service tag between the pumps.")
 	if step == Step.MESSAGE and not search.screws.locked:
 		return tr("Read the paper behind the loose vent.")
-	var instruction := tr(Text.TASKS[step][1])
+	var instruction := tr(directions.get(step, Text.TASKS[step][1]))
 	if step == Step.CHECK:
 		if not _back.enabled:
 			instruction = tr(Text.SIDE_LEFT)
@@ -241,7 +243,7 @@ func _close_note() -> void:
 			_show_task(tr("1 of 2 boxes checked"))
 		else:
 			_enter(Step.LOG, tr("Both deliveries checked"))
-			_cue(&"knocks", Vector3(-2.6, 1.5, 4.65))
+			_cue(&"knocks", knocks_at)
 	elif not _reading:
 		if step >= Step.FIND and step < Step.WINDOW:
 			progress_search()

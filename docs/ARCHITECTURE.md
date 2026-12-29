@@ -1,5 +1,9 @@
 # Architecture
 
+## Milestone A · Candidate ownership
+
+The [F5 scene](../scenes/levels/northline_expanded_review.tscn) owns the original V2 adapter through [site.gd](../scripts/expanded/site.gd). The adapter installs the model once. Section builders populate the local scene before child readiness. The controller retains six supply groups and the original switches. Optional shift directions, knock location, east-wall exposure, rain rectangles and shader uniforms default to the approved geometry. No autoload or project setting was added. [Room, interaction and marker contracts](NORTHLINE_EXPANSION.md).
+
 ## V2.4 · Private station entry points
 
 [F5 NORTHLINE](../scenes/levels/northline.tscn) and the [separate V2 review](../scenes/levels/visitor_v2_review.tscn) inherit the [base station](../scenes/levels/gas_station.tscn) independently. Both use the [same adapter](../scripts/entities/visitor_candidate.gd) derived from station lighting. It substitutes the Model child before the actor binds and moves the local Aisle marker from Z −2.91 to −3.07 m for wrist clearance. The cue follows the same mark. Re-entering the tree with V2 installed leaves that offset alone.

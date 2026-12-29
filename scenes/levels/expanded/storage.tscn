@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/toolbox.tscn" id="Toolbox"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/staff_locker.tscn" id="Locker"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/spare_key.tscn" id="SpareKey"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/storage_shelf.tscn" id="Shelf"]
+[ext_resource type="PackedScene" path="res://scenes/props/cardboard_box.tscn" id="Carton"]
+[ext_resource type="PackedScene" path="res://scenes/props/electrical_switch.tscn" id="Switch"]
+[ext_resource type="Material" path="res://assets/materials/station/trim.tres" id="Trim"]
+[ext_resource type="Material" path="res://assets/materials/station/warm.tres" id="Warm"]
+
+[sub_resource type="BoxMesh" id="Mesh_WestBackTray32"]
+material = ExtResource("Trim")
+size = Vector3(1.48, 0.092, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_WorkDiffuser58"]
+material = ExtResource("Warm")
+size = Vector3(1.41, 0.026, 0.296)
+
+[sub_resource type="BoxShape3D" id="Seal"]
+size = Vector3(0.51, 0.35, 0.1)
+
+[node name="Storage" type="StaticBody3D" groups=["concrete"]]
+
+[node name="WorkTray" type="MeshInstance3D" parent="."]
+position = Vector3(-3.00000, 3.15400, -8.00000)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackTray32")
+
+[node name="WorkDiffuser" type="MeshInstance3D" parent="."]
+position = Vector3(-3.00000, 3.09800, -8.00000)
+layers = 8
+cast_shadow = 0
+mesh = SubResource("Mesh_WorkDiffuser58")
+
+[node name="WorkLight" type="SpotLight3D" parent="."]
+position = Vector3(-3.00000, 3.00000, -8.00000)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(1, 0.86, 0.69, 1)
+light_energy = 1.96
+light_cull_mask = 8
+shadow_enabled = true
+spot_range = 5.36
+spot_attenuation = 1.05
+spot_angle = 66
+spot_angle_attenuation = 1.45
+
+[node name="Switch" parent="." node_paths=PackedStringArray("lights", "diffusers") instance=ExtResource("Switch") groups=["storage"]]
+position = Vector3(-2.45000, 1.43000, -4.75400)
+rotation = Vector3(0, 3.1415927, 0)
+lights = [NodePath("../WorkLight"), NodePath("../Bounce")]
+diffusers = [NodePath("../WorkDiffuser")]
+
+[node name="Rack1" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-5.80000, 0.00000, -13.59000)
+
+[node name="Rack2" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-5.19300, 0.00000, -13.59000)
+
+[node name="Rack3" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-4.58600, 0.00000, -13.59000)
+
+[node name="Rack4" parent="." instance=ExtResource("Shelf")]
+position = Vector3(-3.97900, 0.00000, -13.59000)
+
+[node name="SideRack1" parent="." instance=ExtResource("Shelf")]
+position = Vector3(4.45000, 0.00000, -6.56000)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="SideRack2" parent="." instance=ExtResource("Shelf")]
+position = Vector3(4.45000, 0.00000, -5.95000)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="LowerCarton" parent="." instance=ExtResource("Carton")]
+position = Vector3(-5.75000, 0.00000, -6.00000)
+rotation = Vector3(0, 0.12, 0)
+
+[node name="UpperCarton" parent="." instance=ExtResource("Carton")]
+position = Vector3(-5.75000, 0.34200, -6.00000)
+rotation = Vector3(0, 0.023, 0)
+
+[node name="StockCarton" parent="." instance=ExtResource("Carton")]
+position = Vector3(-4.58600, 1.12810, -13.59000)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="DeliveryCarton" parent="." instance=ExtResource("Carton")]
+position = Vector3(4.45000, 0.62130, -5.95000)
+
+; Bring the targeting face just forward of each rack's solid collision box.
+[node name="Seal" type="CollisionShape3D" parent="StockCarton"]
+position = Vector3(-0.22, 0.17, 0)
+shape = SubResource("Seal")
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Seal" type="CollisionShape3D" parent="DeliveryCarton"]
+position = Vector3(-0.22, 0.17, 0)
+shape = SubResource("Seal")
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Bounce" type="OmniLight3D" parent="."]
+position = Vector3(-3.00000, 1.90000, -10.00000)
+light_cull_mask = 8
+light_color = Color(1, 0.88, 0.73, 1)
+light_energy = 0.156
+light_specular = 0.0
+omni_range = 4.5
+omni_attenuation = 0.65
+
+[node name="SpareKey" parent="." instance=ExtResource("SpareKey")]
+position = Vector3(4.24100, 1.14670, -5.90000)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Locker" parent="." instance=ExtResource("Locker")]
+position = Vector3(-2.80000, 0.00000, -13.56000)
+
+[node name="Toolbox" parent="." instance=ExtResource("Toolbox")]
+position = Vector3(-2.12500, 0.00000, -13.49000)

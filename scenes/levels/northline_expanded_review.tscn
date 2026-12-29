@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/levels/expanded/storage.tscn" id="Storage"]
+[ext_resource type="PackedScene" path="res://scenes/levels/expanded/utility.tscn" id="Utility"]
+[ext_resource type="PackedScene" path="res://scenes/levels/station/workstation.tscn" id="Workstation"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/station/dispensers.tscn" id="Dispensers"]
+
+[ext_resource type="Script" path="res://scripts/expanded/site.gd" id="Power"]
+[ext_resource type="Script" path="res://scripts/props/station_rain.gd" id="Rain"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/station/audio.tscn" id="Audio"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/station/shift.tscn" id="Shift"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/station/encounters.tscn" id="Encounters"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Dusk"]
+sky_top_color = Color(0.009, 0.016, 0.034, 1)
+sky_horizon_color = Color(0.096, 0.135, 0.164, 1)
+sky_curve = 0.42
+ground_horizon_color = Color(0.096, 0.135, 0.164, 1)
+ground_bottom_color = Color(0.014, 0.017, 0.02, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Dusk")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Midnight"]
+background_mode = 2
+sky = SubResource("Sky")
+background_color = Color(0.063, 0.098, 0.155, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.66, 0.86, 1)
+ambient_light_energy = 0.038
+tonemap_mode = 2
+tonemap_exposure = 0.96
+adjustment_enabled = true
+adjustment_saturation = 0.9
+glow_enabled = true
+glow_intensity = 0.27
+glow_hdr_threshold = 1.15
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.052, 0.076, 0.094, 1)
+fog_light_energy = 0.8
+fog_sky_affect = 0.22
+fog_depth_begin = 11.5
+fog_depth_end = 55.0
+fog_depth_curve = 1.28
+
+[node name="GasStation" type="Node3D"]
+script = ExtResource("Power")
+
+[node name="Rain" type="Node3D" parent="."]
+script = ExtResource("Rain")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Midnight")
+
+[node name="Player" parent="." instance=ExtResource("Player")]
+position = Vector3(8.83, 0.02, 0.35)
+rotation = Vector3(0, 2.41, 0)
+
+[node name="Shop" parent="." type="Node3D"]
+
+[node name="Lighting" parent="Shop" type="Node3D"]
+
+[node name="Storefront" parent="." type="StaticBody3D"]
+
+[node name="Storage" parent="." instance=ExtResource("Storage")]
+
+[node name="Utility" parent="." instance=ExtResource("Utility")]
+
+[node name="Forecourt" parent="." type="Node3D"]
+
+[node name="Roadside" parent="." type="Node3D"]
+
+[node name="Retail" parent="." type="Node3D"]
+
+[node name="Workstation" parent="." instance=ExtResource("Workstation")]
+
+[node name="Dispensers" parent="." instance=ExtResource("Dispensers")]
+
+[node name="Staff" parent="." type="StaticBody3D"]
+
+[node name="Parking" parent="." type="Node3D"]
+
+[node name="Crash" parent="." type="Node3D"]
+
+[node name="Anchors" parent="." type="Node3D"]
+
+[node name="Audio" parent="." instance=ExtResource("Audio")]
+
+[node name="Shift" parent="." instance=ExtResource("Shift")]
+
+[node name="Encounters" parent="." instance=ExtResource("Encounters")]
+
+window_zone = Rect2(-8.3, 7.1, 4.8, 2.5)
+stockroom_zone = Rect2(-5.35, -5.6, 2.7, 2.5)

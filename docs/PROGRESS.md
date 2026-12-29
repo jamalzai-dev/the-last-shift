@@ -1,5 +1,14 @@
 # Progress
 
+## Milestone A · NORTHLINE environment closed
+
+- [x] Built the [independent F6 station](NORTHLINE_EXPANSION.md) against the creator’s plan. Preserved the private V2.4 entry points and existing puzzle. No new third-party assets or spend.
+- [x] Fresh import, 35 runtime script checks and six 120-frame headless launches passed. Candidate traversal passed 86 checks and the fresh simulated shift passed 138. Checked skinned geometry and the isolated power cut. [Review evidence](../reviews/northline_expanded/README.md).
+- [x] Ran original station, shift, audio, puzzle, journal, V1, V2 review and three UI resolution regressions. Recorded [Iris Xe measurements](PERFORMANCE.md).
+- [x] The creator positively reviewed the explorable environment and authorized promotion. No itemized manual results supplied. Expanded NORTHLINE now launches on F5.
+- [x] Verified the staged runtime in isolation. Fresh import, controller parse, 120-frame headless and graphical starts, 87 route, 10 pose, 139 graphical shift and 167 original station checks passed. See the [promotion record](../reviews/northline_expanded/verification.txt) for accelerated harness warnings and repeats.
+- [~] Occasional missed refreshes and documented art limitations remain for polish.
+
 `[x]` Completed and verified · `[~]` In progress · `[ ]` Pending · `[!]` Blocked
 
 ## Task 001 · Implementation and automated checks

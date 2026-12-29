@@ -1,0 +1,431 @@
+NORTHLINE • Private Milestone A • automated test excerpts
+Godot 4.8 Stable 6b1d9928d / Mobile D3D12 / Intel Iris Xe / 1280 × 720 for timings
+Desktop playtest and creator acceptance pending. Counts overlap. No screenshots during timings.
+Preservation verified • 102 loose files and project.godot SHA-256 unchanged, approved HEAD and empty index diff.
+
+Fresh runtime copy • import, 35 scripts, six starts, traversal and simulated shift
+import exit 0 issues 0
+visitor_candidate exit 0 issues 0
+visitor exit 0 issues 0
+interior exit 0 issues 0
+kit exit 0 issues 0
+outside exit 0 issues 0
+portal exit 0 issues 0
+products exit 0 issues 0
+receiver exit 0 issues 0
+site exit 0 issues 0
+combination_lock exit 0 issues 0
+interactable exit 0 issues 0
+item_lock exit 0 issues 0
+player_interactor exit 0 issues 0
+item_pickup exit 0 issues 0
+key_inventory exit 0 issues 0
+key_item exit 0 issues 0
+encounters exit 0 issues 0
+maintenance exit 0 issues 0
+shift_text exit 0 issues 0
+shift exit 0 issues 0
+flashlight_controller exit 0 issues 0
+footsteps exit 0 issues 0
+player_controller exit 0 issues 0
+electrical_switch exit 0 issues 0
+interactive_door exit 0 issues 0
+station_audio exit 0 issues 0
+station_lighting exit 0 issues 0
+station_rain exit 0 issues 0
+stock_shelves exit 0 issues 0
+test_controls exit 0 issues 0
+combination exit 0 issues 0
+interaction_hud exit 0 issues 0
+journal exit 0 issues 0
+paper exit 0 issues 0
+shift_hud exit 0 issues 0
+northline exit 0 issues 0
+gas_station exit 0 issues 0
+visitor_v2_review exit 0 issues 0
+asset_showcase exit 0 issues 0
+test_room exit 0 issues 0
+northline_expanded_review exit 0 issues 0
+route exit 0 issues 0
+shiftproof exit 0 issues 0
+
+PASS line counts from each harness. Names starting with release_ use the corrected fleet.
+reg_ refers to existing regressions. shift540 and shift1080 were headless. captures is the graphical story pass.
+reg_audio_review_silent_              84 PASS    DONE errors=0
+reg_journal_review_1280x720_         182 PASS    DONE errors=0
+reg_puzzle_review_1280x720_           78 PASS    DONE errors=0
+reg_shift_review_silent_             142 PASS    DONE errors=0
+reg_station_review_silent_           167 PASS    DONE errors=0
+reg_ui_review_1280x720_               45 PASS    DONE errors=0
+reg_ui_review_1920x1080_              45 PASS    DONE errors=0
+reg_ui_review_960x540_                45 PASS    DONE errors=0
+reg_visitor_review_silent_v1          62 PASS    DONE errors=0
+reg_visitor_review_silent_v2          68 PASS    DONE errors=0
+clean_route                           86 PASS    DONE errors=0
+clean_shiftproof                     138 PASS    DONE errors=0
+shift540                             138 PASS    DONE errors=0
+shift1080                            138 PASS    DONE errors=0
+captures                             144 PASS    DONE errors=0
+release_route                         86 PASS    DONE errors=0
+release_shift                        138 PASS    DONE errors=0
+release_fit                           10 PASS    DONE errors=0
+release_views                         39 PASS    DONE errors=0
+visitor_base                          71 PASS    DONE errors=0
+full_shift                           139 PASS    DONE errors=0
+mip_shift                            139 PASS    DONE errors=0
+release_timing                       139 PASS    DONE errors=0
+
+Blender 5.3.1 • triangles / meshes / materials • fixed
+FLEET hatch 13764 5 12
+FLEET courier 15172 5 12
+FLEET saloon 13892 5 12
+FLEET pickup 14216 5 12
+FLEET wreck 14776 5 12
+
+GLB reimport • width, length, height (m) • 5 meshes, UVs, vertex and corner normals, ground contact • reimport_fixed
+REIMPORT courier [2.496, 5.4805, 2.235] minZ 2.9802322387695312e-08
+REIMPORT hatch [2.242, 4.203, 1.5907] minZ 2.9802322387695312e-08
+REIMPORT pickup [2.478, 5.283, 1.785] minZ 2.9802322387695312e-08
+REIMPORT saloon [2.322, 4.783, 1.4384] minZ 2.9802322387695312e-08
+REIMPORT wreck [3.1508, 4.5916, 1.4672] minZ 2.9802322387695312e-08
+
+Sampled skinned geometry • release_fit
+Station static boxes 201
+Canopy broad A-pose envelope []
+Canopy vertex contacts {  }
+Doorway broad A-pose envelope ["Structure", "Structure", "Hinge"]
+Doorway vertex contacts {  }
+Aisle broad A-pose envelope []
+Aisle vertex contacts {  }
+Width 1.28486108779907 sphere 1.13053643703461 floor min/max -0.00140706531238 0.00140704994556
+
+Traversal • release_route
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS route (8.8, 0.0, -3.35)
+PASS route (6.3, 0.0, -3.35)
+PASS Shop/StaffDoor target
+PASS Shop/StaffDoor swing
+PASS route (6.3, 0.0, -6.25)
+PASS route (8.8, 0.0, -6.25)
+PASS Staff/SideExit target
+PASS Staff/SideExit swing
+PASS route (10.8, 0.0, -6.25)
+PASS limit (10.40729, 0.0, -6.249864)
+PASS one way even during return
+PASS route (11.65, 0.0, -6.25)
+PASS outside cannot reopen
+PASS route (11.55, 0.0, -11.7)
+PASS Utility/PowerDoor target
+PASS Utility/PowerDoor swing
+PASS route (7.3, 0.0, -11.7)
+PASS route (12.44, 0.0, -11.7)
+PASS route (12.44, 0.0, -6.0)
+PASS route (12.44, 0.0, -1.0)
+PASS route (12.44, 0.0, 4.0)
+PASS route (12.44, 0.0, 9.0)
+PASS route (12.44, 0.0, 11.0)
+PASS route (6.0, 0.0, 11.0)
+PASS route (1.0, 0.0, 11.0)
+PASS route (0.0, 0.0, 11.0)
+PASS Storefront/Entrance target
+PASS Storefront/Entrance swing
+PASS route (0.0, 0.0, 7.35)
+PASS route (-5.85, 0.0, 7.35)
+PASS route (-5.85, 0.0, 2.0)
+PASS route (-5.85, 0.0, -3.25)
+PASS route (-4.0, 0.0, -3.25)
+PASS Shop/StorageDoor target
+PASS Shop/StorageDoor swing
+PASS route (-4.0, 0.0, -7.0)
+PASS route (-3.0, 0.0, -12.2)
+PASS route (-3.0, 0.0, -7.0)
+PASS route (-4.0, 0.0, -3.45)
+PASS limit (5.999947, 0.0, -8.174444)
+PASS limit (7.2, 0.0, -8.174444)
+PASS limit (8.319488, 0.000551, -7.775108)
+PASS limit (9.480813, 0.000023, -7.77473)
+PASS limit (4.479444, 0.0, -10.0)
+PASS limit (4.479444, 0.0, -11.6)
+PASS limit (4.479444, 0.0, -13.1)
+PASS limit (-6.188333, 0.0, 3.3)
+PASS limit (22.35992, 0.0, 3.0)
+PASS route (0.0, 0.0, 17.0)
+PASS route (0.0, 0.0, 23.0)
+PASS route (0.0, 0.0, 29.0)
+PASS route (0.0, 0.0, 34.0)
+PASS route (6.0, 0.0, 34.0)
+PASS route (12.0, 0.0, 34.0)
+PASS route (18.0, 0.0, 34.0)
+PASS route (20.0, 0.0, 34.0)
+PASS route (20.0, 0.0, 29.0)
+PASS route (20.0, 0.0, 24.0)
+PASS route (20.0, 0.0, 19.0)
+PASS route (20.0, 0.0, 14.0)
+PASS route (24.0, 0.0, 14.0)
+PASS route (25.23, 0.0, 14.0)
+PASS bank ascent
+PASS bank descent
+PASS route (20.0, 0.0, 14.0)
+PASS route (20.0, 0.0, 9.0)
+PASS route (-33.0, 0.0, 34.0)
+PASS route (-27.0, 0.0, 34.0)
+PASS route (-21.0, 0.0, 34.0)
+PASS route (-15.0, 0.0, 34.0)
+PASS route (-9.0, 0.0, 34.0)
+PASS route (-3.0, 0.0, 34.0)
+PASS route (3.0, 0.0, 34.0)
+PASS route (9.0, 0.0, 34.0)
+PASS route (15.0, 0.0, 34.0)
+PASS route (21.0, 0.0, 34.0)
+PASS route (27.0, 0.0, 34.0)
+PASS route (33.0, 0.0, 34.0)
+PASS route (39.0, 0.0, 34.0)
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+PASS restart
+
+Simulated gameplay highlights • release_shift
+PASS CRT ready
+PASS independent hazards and storm
+PASS CRT off
+PASS isolated power test
+PASS visible restock
+PASS step ANSWER actual ANSWER
+PASS step LISTEN actual LISTEN
+PASS step SILENCE actual SILENCE
+PASS step OPEN actual OPEN
+PASS existing outage directions
+PASS step RESTORED actual RESTORED
+PASS restored lights
+PASS step FIND actual FIND
+PASS visible tool
+PASS Visitor V2 handoff
+PASS through expanded front glass
+PASS journal pauses encounter
+PASS near sight with flashlight
+PASS journal complete
+PASS clean return
+
+Matching sweeps • DATA area FPS p95_ms p99_ms max_ms median_CPU_ms median_GPU_ms median_draws median_primitives
+Memory counters reported as MB by the harness are MiB.
+
+Approved F5 • base
+load+setup_ms 1832.323
+static_MB 160.153077125549 render_MB 508.203125
+DATA shop 60.04 17.04 17.56 17.56 0.70 3.90 229 59514
+DATA journal0 60.37 17.21 22.72 22.72 0.74 5.83 172 33194
+DATA journal1 60.07 16.99 17.04 17.04 0.64 6.45 172 33194
+DATA stock 60.04 17.10 17.35 17.48 0.53 2.12 115 33722
+DATA breaker 60.04 16.92 17.01 17.02 0.41 7.19 49 10626
+DATA rain 60.06 16.92 17.13 17.61 0.97 9.96 423 77783
+DATA beam 60.03 17.01 17.11 17.15 0.44 7.30 66 25406
+elapsed_s 15.653931 frames 940
+restart_ms 1255.473
+
+Intermediate without occlusion • unculled
+load+setup_ms 2114.393
+static_MB 187.782032012939 render_MB 692.390625
+DATA shop 60.03 16.91 17.07 17.23 1.36 8.65 230 111729
+DATA journal0 60.20 16.94 29.38 29.38 1.03 5.68 133 60565
+DATA journal1 60.05 16.91 16.93 16.93 1.18 8.29 133 60565
+DATA stock 60.04 16.90 16.99 17.26 1.03 7.15 149 75839
+DATA staff 60.03 16.90 17.06 17.24 0.55 7.55 125 125743
+DATA service 60.04 16.94 17.11 17.63 1.34 11.07 292 133996
+DATA breaker 60.03 17.02 17.47 23.37 0.78 7.78 49 62195
+DATA rain 60.05 17.05 17.35 17.57 1.96 9.71 477 221370
+DATA parking 60.04 16.98 17.50 38.47 1.27 7.70 211 167823
+DATA road 60.04 17.05 17.38 23.75 0.92 4.71 179 165933
+DATA wreck 60.05 17.00 17.13 17.27 0.81 10.16 61 132823
+DATA beam 60.04 17.00 17.37 17.43 0.98 6.05 125 108907
+elapsed_s 34.643381 frames 2080
+restart_ms 1385.677
+
+Intermediate with occlusion • occ
+load+setup_ms 2605.502
+static_MB 188.532978057861 render_MB 692.390625
+DATA shop 60.04 16.93 18.16 19.16 1.33 6.68 208 107105
+DATA journal0 60.64 16.95 17.07 17.07 0.92 5.30 65 45777
+DATA journal1 60.18 16.85 16.86 16.86 0.95 2.27 65 45777
+DATA stock 60.05 16.99 17.20 44.49 1.43 7.19 117 69329
+DATA staff 60.05 17.02 17.52 19.29 1.98 2.94 102 121723
+DATA service 60.04 17.16 18.24 19.39 1.73 6.59 103 83905
+DATA breaker 60.04 16.99 17.18 17.44 1.44 4.25 49 62195
+DATA rain 60.05 17.03 18.68 18.94 2.82 9.46 428 217278
+DATA parking 60.05 17.05 17.98 60.30 1.86 5.49 162 157267
+DATA road 60.04 17.10 17.25 17.47 2.01 4.45 177 165809
+DATA wreck 60.03 17.04 17.19 17.25 1.74 6.24 61 132823
+DATA beam 60.03 16.91 17.04 17.10 1.37 8.28 125 108907
+elapsed_s 34.637806 frames 2080
+restart_ms 1489.082
+
+Intermediate two sweeps • final_bench
+load+setup_ms 2129.017
+static_MB 189.440435409546 render_MB 702.765625
+DATA shop 60.03 16.98 17.25 17.43 1.36 5.55 210 107993
+DATA journal0 60.19 19.65 20.08 20.08 1.24 6.09 66 46461
+DATA journal1 60.01 16.83 16.95 16.95 1.45 3.66 66 46461
+DATA stock 60.04 16.96 22.09 22.47 1.17 8.46 121 70133
+DATA staff 60.03 16.98 17.16 29.22 1.34 8.03 111 129569
+DATA service 60.03 16.95 17.08 17.36 1.41 6.81 110 86113
+DATA breaker 60.03 16.88 17.03 17.18 1.23 7.68 53 62807
+DATA rain 60.05 17.13 17.30 17.32 2.83 10.08 442 222750
+DATA parking 60.03 17.00 17.35 17.40 1.59 8.06 171 163487
+DATA road 60.04 16.95 17.18 17.33 1.84 9.57 187 176809
+DATA wreck 60.05 17.08 25.74 34.62 1.38 10.30 67 139327
+DATA beam 60.03 17.01 17.33 17.37 1.36 8.13 131 115377
+elapsed_s 34.64405 frames 2080
+DATA shop 60.04 17.17 20.77 21.91 0.88 9.25 193 107325
+DATA journal0 60.05 16.89 16.98 16.98 0.63 6.93 66 46461
+DATA journal1 60.09 16.88 16.99 16.99 0.60 6.08 66 46461
+DATA stock 60.05 17.09 17.58 17.78 1.65 3.98 121 70133
+DATA staff 60.04 17.06 17.19 22.98 1.94 7.42 112 129581
+DATA service 60.03 17.42 18.43 18.65 1.98 6.97 111 86125
+DATA breaker 60.04 17.10 17.70 17.80 1.83 4.90 53 62807
+DATA rain 60.05 16.99 17.19 39.15 2.83 11.42 442 222762
+DATA parking 60.04 17.01 17.36 24.41 1.71 8.93 173 163497
+DATA road 60.04 17.04 17.72 39.21 2.03 9.88 188 176857
+DATA wreck 60.04 17.04 17.24 17.42 1.64 6.28 67 139327
+DATA beam 60.03 17.01 17.30 17.54 1.89 9.71 131 115377
+elapsed_s 69.287179 frames 4160
+restart_ms 1431.973
+
+Texture revision • mip_bench
+load+setup_ms 2103.446
+static_MB 189.436029434204 render_MB 699.203125
+DATA shop 60.03 17.15 17.34 17.46 2.07 7.73 210 107993
+DATA journal0 60.11 17.31 19.74 19.74 1.72 5.24 66 46461
+DATA journal1 59.99 17.00 20.92 20.92 1.33 7.08 66 46461
+DATA stock 60.03 17.09 17.39 17.40 1.79 3.43 121 70133
+DATA staff 60.04 17.22 17.52 18.20 2.02 4.26 111 129569
+DATA service 60.05 17.07 17.38 17.97 1.78 6.24 110 86113
+DATA breaker 60.04 16.97 18.86 20.06 1.43 6.02 53 62807
+DATA rain 60.05 17.03 22.56 33.59 2.72 6.54 442 222750
+DATA parking 60.03 17.11 17.82 26.37 1.78 8.94 171 163487
+DATA road 60.04 17.11 17.56 23.04 2.09 7.55 187 176809
+DATA wreck 60.04 17.05 17.28 17.56 1.74 7.04 67 139327
+DATA beam 60.04 17.07 17.29 17.30 1.56 4.61 131 115377
+elapsed_s 34.643696 frames 2080
+restart_ms 1411.532
+
+Final F6 • release_bench
+load+setup_ms 2203.146
+static_MB 189.430311203003 render_MB 698.453125
+DATA shop 60.04 17.13 19.11 19.99 2.34 10.90 210 107993
+DATA journal0 60.22 17.06 23.86 23.86 1.84 7.50 66 46461
+DATA journal1 60.10 16.97 17.03 17.03 1.93 6.09 66 46461
+DATA stock 60.04 17.00 17.07 17.11 1.96 7.36 121 70133
+DATA staff 60.04 17.10 17.26 17.27 2.10 7.36 111 126385
+DATA service 60.05 17.05 17.22 17.28 2.09 9.77 110 84977
+DATA breaker 60.06 17.05 17.27 17.30 1.75 8.44 53 62807
+DATA rain 60.03 17.05 17.29 17.38 2.40 8.70 442 221250
+DATA parking 60.04 17.09 17.33 17.63 1.86 8.57 171 160955
+DATA road 60.04 16.99 17.16 17.55 2.08 7.14 187 170757
+DATA wreck 60.04 17.07 17.38 17.45 1.89 7.70 67 133261
+DATA beam 60.05 17.00 17.12 17.20 1.71 8.52 131 115377
+elapsed_s 34.640289 frames 2080
+restart_ms 1485.228
+
+Approved F5 sighting route • visitor_base
+Long frame ms=34.661 beat=AISLE seconds=0.0 position=(-1.519828, 0.000264, 3.617608)
+Segment OUTSIDE n=602 fps=60.1190797186986 p95=17.066 max=18.903
+Segment journal n=22 fps=60.0325267144744 p95=17.015 max=28.068
+Segment AISLE n=133 fps=60.0507858074257 p95=19.084 max=34.661
+Segment Idle n=1 fps=60.8494584398199 p95=16.434 max=16.434
+Segment Turn n=74 fps=60.0324824404989 p95=17.163 max=22.98
+Segment Walk n=123 fps=60.0356113675234 p95=17.787 max=20.146
+Segment  n=1 fps=60.8013619505077 p95=16.447 max=16.447
+Segment DOOR n=188 fps=60.0373125510557 p95=17.542 max=23.525
+Segment beam n=107 fps=60.0492066770228 p95=17.091 max=17.643
+Segment hidden n=259 fps=60.0421825310167 p95=16.983 max=17.752
+Route frames=1510 seconds=25.1359430000001 fps=60.0733380084446 p95=17.114 p99=18.883 max=34.661 CPU=0.86699998378754 GPU=10.3889999389648
+
+F6 before texture changes • full_shift
+Long frame ms=37.404 beat=WAITING seconds=0.0 position=(8.83, 0.0, 0.35)
+Long frame ms=37.838 beat=WAITING seconds=0.0 position=(8.83, 0.0, 0.35)
+Long frame ms=31.674 beat=WAITING seconds=0.0 position=(8.83, 0.0, 0.35)
+Long frame ms=35.193 beat=WAITING seconds=0.0 position=(8.83, 0.0, 0.35)
+Long frame ms=32.346 beat=WAITING seconds=0.0 position=(8.83, 0.0, 0.35)
+Long frame ms=39.877 beat=WAITING seconds=0.0 position=(-2.8, 0.0, -12.28)
+Long frame ms=42.124 beat=WAITING seconds=0.0 position=(-2.8, 0.0, -12.28)
+Long frame ms=36.829 beat=WAITING seconds=0.0 position=(-3.62, 0.0, 18.0)
+Long frame ms=42.177 beat=OUTSIDE seconds=1.11666666666667 position=(-5.85, 0.0, 8.32)
+Long frame ms=39.782 beat=CROSSING seconds=1.35 position=(-5.85, 0.0, 8.32)
+Segment hidden n=4610 fps=60.0456988145779 p95=17.067 max=42.124
+Segment OUTSIDE n=178 fps=60.040895270464 p95=17.009 max=42.177
+Segment journal n=22 fps=60.0058369314106 p95=16.844 max=16.922
+Segment AISLE n=74 fps=60.030680545111 p95=17.085 max=17.425
+Segment Idle n=1 fps=59.8802395209581 p95=16.7 max=16.7
+Segment Turn n=74 fps=60.0486556404352 p95=17.538 max=17.978
+Segment Walk n=123 fps=60.0391572454816 p95=17.025 max=39.782
+Segment  n=1 fps=59.5983074080696 p95=16.779 max=16.779
+Segment DOOR n=284 fps=60.038729208419 p95=17.005 max=21.711
+Segment beam n=113 fps=60.053995450777 p95=17.065 max=17.504
+Route frames=5480 seconds=91.2652340000003 fps=60.0447701695476 p95=17.066 p99=17.715 max=42.177 CPU=2.15599989891052 GPU=7.10500001907349
+
+F6 texture revision • mip_shift
+Long frame ms=31.639 beat=WAITING seconds=0.0 position=(8.83, 0.000264, 0.35)
+Long frame ms=36.349 beat=WAITING seconds=0.0 position=(8.83, 0.0, 0.35)
+Segment hidden n=4610 fps=60.0450066631068 p95=17.108 max=36.349
+Segment OUTSIDE n=178 fps=60.0344759782837 p95=17.203 max=21.825
+Segment journal n=22 fps=60.0807266490794 p95=17.216 max=22.131
+Segment AISLE n=74 fps=60.0409576695021 p95=17.084 max=17.391
+Segment Idle n=1 fps=58.2004423233617 p95=17.182 max=17.182
+Segment Turn n=74 fps=60.0679092065435 p95=17.089 max=17.235
+Segment Walk n=123 fps=60.0395675393882 p95=16.965 max=17.515
+Segment  n=1 fps=60.1033778098329 p95=16.638 max=16.638
+Segment DOOR n=284 fps=60.0367238720812 p95=17.049 max=17.287
+Segment beam n=113 fps=60.0477725199074 p95=17.054 max=17.292
+Route frames=5480 seconds=91.2660530000004 fps=60.0442313419643 p95=17.102 p99=17.486 max=36.349 CPU=2.21099996566772 GPU=7.75500011444092
+
+Final F6 narrative and sightings • release_timing
+Long frame ms=35.314 beat=WAITING seconds=0.0 position=(8.83, 0.0, 0.35)
+Segment hidden n=4604 fps=59.9793964780368 p95=17.108 max=35.314
+Segment OUTSIDE n=178 fps=60.0492808929935 p95=17.033 max=20.472
+Segment journal n=22 fps=59.9530186344882 p95=17.307 max=18.382
+Segment AISLE n=74 fps=60.050897192864 p95=17.12 max=17.415
+Segment Idle n=1 fps=59.8121897242658 p95=16.719 max=16.719
+Segment Turn n=74 fps=60.0409089544525 p95=16.914 max=17.042
+Segment Walk n=123 fps=60.0274955211192 p95=16.942 max=17.196
+Segment  n=1 fps=61.7283950617284 p95=16.2 max=16.2
+Segment DOOR n=284 fps=60.040671212422 p95=17.048 max=20.873
+Segment beam n=113 fps=60.034501243458 p95=17.054 max=17.243
+Route frames=5474 seconds=91.2500170000004 fps=59.9890299198517 p95=17.097 p99=18.273 max=35.314 CPU=2.51600003242493 GPU=10.4469995498657
+
+Walkthrough • separate capture
+FRAMES 744
+31.000 s, 1280x720, 24.0 fps, picture only
+h264 verified
+
+Promotion checks • Godot 4.8 Stable • isolated index checkout • unmodified renderer
+import exit 0 issues 0 pass 0
+controller exit 0 issues 0 pass 0
+head exit 0 issues 0 pass 0
+graphic exit 0 issues 0 pass 0
+closure_route exit 0 issues 0 pass 87
+closure_shift exit 0 issues 1 pass 138
+closure_original exit 0 issues 3 pass 167
+closure_fit exit 0 issues 0 pass 10
+a_bench exit 0 issues 0 pass 9
+original_retest exit 0 issues 0 pass 167
+a_story exit 0 issues 0 pass 139
+Fast fixed-FPS shift and station runs reported Jolt job pool pressure. The accelerated WASAPI station run also reported resources at shutdown. Normal-speed WASAPI and graphical repeats passed without those diagnostics.
+The station retest overlapped part of the shift. Use the independent sweep for timing comparisons.
+load+setup_ms 1648.794
+static_MB 189.419401168823 render_MB 698.453125
+DATA shop 60.03 17.17 17.63 17.65 0.91 6.54 209 107981
+DATA journal0 59.92 17.35 17.35 17.35 0.76 5.77 66 46461
+DATA journal1 60.10 17.16 17.49 17.49 0.70 6.83 66 46461
+DATA stock 60.04 17.34 17.61 17.65 0.71 6.25 121 70133
+DATA staff 60.06 17.42 19.19 19.23 0.85 5.92 112 126397
+DATA service 60.04 17.56 18.38 19.17 0.85 6.60 110 84977
+DATA breaker 60.04 17.50 19.34 19.81 0.70 8.31 53 62807
+DATA rain 57.73 20.62 24.87 24.99 1.13 8.09 440 221166
+DATA parking 60.04 17.20 17.90 18.03 0.75 8.56 171 160955
+DATA road 60.03 17.38 18.01 20.80 0.99 8.54 187 170757
+DATA wreck 60.03 17.40 17.83 18.81 0.76 5.57 67 133261
+DATA beam 60.03 17.26 17.67 17.79 0.74 6.60 131 115377
+elapsed_s 34.764826 frames 2080
+restart_ms 1080.63

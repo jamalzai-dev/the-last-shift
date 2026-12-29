@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Milestone A closure
+
+- Added the [private expanded station](docs/NORTHLINE_EXPANSION.md) with six split aisles, four storage rows, employee room, one-way exit, outside breaker, four pumps, eight parking bays, five original vehicles, highway and crash bank.
+- Extended the existing circuit, audio, rain and wet-surface bindings. Retained the approved phone call, blackout, maintenance and three Visitor V2 sightings. Added candidate-only direction overrides, traversal tests, measurements and a [review gallery](reviews/northline_expanded/README.md).
+- Promoted the expansion to F5 after positive creator feedback. Retained the smaller V2.4 layout, V1 and separate review scenes. Pinned legacy tests to their authored station.
+
 ## Unreleased · V2.4 · Visitor production closed
 
 - Recorded 20/20 manual passes. Promoted Visitor V2 to the private F5 build, retained the original F6 fallback and separate V2 review scene, and made the automated route check the configured main scene and loaded model.

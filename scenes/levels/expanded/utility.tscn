@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/key_note.tscn" id="KeyNote"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/breaker_cabinet.tscn" id="Cabinet"]
+[ext_resource type="PackedScene" path="res://scenes/props/electrical_switch.tscn" id="Switch"]
+[ext_resource type="Material" path="res://assets/materials/station/trim.tres" id="Trim"]
+[ext_resource type="Material" path="res://assets/materials/station/steel.tres" id="Steel"]
+[ext_resource type="Material" path="res://assets/materials/station/safety.tres" id="Safety"]
+[ext_resource type="Material" path="res://assets/materials/station/warm.tres" id="Warm"]
+
+[sub_resource type="BoxMesh" id="Mesh_WestBackTray32"]
+material = ExtResource("Trim")
+size = Vector3(1.48, 0.092, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_WorkDiffuser58"]
+material = ExtResource("Warm")
+size = Vector3(1.41, 0.026, 0.296)
+
+[sub_resource type="BoxMesh" id="Mesh_Feed64"]
+material = ExtResource("Steel")
+size = Vector3(0.054, 1.19, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_WarningPlate65"]
+material = ExtResource("Safety")
+size = Vector3(0.77, 0.19, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_Conduit66"]
+material = ExtResource("Steel")
+size = Vector3(0.085, 3, 0.09)
+
+[node name="Utility" type="StaticBody3D" groups=["concrete"]]
+
+[node name="WorkTray" type="MeshInstance3D" parent="."]
+position = Vector3(7.50000, 3.15400, -11.65000)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("Mesh_WestBackTray32")
+
+[node name="WorkDiffuser" type="MeshInstance3D" parent="."]
+position = Vector3(7.50000, 3.09800, -11.65000)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("Mesh_WorkDiffuser58")
+
+[node name="WorkLight" type="SpotLight3D" parent="."]
+position = Vector3(7.50000, 3.00000, -11.65000)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(1, 0.86, 0.69, 1)
+light_energy = 2.04
+light_cull_mask = 2
+shadow_enabled = false
+spot_range = 5.36
+spot_attenuation = 1.05
+spot_angle = 70
+spot_angle_attenuation = 0.91
+
+[node name="Switch" parent="." node_paths=PackedStringArray("lights", "diffusers") instance=ExtResource("Switch") groups=["utility"]]
+position = Vector3(9.94600, 1.43000, -10.48000)
+rotation = Vector3(0, -1.5707963, 0)
+lights = [NodePath("../WorkLight"), NodePath("../Bounce")]
+diffusers = [NodePath("../WorkDiffuser")]
+
+[node name="Cabinet" parent="." instance=ExtResource("Cabinet")]
+position = Vector3(7.29000, 1.51000, -13.99700)
+
+[node name="Main" parent="." instance=ExtResource("Switch")]
+visible = false
+position = Vector3(7.29000, 1.51000, -13.86000)
+scale = Vector3(0.7, 0.7, 0.7)
+collision_layer = 0
+collision_mask = 0
+starts_on = false
+
+[node name="Feed" type="MeshInstance3D" parent="."]
+position = Vector3(7.29000, 2.40500, -13.97500)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("Mesh_Feed64")
+
+[node name="WarningPlate" type="MeshInstance3D" parent="."]
+position = Vector3(7.29000, 2.14000, -13.92400)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("Mesh_WarningPlate65")
+
+[node name="Warning" type="Label3D" parent="."]
+position = Vector3(7.29000, 2.14000, -13.89000)
+layers = 2
+pixel_size = 0.00105
+double_sided = false
+modulate = Color(0.06, 0.072, 0.083, 1)
+text = "HIGH VOLTAGE"
+font_size = 96
+outline_size = 0
+
+[node name="Conduit" type="MeshInstance3D" parent="."]
+position = Vector3(8.66000, 1.50000, -13.93000)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("Mesh_Conduit66")
+
+[node name="Bounce" type="OmniLight3D" parent="."]
+position = Vector3(7.50000, 1.90000, -11.65000)
+light_cull_mask = 2
+light_color = Color(1, 0.88, 0.73, 1)
+light_energy = 0.178
+light_specular = 0.0
+omni_range = 3.8
+omni_attenuation = 0.65
+
+[node name="KeyNote" parent="." instance=ExtResource("KeyNote")]
+position = Vector3(7.77000, 1.56000, -13.99500)
+rotation = Vector3(0, 0, -0.054)

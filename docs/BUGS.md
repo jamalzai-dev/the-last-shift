@@ -1,5 +1,11 @@
 # Bugs
 
+## Milestone A · Candidate review
+
+Resolved during testing — door sweeps halted at the original jamb spacing, an early closer could obstruct a quick reversal, the CRT kept a WAV playback alive under Dummy audio, and an unlit service facade obscured the power door. The door now clears the frame, the emergency closer waits for clearance and the collision gate blocks reversal. Dummy audio skips continuous CRT decoding. The service lights now reach the steel.
+
+Two harness corrections matter when reproducing results. Aim at the exposed right-carton seal, and follow the narrow parking passage beside the dumpsters. The earlier line walked into solid service equipment. [Remaining art, timing and test limits](NORTHLINE_EXPANSION.md) include occasional missed refreshes. The creator accepted the environment for continued development. Defer art limitations to polish.
+
 ## V2.4 · Accepted technical debt
 
 The first Field Journal opening can still miss refreshes. Keep the approved detached-canvas glyph preparation. The creator accepted current performance with this limitation. [First-open measurements](PERFORMANCE.md#v24--approved-private-default) remain the comparison point for future profiling. No change to journal input, layout or timing in V2.4.

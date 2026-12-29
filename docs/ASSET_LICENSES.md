@@ -1,5 +1,17 @@
 # Asset licenses
 
+## Milestone A · Private environment
+
+Cost **$0**. No new third-party assets. The creator supplied the [layout reference](../asset_sources/northline/references/01_northline_master_floor_plan.webp) locally. No external URL, authorship grant or redistribution permission was supplied for it. It guides layout only and stays outside the Godot scan.
+
+| Work | Creator and source | Terms and changes |
+| --- | --- | --- |
+| Hatch, courier, saloon, pickup and wreck | Codex for this project, [original Blender generator](../tools/blender/northline_fleet.py) | Local original geometry, UVs, Principled finishes and separate parts. No external attribution obligation or third-party license added. |
+| Store signs, groceries, bulletin, contact masks, wear, soil and receiver hiss | Codex, [offline generator](../tools/northline_print.py) and [builders](../scripts/expanded/) | Fictional original artwork and noise synthesis. Existing Barlow Condensed Bold under the [OFL notice](../assets/fonts/Barlow-OFL.txt). No broadcast recording or music. |
+| Rooms, service fixtures, vegetation, cartography and wet-surface adaptation | Codex, [candidate](../scenes/levels/northline_expanded_review.tscn) | Original project additions. Reuses the existing CC0 materials, food, checkout, cooler, shelving and fuel assets credited below, including their existing adaptations. |
+
+No private sources were sent out. The inherited audio credits, V1 attribution and unverified V2 generated-output and reference rights still apply. Keep the game, sources, screenshots and video private.
+
 ## V2.4 · Private default
 
 Creator approval covers the current private development build. F5 now depends on the derived Visitor V2 model. Generated-output and reference redistribution rights remain **unverified**. Keep the project, runtime builds and reviews private. Retain V1 attribution and license materials with the fallback. No new third-party assets, costs or license grants in V2.4.

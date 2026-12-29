@@ -1,5 +1,9 @@
 # Art direction
 
+## Milestone A · Working station
+
+Use the [capture set](../reviews/northline_expanded/README.md) to judge the separation between cool grocery lights, the warm staff room, dark receiving bays and the rain. White type, petrol blue and a thin vermilion stripe identify the open station. The wreck’s amber pulse belongs to the car alone. Check near-camera packaging, vehicle seams, soil edges and distant conifers during final polish. The creator positively reviewed this layout.
+
 ## V2.4 · Approved Visitor
 
 Use the [approved V2 silhouette](VISITOR_V2_RUNTIME.md) in the private build. Preserve the asymmetric raised arms, forward lowered head, exposed face, wet hair and distressed motorist clothing. Let the canopy establish the outline, the aisle show the uneven gait and the stockroom reveal the face. The creator accepted the character. Future variation belongs in staging, pose selection, environment lighting and encounter design.
