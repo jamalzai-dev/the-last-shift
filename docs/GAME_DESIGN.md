@@ -1,5 +1,11 @@
 # Game design
 
+## Milestone B · The return slip · Approved F5
+
+The clerk hears someone approaching through the rain. He can already see the lights and asks that they stay on. When the line drops, the shop falls dark. A blank return signature connects a former night attendant to a missing spare. The player can follow the staff records, search four parked vehicles or go directly to the roadside. A damaged recording repeats the caller’s words.
+
+Only the physical spare and the outage authorize entry. The old maintenance puzzle supplies the screwdriver before reset. The familiar store returns, then the footsteps, vent message and approved Visitor sightings. The caller’s fate remains unresolved. [Route and narrative rules](NORTHLINE_PROGRESSION.md).
+
 ## Milestone A · Expanded station
 
 The [F5 route](NORTHLINE_EXPANSION.md) keeps the same three chapters. The office gives the employee a short way out. The return trip crosses the lot to the glazed storefront. The electrical room has one exterior entrance and remains accessible. The crash is environmental evidence only. The existing brass key still belongs to locker 7. No key search, vehicle interaction, pursuit or new scare starts here.

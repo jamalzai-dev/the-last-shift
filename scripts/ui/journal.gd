@@ -118,7 +118,7 @@ func _select(section: Section) -> void:
 func _objectives() -> void:
 	var current: int = _shift.step
 	_label(content, tr("SHIFT UPDATE") if current == Text.Step.LIMIT else tr("CURRENT OBJECTIVE"), "ObjectCaption")
-	_label(content, tr(Text.TASKS[current][0]), "Heading", 46)
+	_label(content, _shift.task_title(current), "Heading", 46)
 	_label(content, _shift.current_instruction(), "Direction")
 	var completed: Array[int] = []
 	for index: int in Text.OBJECTIVES:
@@ -126,6 +126,8 @@ func _objectives() -> void:
 		var done: bool = _shift.search.completed(index) if discovery else index < current
 		if done:
 			completed.append(index)
+	if _shift.investigation:
+		completed = _shift.investigation.finished
 	var dense := completed.size() >= 10
 	if completed.size() > 16:
 		content.add_theme_constant_override("separation", 3)
@@ -141,7 +143,7 @@ func _objectives() -> void:
 	grid.add_theme_constant_override("h_separation", 20)
 	content.add_child(grid)
 	for index in completed:
-		var row := _label(grid, "  /   " + tr(Text.TASKS[index][0]), "Label", 18 if dense else 0)
+		var row := _label(grid, "  /   " + _shift.task_title(index), "Label", 16 if completed.size() > 17 else (18 if dense else 0))
 		row.custom_minimum_size.x = 354
 		row.add_theme_color_override("font_color", STEEL)
 
@@ -167,15 +169,15 @@ func _items() -> void:
 			image.texture = item.preview
 			image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			image.custom_minimum_size = Vector2(280, 168) if owned.size() == 2 else Vector2(335, 230)
+			image.custom_minimum_size = [Vector2(335,230), Vector2(280,168), Vector2(213,108)][mini(owned.size(),3)-1]
 			row.add_child(image)
 		var copy := VBoxContainer.new()
 		copy.size_flags_horizontal = SIZE_EXPAND_FILL
 		copy.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_child(copy)
 		_label(copy, tr(item.category).to_upper(), "ObjectCaption")
-		_label(copy, tr(item.display_name), "Heading", 40 if owned.size() == 2 else 48)
-		_label(copy, tr(item.description), "Direction")
+		_label(copy, tr(item.display_name), "Heading", 32 if owned.size() >= 3 else (40 if owned.size() == 2 else 48))
+		_label(copy, tr(item.description), "Direction", 18 if owned.size() >= 3 else 0)
 
 
 func _documents() -> void:
@@ -183,8 +185,16 @@ func _documents() -> void:
 		_empty(tr("No documents found"))
 		return
 	_label(content, tr("OPEN DOCUMENT"), "ObjectCaption")
+	var list: Container = content
+	if _shift.documents.size() > 6:
+		var grid := GridContainer.new()
+		grid.columns = 2
+		content.add_child(grid)
+		list = grid
 	for doc: Text.Document in _shift.documents:
-		var button := _button(content, tr(Text.DOCUMENTS[doc]), 46 if _shift.documents.size() > 4 else 58)
+		var button := _button(list, tr(Text.DOCUMENTS[doc]), 46 if _shift.documents.size() > 4 else 58)
+		if list != content:
+			button.custom_minimum_size = Vector2(350, 36)
 		button.pressed.connect(_read.bind(doc, button))
 
 
@@ -201,7 +211,7 @@ func _clues() -> void:
 		var entry: Array = Text.CLUES[clue]
 		var body := tr(entry[1])
 		if clue == Text.Clue.WARNING:
-			body = body % tr(Text.LINES[2])
+			body = body % (tr("When it gets dark… don’t turn around.") if _shift.investigation else tr(Text.LINES[2]))
 		if _shift.clues.size() > 4:
 			_label(content, tr(entry[0]), "Heading", 22)
 			_label(content, body, "Direction", 18)

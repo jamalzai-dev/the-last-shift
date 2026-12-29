@@ -1,5 +1,11 @@
 # Architecture
 
+## Milestone B · Optional investigation
+
+[Progression review](../scenes/levels/northline_progression_review.tscn) inherits the expanded A scene. Shift detects the Investigation sibling, delegates call and access events, and keeps one task timer, inventory, document collection, input gate and encounter handoff. The candidate records visited objectives so out-of-order discovery never awards unseen steps. The approved scenes use the original branch.
+
+[Investigation](../scripts/progression/investigation.gd) owns local outage and restoration guards, door wiring, display overrides and on-demand audio. Field installs ray-only layer 4 targets on A’s anchors. Compartment animates openings independently of solid vehicle bodies. Inspection and Records share the note modal. No persistent state, global singleton or duplicate map. [Technical notes](NORTHLINE_PROGRESSION.md).
+
 ## Milestone A · Candidate ownership
 
 The [F5 scene](../scenes/levels/northline_expanded_review.tscn) owns the original V2 adapter through [site.gd](../scripts/expanded/site.gd). The adapter installs the model once. Section builders populate the local scene before child readiness. The controller retains six supply groups and the original switches. Optional shift directions, knock location, east-wall exposure, rain rectangles and shader uniforms default to the approved geometry. No autoload or project setting was added. [Room, interaction and marker contracts](NORTHLINE_EXPANSION.md).

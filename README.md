@@ -1,8 +1,14 @@
 # The Last Shift
 
-## Milestone A · Private default
+## Milestone B · Approved F5 game
 
-**F5** launches [expanded NORTHLINE](scenes/levels/northline_expanded_review.tscn) in Godot 4.8 Stable. Runtime batches appear on play. **F8** stops it. Use **F6** with [the earlier station](scenes/levels/northline.tscn) to replay the smaller layout. [Route and results](docs/NORTHLINE_EXPANSION.md) · [Gallery](reviews/northline_expanded/README.md)
+Open **project.godot** in Godot 4.8 Stable and press **F5** to run [the approved shift](scenes/levels/northline_progression_review.tscn). F8 stops play. The creator passed 17/17 manual checks. Read the clipboard at checkout. Follow the duties, listen through the call and try the exterior ELECTRICAL handle. E interacts, F toggles light, Tab recalls the task and J opens the journal. Space hangs up.
+
+[Playtest and spoilers](docs/NORTHLINE_PROGRESSION.md) · [Gameplay evidence](reviews/northline_progression/README.md)
+
+## Milestone A · Fallback
+
+**F6** runs [expanded NORTHLINE](scenes/levels/northline_expanded_review.tscn) in Godot 4.8 Stable. Runtime batches appear on play. **F8** stops it. Use **F6** with [the earlier station](scenes/levels/northline.tscn) to replay the smaller layout. [Route and results](docs/NORTHLINE_EXPANSION.md) · [Gallery](reviews/northline_expanded/README.md)
 
 Start behind checkout. Follow the clipboard. After the call use F and exit through STAFF or the main doors. Electrical is outside, north along the parking wall. Return through the main doors. The push bar only works from inside. Tab recalls directions. Earlier sections below describe the builds at their respective checkpoints.
 

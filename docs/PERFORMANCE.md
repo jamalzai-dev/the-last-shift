@@ -1,5 +1,11 @@
 # Performance baseline
 
+## Milestone B · Iris Xe review
+
+[Matched sweep and story measurements](NORTHLINE_PROGRESSION.md) · [Per-view data](../reviews/northline_progression/verification.txt). Windows Mobile / D3D12 at 1280 × 720, existing VSync. A and B averaged 59.83 and 60.04 FPS in the same 2,080-frame sweep. Initial setup rose from 1.65 to 1.88 s. The first journal window peaked at 17.35 and 16.92 ms. Render memory snapshots were 698.5 and 691.8 MiB.
+
+B’s full graphical route averaged 59.99 FPS. Frame p95 / p99 / maximum were 17.06 / 17.76 / 33.77 ms. Median render CPU / GPU were 1.00 / 8.52 ms. Occasional missed refreshes remain. Fixed-rate capture and human play are separate from these measurements.
+
 ## Milestone A · F6 measurements
 
 See the [side-by-side report](NORTHLINE_EXPANSION.md) and [recorded runs](../reviews/northline_expanded/verification.txt) for the new 720p Mobile / D3D12 comparison. The original timed V2 route measured 60.07 FPS with 17.11 ms p95, 18.88 ms p99 and a 34.66 ms maximum. The final expanded shift ran 5,474 intervals in 91.25 s at 59.99 FPS with 17.10 ms p95, 18.27 ms p99 and a 35.31 ms maximum. Median render CPU and GPU times were 2.52 ms and 10.45 ms. The routes differ in duration and coverage. The expanded station has higher draw and memory costs and occasional missed refreshes. Runs with captures are excluded from timings. No desktop result has been supplied.

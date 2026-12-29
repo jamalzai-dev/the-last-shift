@@ -1,0 +1,136 @@
+NORTHLINE   /   B private review   /   Godot 4.8 Stable, Windows, Mobile D3D12, Intel Iris Xe
+Automated checks only. See ../../docs/NORTHLINE_PROGRESSION.md for the methods and caveats.
+Selected completed runs. Issues count engine warnings/errors and test failures. Pass counts explicit PASS lines.
+Zero assertions denotes process / diagnostics checks. First nine entries concern the A checkpoint.
+Earlier failed development runs were superseded. Accelerated Jolt and teardown warnings prompted normal-speed repeats.
+Original and expanded regression suites use their own scenes. Film captures include file checks.
+
+import exit 0 issues 0 pass 0
+controller exit 0 issues 0 pass 0
+head exit 0 issues 0 pass 0
+graphic exit 0 issues 0 pass 0
+closure_route exit 0 issues 0 pass 87
+closure_fit exit 0 issues 0 pass 10
+a_bench exit 0 issues 0 pass 9
+original_retest exit 0 issues 0 pass 167
+a_story exit 0 issues 0 pass 139
+reg_audio_review exit 0 issues 0 pass 84
+reg_shift_review exit 0 issues 0 pass 142
+reg_visitor_review exit 0 issues 0 pass 71
+reg_v1 exit 0 issues 0 pass 62
+reg_960x540 exit 0 issues 0 pass 48
+reg_v2 exit 0 issues 0 pass 68
+reg_1280x720 exit 0 issues 0 pass 48
+reg_1920x1080 exit 0 issues 0 pass 48
+reg_station exit 0 issues 0 pass 167
+reg_puzzle exit 0 issues 0 pass 78
+reg_journal exit 0 issues 0 pass 182
+b_ui_960x540 exit 0 issues 0 pass 52
+b_ui_1280x720 exit 0 issues 0 pass 52
+b_ui_1920x1080 exit 0 issues 0 pass 52
+reg_expanded_route exit 0 issues 0 pass 87
+fresh_import exit 0 issues 0 pass 0
+film exit 0 issues 0 pass 408
+fresh_controller exit 0 issues 0 pass 0
+fresh_main exit 0 issues 0 pass 0
+fresh_test_room exit 0 issues 0 pass 0
+fresh_asset_showcase exit 0 issues 0 pass 0
+fresh_northline_progression_review exit 0 issues 0 pass 0
+fresh_northline exit 0 issues 0 pass 0
+fresh_gas_station exit 0 issues 0 pass 0
+fresh_visitor_v2_review exit 0 issues 0 pass 0
+standalone_a exit 0 issues 0 pass 0
+standalone_b exit 0 issues 0 pass 0
+reg_expanded_shift exit 0 issues 0 pass 139
+b_bench exit 0 issues 0 pass 9
+final_b exit 0 issues 0 pass 356
+final_edges exit 0 issues 0 pass 73
+
+a_bench
+DATA view fps p95_ms p99_ms max_ms median_cpu_ms median_gpu_ms median_draws median_primitives
+load+setup_ms 1648.794
+static_MB 189.419401168823 render_MB 698.453125
+DATA shop 60.03 17.17 17.63 17.65 0.91 6.54 209 107981
+DATA journal0 59.92 17.35 17.35 17.35 0.76 5.77 66 46461
+DATA journal1 60.10 17.16 17.49 17.49 0.70 6.83 66 46461
+DATA stock 60.04 17.34 17.61 17.65 0.71 6.25 121 70133
+DATA staff 60.06 17.42 19.19 19.23 0.85 5.92 112 126397
+DATA service 60.04 17.56 18.38 19.17 0.85 6.60 110 84977
+DATA breaker 60.04 17.50 19.34 19.81 0.70 8.31 53 62807
+DATA rain 57.73 20.62 24.87 24.99 1.13 8.09 440 221166
+DATA parking 60.04 17.20 17.90 18.03 0.75 8.56 171 160955
+DATA road 60.03 17.38 18.01 20.80 0.99 8.54 187 170757
+DATA wreck 60.03 17.40 17.83 18.81 0.76 5.57 67 133261
+DATA beam 60.03 17.26 17.67 17.79 0.74 6.60 131 115377
+elapsed_s 34.764826 frames 2080
+restart_ms 1080.63
+
+b_bench
+DATA view fps p95_ms p99_ms max_ms median_cpu_ms median_gpu_ms median_draws median_primitives
+load+setup_ms 1884.02
+static_MB 190.942190170288 render_MB 691.765625
+DATA shop 60.04 16.97 17.17 17.39 0.97 5.11 209 107981
+DATA journal0 60.08 16.90 16.92 16.92 0.88 4.79 66 46461
+DATA journal1 60.09 17.01 17.04 17.04 0.80 1.91 66 46461
+DATA stock 60.03 17.04 17.21 17.24 0.96 3.01 121 70133
+DATA staff 60.02 17.33 20.41 21.41 1.02 5.99 131 125913
+DATA service 60.03 17.18 17.48 17.51 0.91 5.56 113 85085
+DATA breaker 60.04 17.33 17.58 17.70 0.71 7.85 53 62807
+DATA rain 60.05 17.23 17.51 17.52 1.23 8.98 449 221274
+DATA parking 60.03 17.20 17.43 17.45 0.89 8.72 187 161919
+DATA road 60.05 17.28 17.55 17.91 0.98 8.04 225 172593
+DATA wreck 60.05 17.40 17.54 17.56 0.85 8.47 91 133859
+DATA beam 60.03 17.33 17.68 17.71 0.77 8.59 138 115377
+elapsed_s 34.644127 frames 2080
+restart_ms 1061.343
+
+a_story
+Graphical shift, timing excludes scene setup
+Long frame ms=37.439 beat=WAITING seconds=0.0 position=(8.83, 0.0, 0.35)
+Long frame ms=32.832 beat=DONE seconds=1.01666666666667 position=(-5.836654, 0.0, -3.340064)
+Segment hidden n=4611 fps=60.0242666745781 p95=17.257 max=37.439
+Segment OUTSIDE n=178 fps=60.0376348274947 p95=17.032 max=17.31
+Segment journal n=22 fps=60.0379330577046 p95=16.942 max=17.354
+Segment AISLE n=74 fps=60.0490454636192 p95=16.912 max=16.967
+Segment Idle n=1 fps=60.3463882686621 p95=16.571 max=16.571
+Segment Turn n=74 fps=60.0440268770047 p95=16.997 max=17.994
+Segment Walk n=123 fps=60.0377505660876 p95=17.031 max=17.386
+Segment  n=1 fps=58.9414122362372 p95=16.966 max=16.966
+Segment DOOR n=284 fps=60.0325993925293 p95=16.961 max=17.374
+Segment beam n=113 fps=60.0508678678966 p95=17.092 max=23.093
+Route frames=5481 seconds=91.3096769999997 fps=60.0264964249082 p95=17.234 p99=17.565 max=37.439 CPU=1.00600004196167 GPU=7.24200010299683
+
+final_b
+Graphical shift, timing excludes scene setup
+ready_ms 1983.864
+Long frame ms=31.568 beat=WAITING seconds=0.0 position=(6.22, 0.0, 3.36)
+Long frame ms=33.769 beat=WAITING seconds=0.0 position=(8.19, 0.0, -7.49)
+Peak by task ms { "READ": 21.293, "Record": 19.243, "COLLECT": 24.948, "STOCK": 21.854, "CHECK": 17.341, "LOG": 20.951, "WAIT": 23.456, "ANSWER": 17.587, "LISTEN": 31.624, "PROBE": 27.789, "HUNT": 33.818, "Journal": 26.852, "BRING": 17.526, "FIND": 17.244, "LOCKER": 16.976, "CODE": 17.404, "BOX": 17.362, "TOOL": 17.064, "OPEN": 17.231, "RESET": 17.34, "RESTORED": 18.152, "FOOTSTEPS": 17.306, "MESSAGE": 17.251, "WINDOW": 17.214, "RETURN": 28.039, "LIMIT": 17.112 } Voice dB -6.58902549743652
+Segment hidden n=7451 fps=59.9891364190643 p95=17.072 max=33.769
+Segment OUTSIDE n=182 fps=60.0322062891322 p95=16.917 max=17.405
+Segment journal n=92 fps=60.0327831198254 p95=16.966 max=26.856
+Segment AISLE n=74 fps=60.0725416530015 p95=18.647 max=19.409
+Segment Idle n=1 fps=59.9592277251469 p95=16.678 max=16.678
+Segment Turn n=74 fps=60.038132327289 p95=16.968 max=17.104
+Segment Walk n=123 fps=60.0363732563827 p95=16.917 max=17.034
+Segment  n=1 fps=59.8479861152672 p95=16.709 max=16.709
+Segment DOOR n=284 fps=60.0271051970792 p95=17.031 max=17.86
+Segment beam n=113 fps=60.062550096419 p95=16.988 max=22.643
+Route frames=8395 seconds=139.929131 fps=59.9946554374015 p95=17.062 p99=17.755 max=33.769 CPU=0.99599999189377 GPU=8.51799964904785
+ready_ms 1419.601
+
+Alternate route and fresh scene assertions (repeated lines omitted)
+PASS new shift locked
+PASS evidence reset
+PASS no early repair
+PASS locked from start
+PASS key in reach
+PASS key retired
+PASS no duplicate
+PASS early key waits
+PASS early key and skip
+PASS no optional clues required
+PASS caption without playback
+PASS step PROBE actual PROBE
+PASS return instruction
+PASS skip door probe and all evidence

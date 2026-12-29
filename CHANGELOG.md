@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Milestone B closed
+
+- Built an [inherited F6 shift](docs/NORTHLINE_PROGRESSION.md) on local A checkpoint 7c57fbb. Added the captioned call, one-shot outage, restricted electrical access, staff records, four vehicle searches, crash evidence and ELEC-02.
+- Adapted the existing toolbox and screwdriver sequence to gate restoration. Added journal history, ID and replayable dashcam audio. Retained the existing Visitor V2 endpoint.
+- Captured 52 Godot stills and a short cut. Verified the route, alternatives, regressions and Iris Xe performance. Creator passed 17/17 manual checks and approved promotion to F5.
+
 ## Unreleased · Milestone A closure
 
 - Added the [private expanded station](docs/NORTHLINE_EXPANSION.md) with six split aisles, four storage rows, employee room, one-way exit, outside breaker, four pumps, eight parking bays, five original vehicles, highway and crash bank.

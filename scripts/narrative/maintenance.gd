@@ -60,7 +60,7 @@ func allow_input(available: bool) -> void:
 	tag.enabled = available and Clue.PUMP not in shift.clues
 	note.enabled = available and locker.state == locker.State.OPEN
 	tool.component.enabled = available and _lid_open and tool.visible
-	screws.enabled = available and (screws.locked or _exposed)
+	screws.enabled = available and (screws.locked or _exposed) and (not shift.investigation or shift.investigation.restored)
 
 
 func next_step() -> Text.Step:

@@ -6,6 +6,7 @@ const Step := Text.Step
 const Document := Text.Document
 const Clue := Text.Clue
 
+@onready var investigation: Node = get_node_or_null("../Investigation")
 var inventory := KeyInventory.new()
 var directions: Dictionary = {}
 var knocks_at := Vector3(-2.6, 1.5, 4.65)
@@ -69,6 +70,8 @@ func _ready() -> void:
 	_panel = _bind(cabinet, Step.OPEN, tr("Main breaker"), tr("Open cabinet"))
 	dairy.top_row.visible_instance_count = dairy.top_start
 	clock.timeout.connect(_timeout)
+	if investigation:
+		investigation.bind(self)
 	_enter(Step.READ)
 
 
@@ -85,6 +88,8 @@ func _bind(body: Node, task: Text.Step, title: String, action: String) -> Intera
 
 func _enter(next: Text.Step, completed := "", notify := true) -> void:
 	clock.stop()
+	if investigation:
+		investigation.leaving(step, next)
 	step = next
 	if step == Step.ANSWER:
 		chapter = Chapter.CALL
@@ -96,6 +101,8 @@ func _enter(next: Text.Step, completed := "", notify := true) -> void:
 	_paper.enabled = step < Step.WAIT or step >= Step.FIND
 	search.allow_input(_can_browse())
 	pickup.component.enabled = pickup.visible and _can_browse()
+	if investigation:
+		investigation.sync()
 	if notify:
 		_show_task(completed)
 	elif step == Step.SILENCE:
@@ -104,7 +111,17 @@ func _enter(next: Text.Step, completed := "", notify := true) -> void:
 	objective_changed.emit(step)
 
 
+func task_title(task: Text.Step) -> String:
+	if investigation:
+		return investigation.title(task)
+	return tr(Text.TASKS[task][0])
+
+
 func current_instruction() -> String:
+	if investigation:
+		var override: String = investigation.instruction()
+		if override:
+			return override
 	if step == Step.FIND and Document.MEMO in documents:
 		return tr("Look above the delivery box on the right shelf in the stockroom.")
 	if step == Step.CODE and Document.MAINTENANCE in documents:
@@ -121,7 +138,7 @@ func current_instruction() -> String:
 
 
 func _show_task(completed := "", recall := false) -> void:
-	hud.objective(chapter, tr(Text.TASKS[step][0]), current_instruction(), completed, recall, step)
+	hud.objective(chapter, task_title(step), current_instruction(), completed, recall, step)
 
 
 func _can_browse() -> bool:
@@ -130,15 +147,18 @@ func _can_browse() -> bool:
 
 
 func _found(item: KeyItem) -> void:
+	if investigation and item.id == &"elec_02":
+		investigation.recovered(item)
+		return
 	progress_search(false)
 	var toast: Tween = hud.found(item)
-	if step >= Step.FIND:
+	if step >= Step.FIND or investigation:
 		toast.tween_callback(_show_task)
 
 
 func progress_search(notify := true) -> void:
 	if step >= Step.FIND and step < Step.WINDOW:
-		_enter(search.next_step(), "", notify)
+		_enter(investigation.next_task() if investigation else search.next_step(), "", notify)
 
 
 func reach(destination: Text.Step) -> void:
@@ -149,6 +169,10 @@ func reach(destination: Text.Step) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if investigation and step == Step.LISTEN and event.is_action_pressed(&"ui_accept") and ray.accepts_gameplay_input():
+		investigation.disconnect_call()
+		get_viewport().set_input_as_handled()
+		return
 	var toggle := event.is_action_pressed(&"journal")
 	var cancel := event.is_action_pressed(&"ui_cancel")
 	if search.wheels.visible:
@@ -158,6 +182,8 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed(&"interact") or cancel:
 			_close_note()
 		elif toggle and journal.visible:
+			if investigation:
+				investigation.stop_review()
 			hud.close_document()
 			_close_journal()
 		get_viewport().set_input_as_handled()
@@ -210,6 +236,8 @@ func _review(doc: Text.Document) -> void:
 	if journal.visible:
 		journal.hide_page()
 	hud.show_document(doc, step)
+	if investigation:
+		investigation.present(doc)
 
 
 func _open_note(prop: Interactable) -> void:
@@ -232,6 +260,8 @@ func read_paper(doc: Text.Document, prop: Interactable = null) -> void:
 
 
 func _close_note() -> void:
+	if investigation:
+		investigation.stop_review()
 	hud.close_document()
 	if journal.visible:
 		journal.return_to_documents()
@@ -278,16 +308,25 @@ func _use(actor: CharacterBody3D, prop: Interactable) -> void:
 		Step.ANSWER:
 			audio.stop_cue()
 			_enter(Step.LISTEN, tr("Call connected"))
-			clock.start(Text.PAUSES[0])
+			if investigation:
+				investigation.call_start()
+			else:
+				clock.start(Text.PAUSES[0])
 		Step.OPEN:
+			if investigation and not investigation.can_repair():
+				return
 			prop.enabled = false
 			pickup.component.enabled = false
 			search.allow_input(false)
 			_swing(true)
 		Step.RESET:
+			if investigation and not investigation.can_repair():
+				return
 			breaker.set_power(true)
 			breaker.sound.play()
 			station.restore_supply()
+			if investigation:
+				investigation.restarted()
 			_enter(Step.RESTORED, tr("Breaker reset"))
 			_swing(false)
 			clock.start(4.5)
@@ -323,7 +362,10 @@ func _timeout() -> void:
 			_cue(&"ring", phone.position)
 			clock.start(ring_interval)
 		Step.LISTEN:
-			_dialogue()
+			if investigation:
+				investigation.next_line()
+			else:
+				_dialogue()
 		Step.SILENCE:
 			clues.append(Clue.BLACKOUT)
 			station.cut_supply()

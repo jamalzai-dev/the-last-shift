@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/northline_expanded_review.tscn" id="Station"]
+[ext_resource type="Script" path="res://scripts/progression/investigation.gd" id="Case"]
+
+[node name="GasStation" instance=ExtResource("Station")]
+
+[node name="Investigation" type="Node" parent="."]
+script = ExtResource("Case")
+
+[node name="Voice" type="AudioStreamPlayer" parent="Investigation"]
+bus = &"Voice"
+volume_db = -3.0
+
+[node name="Feedback" type="AudioStreamPlayer" parent="Investigation"]
+bus = &"Interactions"
+volume_db = -7.0

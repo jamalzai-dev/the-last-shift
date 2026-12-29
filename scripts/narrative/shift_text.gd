@@ -1,12 +1,15 @@
 extends RefCounted
 
 enum Chapter { ROUTINE, CALL, FAILURE }
-enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, OPEN, RESET, RESTORED, FOOTSTEPS, FIND, LOCKER, CODE, BOX, TOOL, MESSAGE, WINDOW, RETURN, LIMIT }
+enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, PROBE, HUNT, BRING, OPEN, RESET, RESTORED, FOOTSTEPS, FIND, LOCKER, CODE, BOX, TOOL, MESSAGE, WINDOW, RETURN, LIMIT }
 
-enum Document { CHECKLIST, BACK, SIDE, MEMO, MAINTENANCE, MESSAGE }
+enum Document { CHECKLIST, BACK, SIDE, MEMO, MAINTENANCE, MESSAGE,
+	HANDOVER, REGISTER, ROTA, CARGO, ROAD_BAG, SERVICE, BADGE, WALLET, RECORDING, TRACKS }
 enum Clue { KNOCK, WARNING, BLACKOUT, STEPS, PUMP, LOCKER }
 const DOCUMENTS := ["Closing checklist", "Delivery slip   /   Back shelf", "Delivery slip   /   Right shelf", "Staff memo",
-	"Maintenance note", "Handwritten message"]
+	"Maintenance note", "Handwritten message",
+	"Shift handover", "Key register", "June’s rota", "Van manifest", "Travel bag",
+	"Service ticket", "Staff ID", "Photograph", "Dashcam audio", "Boot prints"]
 const MAINTENANCE := "For the toolbox, use both digits on the yellow pump service tag, then this locker’s number. Keep the zero. The loose vent behind checkout needs fixing."
 const MESSAGE := "The phone rang again.\n\nThis time, I knew what it was going to say.\n\nSomething is wrong with this place.\n\nI need to get out."
 const MEMO := "The spare key is in the stockroom. Check the shelf above the delivery box on the right."
@@ -26,6 +29,9 @@ const SIDE_NOTE := "The bell outside is broken again. If the driver comes back f
 
 const TITLES := ["I   CLOSING TIME", "II   THE CALL", "III   LIGHTS OUT"]
 const TASKS := {
+	Step.PROBE: ["Investigate the Power Room", "Use F. Leave through STAFF or the front. Follow the parking wall to ELECTRICAL."],
+	Step.HUNT: ["Find the Power Room Key", "Go in through the front. Check the records in STAFF behind checkout."],
+	Step.BRING: ["Return to the Power Room", "Use the yellow key at ELECTRICAL on the parking wall."],
 	Step.READ: ["Read the checklist", "Look down at the clipboard next to the phone."],
 	Step.COLLECT: ["Get the milk", "Go to the stockroom. Take the top box from the stack on the floor."],
 	Step.STOCK: ["Restock the milk shelf", "Go to aisle 03, Dairy. Fill the empty top shelf facing the counter."],

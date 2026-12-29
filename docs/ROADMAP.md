@@ -1,9 +1,13 @@
 # Roadmap
 
+## Milestone B · Closed
+
+- [x] Creator passed all 17 manual checks. Promoted [The return slip](NORTHLINE_PROGRESSION.md) to F5.
+- [ ] Rework encounter pacing separately. Task 014 remains deferred.
+
 ## Milestone A · Environment closed
 
 - [x] Promoted [expanded NORTHLINE](NORTHLINE_EXPANSION.md) after positive creator review. Environmental polish is deferred.
-- [ ] Milestone B will investigate the missing key and revise the outage. Encounter variation and survival remain deferred.
 
 ## Current milestone
 

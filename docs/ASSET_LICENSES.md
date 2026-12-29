@@ -1,5 +1,16 @@
 # Asset licenses
 
+## Milestone B · Private review only
+
+Additional spend **$0**. Keep project and review media private. Existing generated-output, reference and Visitor V2 redistribution restrictions continue. No public distribution clearance is asserted.
+
+| Files | Origin and treatment | Use |
+| --- | --- | --- |
+| [night_call.wav](../assets/audio/investigation/night_call.wav), [road_echo.wav](../assets/audio/investigation/road_echo.wav) | OpenAI Sound, catalog male voice, project dialogue from the creator’s brief. No identifiable voice imitation. Mono 24 kHz conversion, telephone band 320–3,450 Hz, noise, breathing and impact treatment. Shorter edit of the same take for the recorder. | Creator-approved synthetic performance for private use. Dry source and continuation data stay in ignored local build storage. Revisit rights before release. |
+| relay.wav, hatch_latch.wav, paper_turn.wav, tumbler.wav under assets/audio/investigation | Original local synthesis in [northline_audio.py](../tools/northline_audio.py) with Python and NumPy. No external samples. | Project-created effects. |
+| Electrical key, tags, papers, props, vehicle internals, credential and waveform | Original project geometry, text and native Godot controls over A assets. [Inventory preview](../assets/textures/electrical_key.png) rendered with [progression_key.gd](../tools/progression_key.gd). Fictional badge. | Same private project restrictions as the underlying assets. |
+| [Review stills and cut](../reviews/northline_progression/README.md) | Godot player camera, edited game sound and FFmpeg encode. Existing weather, fonts, model and Visitor terms unchanged. | Internal creator review only. |
+
 ## Milestone A · Private environment
 
 Cost **$0**. No new third-party assets. The creator supplied the [layout reference](../asset_sources/northline/references/01_northline_master_floor_plan.webp) locally. No external URL, authorship grant or redistribution permission was supplied for it. It guides layout only and stays outside the Godot scan.

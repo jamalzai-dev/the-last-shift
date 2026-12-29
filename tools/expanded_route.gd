@@ -4,7 +4,7 @@ func run() -> void:
 	root.unfocusable = true
 	station_path = "res://scenes/levels/northline_expanded_review.tscn"
 	await start()
-	check(scene.scene_file_path == ProjectSettings.get_setting("application/run/main_scene"), "expanded station is F5")
+	check(scene.scene_file_path == station_path, "expanded fallback")
 	await route()
 	await release_station()
 	await start()

@@ -1,5 +1,11 @@
 # Bugs
 
+## Milestone B · Closure
+
+Resolved during development — four imported pump screens and the handset had emissive materials outside the switched groups. The candidate now disables these per instance during the cut and restores prior overrides. Normal and alternate paths passed [verification](../reviews/northline_progression/verification.txt).
+
+Accepted for current play — occasional two-refresh frames, small roadside target discoverability, synthetic voice balance, simplified panel motion and A’s existing environmental polish items. Accelerated physics runs showed Jolt pressure. Final real-time repeats completed without diagnostics. No known progression blocker in the tested routes.
+
 ## Milestone A · Candidate review
 
 Resolved during testing — door sweeps halted at the original jamb spacing, an early closer could obstruct a quick reversal, the CRT kept a WAV playback alive under Dummy audio, and an unlit service facade obscured the power door. The door now clears the frame, the emergency closer waits for clearance and the collision gate blocks reversal. Dummy audio skips continuous CRT decoding. The service lights now reach the steel.

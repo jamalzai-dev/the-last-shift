@@ -1,5 +1,13 @@
 # Progress
 
+## Milestone B · Closed
+
+- [x] The creator passed 17/17 manual acceptance tests and approved the call, blackout, investigation, vehicles, key recovery, restoration, functionality and performance. Retain the accepted synthetic telephone take.
+- [x] Promoted [the progression scene](NORTHLINE_PROGRESSION.md) to F5. A remains available by F6 at checkpoint 7c57fbbd8bd60d35a8fa09dafcdc2325863d5215.
+- [x] Checked the staged project in isolation. Fresh import, controller parse, 120-frame headless and graphical startup and nine benchmark checks passed. Measured 60.04 FPS in 2,080 frames.
+- [x] Earlier automated review passed 356 graphical shift, 73 alternate-path and 52 interface checks per size. Recorded 59.99 FPS over 8,395 frames on Iris Xe. [Review](../reviews/northline_progression/README.md).
+- [ ] The creator found the three Visitor beats predictable and too visible. Address encounter pacing separately. Task 014 remains deferred.
+
 ## Milestone A · NORTHLINE environment closed
 
 - [x] Built the [independent F6 station](NORTHLINE_EXPANSION.md) against the creator’s plan. Preserved the private V2.4 entry points and existing puzzle. No new third-party assets or spend.

@@ -1,5 +1,11 @@
 # UI and controls
 
+## Milestone B · Approved F5
+
+The receiver has timed subtitles including sound cues. Space or Enter hangs up. Tab and J track the current lead. E opens a compartment, a second E examines it and closing the record returns the panel. The key gets pickup feedback and its own Items entry. The existing journal supports three items, sixteen documents and the visited task history. Reopen Dashcam audio for playback and transcript. Closing it stops audio and returns focus.
+
+Verified 52 checks per size at 960 × 540, 1280 × 720 and 1920 × 1080. [Captures](../reviews/northline_progression/README.md).
+
 The prototype opens directly into first person with the cursor captured. A small center dot becomes brighter over a valid target. The contextual prompt appears near the lower center.
 
 | Input | Expected response |
