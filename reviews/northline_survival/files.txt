@@ -1,0 +1,86 @@
+THE LAST SHIFT  /  MILESTONE D  /  WORKING TREE
+Compared with approved C at bb5f7aeeeac54b256a64cf32a491a9b0c3396959
+The existing J and Tab serialization is unstaged. The D change within project.godot adds crouch.
+The F5 change belongs to C. No staged D files, no remote push.
+Excluded from this list are 210 earlier loose files, imported caches, build logs and raw Movie Maker captures.
+
+Modified tracked files (18)
+CHANGELOG.md
+README.md
+docs/ARCHITECTURE.md
+docs/ART_DIRECTION.md
+docs/ASSET_LICENSES.md
+docs/ASSET_PIPELINE.md
+docs/BUGS.md
+docs/GAME_DESIGN.md
+docs/PERFORMANCE.md
+docs/PROGRESS.md
+docs/ROADMAP.md
+docs/UI_UX.md
+project.godot
+scripts/expanded/interior.gd
+scripts/interaction/player_interactor.gd
+scripts/narrative/shift.gd
+scripts/player/player_controller.gd
+tools/expanded_benchmark.gd
+
+New candidate and review files (59)
+docs/HIDING_AND_SURVIVAL.md
+reviews/northline_survival/README.md
+reviews/northline_survival/arrival.png
+reviews/northline_survival/cabinet.png
+reviews/northline_survival/capture.png
+reviews/northline_survival/checkout.png
+reviews/northline_survival/comfort.png
+reviews/northline_survival/door.png
+reviews/northline_survival/escape.png
+reviews/northline_survival/failure.png
+reviews/northline_survival/files.txt
+reviews/northline_survival/final_chase.mp4
+reviews/northline_survival/final_retry.mp4
+reviews/northline_survival/hide.mp4
+reviews/northline_survival/indoor.png
+reviews/northline_survival/inside_Cabinet.png
+reviews/northline_survival/inside_Locker.png
+reviews/northline_survival/inspect.png
+reviews/northline_survival/letter.mp4
+reviews/northline_survival/locker.png
+reviews/northline_survival/lot_escape.png
+reviews/northline_survival/manifest.png
+reviews/northline_survival/outdoor_cover.png
+reviews/northline_survival/outside.png
+reviews/northline_survival/rain.png
+reviews/northline_survival/restored_shop.png
+reviews/northline_survival/retry.png
+reviews/northline_survival/routes.svg
+reviews/northline_survival/search.png
+reviews/northline_survival/seen.mp4
+reviews/northline_survival/stalk.png
+reviews/northline_survival/stock_chase.png
+reviews/northline_survival/stock_door.png
+reviews/northline_survival/verification.txt
+scenes/levels/northline_floor.res
+scenes/levels/northline_survival_review.tscn
+scripts/survival/checkpoint.gd
+scripts/survival/checkpoint.gd.uid
+scripts/survival/floor.gd
+scripts/survival/floor.gd.uid
+scripts/survival/gait.gd
+scripts/survival/gait.gd.uid
+scripts/survival/hiding.gd
+scripts/survival/hiding.gd.uid
+scripts/survival/hunter.gd
+scripts/survival/hunter.gd.uid
+scripts/survival/motor.gd
+scripts/survival/motor.gd.uid
+scripts/survival/overlay.gd
+scripts/survival/overlay.gd.uid
+scripts/survival/refuge.gd
+scripts/survival/refuge.gd.uid
+scripts/survival/routes.gd
+scripts/survival/routes.gd.uid
+scripts/survival/survival.gd
+scripts/survival/survival.gd.uid
+tools/survival_bake.gd
+tools/survival_review.gd
+tools/survival_routes.gd

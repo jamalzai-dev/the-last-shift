@@ -30,7 +30,7 @@ var began := 0
 func run() -> void:
 	root.unfocusable = true
 	station_path = "res://scenes/levels/northline_horror_review.tscn"
-	check(station_path==ProjectSettings.get_setting("application/run/main_scene"),"approved horror is F5")
+	check(ResourceLoader.exists(station_path) and ProjectSettings.get_setting("application/run/main_scene")=="res://scenes/levels/northline_survival_review.tscn","C fallback and approved survival F5")
 	for arg in args:
 		if arg.begins_with("seed="): route_seed = int(arg.get_slice("=",1))
 		if arg.begins_with("only="): selected = arg.get_slice("=",1)

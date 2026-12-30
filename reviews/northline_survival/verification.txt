@@ -1,0 +1,457 @@
+THE LAST SHIFT  /  NORTHLINE  /  PRIVATE REVIEW
+Godot 4.8 Stable · Intel Iris Xe · Mobile D3D12 · Windows
+Approved C bb5f7aeeeac54b256a64cf32a491a9b0c3396959
+D is a separate, uncommitted F6 candidate. No exported executable or creator verdict for D.
+Selected completed passes from build/milestone_d. Labels correspond to local log basenames.
+Issues counts include engine errors, script errors, warnings and failed assertions. Startup checks have no PASS counter.
+Individual scripts reuse setup assertions. Do not add their totals as unique coverage.
+
+Approved C staged copy and fresh comparison
+-------------------------------------------
+import exit 0 issues 0 pass 0
+player exit 0 issues 0 pass 0
+head exit 0 issues 0 pass 0
+graphic exit 0 issues 0 pass 0
+c_bench exit 0 issues 0 pass 9
+c_lib exit 0 issues 0 pass 95
+c_route exit 0 issues 0 pass 360
+
+Fallbacks and regression suites on isolated C
+---------------------------------------------
+reg_station_review exit 0 issues 0 pass 167
+reg_expanded_route exit 0 issues 0 pass 87
+reg_audio_review exit 0 issues 0 pass 84
+reg_journal_review exit 0 issues 0 pass 60
+reg_puzzle_review exit 0 issues 0 pass 78
+reg_shift_review exit 0 issues 0 pass 142
+reg_expanded_shift exit 0 issues 0 pass 139
+reg_visitor_review exit 0 issues 0 pass 71
+reg_progression_review exit 0 issues 0 pass 357
+reg_ward_review exit 0 issues 0 pass 95
+reg_v1 exit 0 issues 0 pass 62
+reg_v2 exit 0 issues 0 pass 68
+reg_ui_review_960x540 exit 0 issues 0 pass 48
+reg_progression_ui_960x540 exit 0 issues 0 pass 46
+reg_ui_review_1280x720 exit 0 issues 0 pass 48
+reg_progression_ui_1280x720 exit 0 issues 0 pass 46
+reg_ui_review_1920x1080 exit 0 issues 0 pass 48
+reg_progression_ui_1920x1080 exit 0 issues 0 pass 46
+
+Working tree startup and inherited behavior
+-------------------------------------------
+dimport exit 0 issues 0 pass 0
+dload exit 0 issues 0 pass 0
+dp2 exit 0 issues 0 pass 0
+player_d exit 0 issues 0 pass 0
+f5_head exit 0 issues 0 pass 0
+f5_start exit 0 issues 0 pass 0
+f6_start exit 0 issues 0 pass 0
+d_lib exit 0 issues 0 pass 119
+d_edges exit 0 issues 0 pass 77
+d_early exit 0 issues 0 pass 74
+
+Survival gameplay and local timings
+-----------------------------------
+safe_routes exit 0 issues 0 pass 29
+sight exit 0 issues 0 pass 28
+cycle exit 0 issues 0 pass 31
+d_restart exit 0 issues 0 pass 12
+ds_full exit 0 issues 0 pass 360
+ds_bench exit 0 issues 0 pass 9
+ds_stock exit 0 issues 0 pass 9
+ds_chase2 exit 0 issues 0 pass 12
+ds_seen exit 0 issues 0 pass 13
+ds_hide exit 0 issues 0 pass 16
+ui_cover exit 0 issues 0 pass 34
+detail_960x540 exit 0 issues 0 pass 16
+detail_1280x720 exit 0 issues 0 pass 17
+detail_1920x1080 exit 0 issues 0 pass 16
+
+Review capture passes, excluded from performance data
+-----------------------------------------------------
+film_letter exit 0 issues 0 pass 327
+final_chase exit 0 issues 0 pass 15
+film_hide exit 0 issues 0 pass 18
+final_retry exit 0 issues 0 pass 32
+film_seen exit 0 issues 0 pass 14
+stock_clear exit 0 issues 0 pass 11
+
+During development
+The initial type errors were fixed before the clean import and startup passes.
+The earliest route and discovery runs included intermittent teardown warnings with accelerated physics or audio. The capped WASAPI and rendered checks above completed cleanly.
+An early full-route process hit a quit limit after retry. Only ds_full, which reached the chapter limit and DONE, is counted as the completed D story.
+The original stock passage reversed when attention changed during crossing. Preserving the committed crossing fixed it. See ds_stock.
+The first exterior test path hit an obstacle or allowed capture. The revised route goes north before moving east behind the vehicle. See ds_chase2 and final_chase.
+The first approach to Staff through a shut door left time to witness entry. The unseen test starts with the staff door open as in the regular investigation. Witnessed entry is separately verified.
+The reacquisition assertion now waits for the turn at the remembered location. The trace below shows pursuit resuming.
+Initial headroom, reach and duplicate failure cases were resolved and exercised in the selected reruns.
+
+Timing excerpts from graphical runs. DSTAT columns are phase, frames, mean FPS, p95, p99, max, median render CPU, median render GPU. Frame durations in ms.
+COST shows total active tick microseconds, number of ticks, maximum tick microseconds, total path microseconds and plan count.
+Video encoding and CLI timeouts are not benchmarks.
+
+c_bench
+load+setup_ms 3811.422
+static_MB 191.592045783997 render_MB 691.765625
+DATA shop 60.03 17.00 17.73 17.82 2.35 12.05 210 107993
+DATA journal0 60.17 17.31 27.93 27.93 1.59 8.72 66 46461
+DATA journal1 60.07 17.50 17.86 17.86 1.53 8.55 66 46461
+DATA stock 60.04 17.04 17.59 17.80 1.64 6.68 121 70133
+DATA staff 60.05 17.00 17.26 29.72 1.69 4.09 131 125901
+DATA service 60.04 16.95 17.11 17.17 1.61 5.46 113 85085
+DATA breaker 60.04 17.05 17.54 17.60 1.71 5.23 53 62807
+DATA rain 60.04 17.00 17.58 17.70 2.41 4.93 449 221358
+DATA parking 60.03 17.19 17.70 17.77 2.06 6.12 187 162019
+DATA road 60.04 17.23 19.43 21.30 2.04 7.84 225 172593
+DATA wreck 60.03 17.01 17.96 22.57 1.98 4.61 91 133859
+DATA beam 60.03 17.13 17.43 20.14 1.88 7.71 138 115377
+elapsed_s 34.64444 frames 2080
+restart_ms 2174.767
+
+ds_bench
+load+setup_ms 3561.724
+static_MB 206.823510169983 render_MB 699.9765625
+DATA shop 60.04 17.14 19.15 23.29 2.42 11.20 220 108415
+DATA journal0 60.13 16.93 21.19 21.19 1.80 7.90 67 46463
+DATA journal1 60.01 17.23 18.52 18.52 2.07 8.13 67 46463
+DATA stock 60.05 17.21 18.36 19.61 2.26 9.19 122 70231
+DATA staff 60.04 17.16 19.73 19.79 2.29 8.65 132 125855
+DATA service 60.04 17.11 17.61 18.40 2.38 11.32 115 85039
+DATA breaker 60.03 17.13 17.46 17.53 2.15 10.41 54 62809
+DATA rain 60.03 17.23 18.05 34.76 4.26 11.99 464 221744
+DATA parking 60.04 17.06 17.31 17.67 2.13 10.18 188 162021
+DATA road 60.04 17.31 17.98 19.66 2.21 8.93 226 172595
+DATA wreck 60.04 17.18 17.45 17.56 2.21 11.05 92 133861
+DATA beam 60.03 17.43 18.08 18.10 2.34 12.11 139 115379
+elapsed_s 34.645213 frames 2080
+restart_ms 2027.774
+
+c_route
+ready_ms 3838.568
+MEM 192.12544631958 691.765625
+UNFORCED 92 ["beam", "turn", "presence", "beam", "window"] major 1
+Route frames=11406 seconds=190.064833000001 fps=60.0111015802694 p95=17.143 p99=17.605 max=54.374 CPU=2.12899994850159 GPU=5.77199983596802
+ready_ms 2703.294
+DONE errors=0
+
+ds_full
+ready_ms 4101.523
+START (1280, 720) Intel(R) Iris(R) Xe Graphics nav_ms 58.905
+DIRECTOR ["beam", "presence", "echo"]
+FAILURE ms 1147.683
+RETRY ms 66.933
+DSTAT powered 2269 59.98 17.17 20.21 30.44 2.63 11.31
+DSTAT total 10204 60.02 17.20 17.76 43.15 2.33 7.20
+DSTAT blackout 4877 60.04 17.21 17.61 37.55 2.01 5.64
+DSTAT apparition 88 60.05 17.01 17.34 17.34 3.73 12.11
+DSTAT MANIFEST 205 60.03 17.15 17.41 17.80 2.42 5.39
+DSTAT STALK 296 60.04 17.21 17.48 17.67 2.30 4.46
+DSTAT PURSUE_shop 48 60.04 17.09 17.36 17.36 2.23 7.05
+DSTAT CAPTURE 69 60.00 17.36 17.76 17.76 2.01 8.47
+DSTAT failure 83 60.03 17.23 17.38 17.38 1.99 7.37
+DSTAT retry 71 60.07 17.21 17.62 17.62 2.06 2.58
+DSTAT enclosure 1515 60.04 17.23 17.64 26.28 2.72 5.06
+DSTAT escape 683 59.95 17.16 18.21 43.15 2.65 8.06
+MEM peak_MB 742.4140625 static_MB 220.27921962738
+HISTORY ["0.00 MANIFEST", "2.32 STALK", "9.60 SEARCH", "27.18 WITHDRAW", "29.30 DORMANT"]
+COST 1049772 / 2206 ticks, peak 3870 us. Routing 4825 / 8
+DONE errors=0
+
+ds_chase2
+ready_ms 3894.341
+START (1280, 720) Intel(R) Iris(R) Xe Graphics nav_ms 59.954
+DSTAT powered 16 62.59 17.70 17.70 17.70 2.47 2.78
+DSTAT total 1998 60.06 17.15 17.50 39.51 3.55 12.23
+DSTAT MANIFEST 21 60.00 18.51 20.28 20.28 3.66 7.76
+DSTAT INVESTIGATE 309 60.03 17.13 17.45 17.66 3.20 11.48
+DSTAT threshold 102 60.05 17.04 17.20 17.35 4.45 11.94
+DSTAT PURSUE_lot 130 60.03 17.05 17.20 17.59 4.17 12.27
+DSTAT SEARCH 1252 60.04 17.16 17.48 39.51 3.50 12.31
+DSTAT WITHDRAW 127 60.04 17.05 17.17 17.43 3.78 12.35
+DSTAT escape 41 60.00 17.50 23.28 23.28 3.71 12.32
+MEM peak_MB 704.4140625 static_MB 209.105641365051
+HISTORY ["0.00 MANIFEST", "0.00 INVESTIGATE", "0.72 PURSUE", "3.72 INVESTIGATE", "4.62 PURSUE", "5.42 INVESTIGATE", "9.03 SEARCH", "29.90 WITHDRAW", "32.02 DORMANT"]
+COST 1481558 / 1942 ticks, peak 5351 us. Routing 12792 / 13
+DONE errors=0
+
+ds_stock
+ready_ms 4095.412
+START (1280, 720) Intel(R) Iris(R) Xe Graphics nav_ms 54.925
+DSTAT powered 16 60.12 17.47 17.47 17.47 2.31 6.99
+DSTAT total 248 60.05 17.19 17.71 29.14 2.43 8.71
+DSTAT MANIFEST 84 60.04 17.29 29.14 29.14 3.01 11.67
+DSTAT INVESTIGATE 8 59.99 16.76 16.76 16.76 3.28 12.59
+DSTAT threshold 78 60.04 17.13 17.71 17.71 2.28 8.60
+DSTAT PURSUE_stock 62 60.06 17.04 18.34 18.34 1.66 8.23
+MEM peak_MB 700.2265625 static_MB 208.181224822998
+HISTORY ["0.00 MANIFEST", "0.00 INVESTIGATE", "0.52 PURSUE"]
+COST 114744 / 233 ticks, peak 1295 us. Routing 1949 / 3
+DONE errors=0
+
+ds_seen
+ready_ms 3776.366
+START (1280, 720) Intel(R) Iris(R) Xe Graphics nav_ms 51.605
+DSTAT powered 16 60.04 17.27 17.27 17.27 2.17 8.35
+DSTAT total 320 60.03 17.27 18.05 26.25 2.67 12.88
+DSTAT MANIFEST 20 59.90 20.30 26.25 26.25 1.96 9.40
+DSTAT INVESTIGATE 11 59.93 17.38 17.38 17.38 2.06 9.08
+DSTAT enclosure 103 60.04 17.22 17.53 18.61 2.68 9.96
+DSTAT INSPECT 169 60.04 17.30 17.92 18.05 2.75 13.17
+DSTAT CAPTURE 1 60.57 16.51 16.51 16.51 3.20 13.44
+MEM peak_MB 700.5390625 static_MB 208.353336334229
+HISTORY ["0.00 MANIFEST", "0.00 INVESTIGATE", "1.02 PURSUE", "1.92 INSPECT", "4.73 CAPTURE"]
+COST 183331 / 305 ticks, peak 5276 us. Routing 2107 / 3
+DONE errors=0
+
+ds_hide
+ready_ms 4165.446
+START (1280, 720) Intel(R) Iris(R) Xe Graphics nav_ms 55.173
+DSTAT powered 76 60.02 17.14 17.53 17.53 3.16 9.74
+DSTAT total 1912 60.01 17.13 17.73 37.93 3.37 12.10
+DSTAT MANIFEST 137 60.03 17.25 20.84 25.76 2.64 9.97
+DSTAT STALK 74 60.04 17.33 18.66 18.66 2.39 8.99
+DSTAT enclosure 870 60.04 17.10 17.43 30.61 3.36 12.12
+DSTAT threshold 397 60.04 17.11 17.45 27.28 3.45 12.28
+DSTAT INSPECT 223 60.04 17.08 17.38 18.28 3.78 12.36
+DSTAT escape 135 59.61 17.68 37.83 37.93 3.38 12.09
+MEM peak_MB 704.4140625 static_MB 208.678684234619
+HISTORY ["0.00 MANIFEST", "2.32 STALK", "5.02 INVESTIGATE", "7.35 SEARCH", "9.27 INSPECT", "12.98 SEARCH", "24.93 WITHDRAW", "28.38 DORMANT"]
+COST 1280769 / 1703 ticks, peak 3274 us. Routing 5623 / 6
+DONE errors=0
+
+safe_routes gameplay checks
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+NAV 53.335 ms points 16286 links 5
+PASS ready
+PASS Ctrl
+LINK Entrance (0.0, 0.0, 8.12) (0.0, 0.0, 11.1)
+PASS gate Entrance
+LINK StorageDoor (-4.0, 0.0, -3.08) (-4.0, 0.0, -6.12)
+PASS gate StorageDoor
+LINK StaffDoor (6.3, 0.0, -3.18) (6.3, 0.0, -6.03)
+PASS gate StaffDoor
+LINK SideExit (8.7, 0.0, -6.25) (11.63, 0.0, -6.25)
+PASS gate SideExit
+PASS no reverse
+LINK PowerDoor (8.64, 0.0, -11.7) (11.61, 0.0, -11.7)
+PASS gate PowerDoor
+PASS locked utility disconnected
+PASS side exit requires detour
+AT (-6.0, 0.002666, -3.077464) wanted (-5.85, 0.0, -3.05) retries 0 failed false path 26
+PASS route (-5.85, -3.05)
+AT (-3.474008, 0.002666, -11.52896) wanted (-3.6, 0.0, -11.7) retries 0 failed false path 23
+PASS route (-3.6, -11.7)
+AT (1.250749, 0.002666, -10.14775) wanted (1.1, 0.0, -10.0) retries 0 failed false path 16
+PASS route (1.1, -10.0)
+AT (7.084864, 0.002666, -6.427047) wanted (7.1, 0.0, -6.55) retries 0 failed false path 55
+PASS route (7.1, -6.55)
+AT (11.91841, 0.002666, -6.335826) wanted (12.1, 0.0, -6.25) retries 0 failed false path 9
+PASS route (12.1, -6.25)
+AT (12.0, 0.002666, -11.45048) wanted (12.0, 0.0, -11.7) retries 0 failed false path 14
+PASS route (12.0, -11.7)
+AT (7.283398, 0.002666, -12.3368) wanted (7.4, 0.0, -12.4) retries 0 failed false path 9
+PASS route (7.4, -12.4)
+AT (18.00499, 0.002666, -3.350244) wanted (18.0, 0.0, -3.0) retries 0 failed false path 29
+PASS route (18.0, -3.0)
+AT (18.8, 0.002666, 7.878238) wanted (19.0, 0.0, 7.9) retries 0 failed false path 29
+PASS route (19.0, 7.9)
+AT (23.87586, 0.002666, 26.06528) wanted (24.0, 0.0, 26.0) retries 0 failed false path 50
+PASS route (24.0, 26.0)
+AT (-17.92588, 0.002666, 32.12766) wanted (-18.0, 0.0, 32.0) retries 0 failed false path 106
+PASS route (-18.0, 32.0)
+AT (0.026248, 0.002666, 12.12913) wanted (0.0, 0.0, 12.0) retries 0 failed false path 68
+PASS route (0.0, 12.0)
+AT (6.405486, 0.002666, 3.306761) wanted (6.26, 0.0, 3.3) retries 0 failed false path 28
+PASS route (6.26, 3.3)
+PASS all doors
+PATH plans 15 us 23229
+BLOCKED (-5.999539, 0.002665, 0.468959) attempts 3
+PASS bounded recovery, no wall traversal
+AT (-6.0, 0.002666, -1.871818) wanted (-5.85, 0.0, -2.0) retries 0 failed false path 7
+PASS route (-5.85, -2.0)
+
+sight gameplay checks
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+ready_ms 4294.487
+PASS new shift locked
+PASS evidence reset
+PASS no early repair
+START (64, 64)  nav_ms 57.574
+PASS doors and cargo online
+PASS staff door blocks samples
+PASS no remote crouch detection
+PASS imperfect hearing
+PASS noise alone starts investigation
+PASS sustained sight required
+EYES ["0.00 MANIFEST", "0.00 INVESTIGATE", "0.52 PURSUE"] 1.72 1.0
+PASS recognition
+PASS aisle loss holds last sight
+REACQUIRE (-5.999999, 0.002665, 2.678645) ["0.00 MANIFEST", "0.00 INVESTIGATE", "0.52 PURSUE", "1.42 INVESTIGATE", "2.38 SEARCH", "2.82 PURSUE"] 1.72
+PASS reacquisition
+PASS journal protection
+PASS contact door closed
+PASS clearance required at contact
+HANDLE Locker target Interactable:<Node#164433499295> Hide pos (5.63, 0.0, -7.06) clear true
+PASS refuge first hit
+PASS wrong angle rejected
+HANDLE Locker target Interactable:<Node#164433499295> Hide pos (5.63, 0.0, -7.06) clear true
+PASS refuge first hit
+PASS lift
+INSIDE (5.63, 0.0, -8.52) expected (5.63, 0.0, -8.52) 1.38333333333333
+PASS seated and shutter closed
+PASS no duplicate occupancy
+PASS occupied exit blocked
+PASS exit and controls
+PASS exhausted still moving
+PASS sprint recovered
+HISTORY ["0.00 MANIFEST", "0.00 INVESTIGATE", "0.00 PURSUE", "0.00 DORMANT"]
+DONE errors=0
+
+cycle gameplay checks
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+ready_ms 3953.162
+PASS new shift locked
+PASS evidence reset
+PASS no early repair
+START (64, 64)  nav_ms 76.607
+PASS doors and cargo online
+SPAWN (3.18, 0.0, -2.86) 1 (8.83, 0.0, 0.35)
+PASS exclusive physical body
+PASS warning grace
+CHASE (8.617517, 0.002665, -0.635714) ["0.00 MANIFEST", "2.32 STALK", "5.52 PURSUE", "6.32 CAPTURE"] player (8.83, 0.0, 0.35) exposure 2.9
+PASS unobstructed physical capture
+FAILURE ms 1148.88
+PASS failure focus and control lock
+RETRY ms 66.648
+PASS single retry
+PASS checkpoint circuits and lock
+PASS evidence items clues unchanged
+PASS safe movement restored
+PASS grace and knowledge reset
+CHASE (8.623045, 0.002665, -0.636758) ["0.00 MANIFEST", "2.32 STALK", "8.02 PURSUE", "8.80 CAPTURE"] player (8.83, 0.001094, 0.35) exposure 2.9
+PASS unobstructed physical capture
+FAILURE ms 1148.606
+PASS failure focus and control lock
+RETRY ms 66.815
+PASS single retry
+PASS checkpoint circuits and lock
+PASS evidence items clues unchanged
+PASS safe movement restored
+PASS grace and knowledge reset
+PASS sprint (8.83, 0.0, -2.62)
+PASS sprint (6.3, 0.0, -3.27)
+PASS sprint (6.3, 0.0, -6.45)
+PASS route (5.63, 0.0, -7.06)
+ENTRY (5.633632, 0.001094, -7.070959) ["0.00 MANIFEST", "2.32 STALK"] (7.276277, 0.002666, -2.304773)
+PASS lift
+INSIDE (5.63, 0.0, -8.52) expected (5.63, 0.0, -8.52) 1.38333333333333
+PASS seated and shutter closed
+ESCAPE (10.80002, 0.002665, -6.174832) ["0.00 MANIFEST", "2.32 STALK", "7.52 INVESTIGATE", "10.03 SEARCH", "11.40 INSPECT", "14.97 SEARCH", "29.25 WITHDRAW", "31.37 DORMANT"]
+PASS withdraw and restore director
+PASS exit and controls
+HISTORY ["0.00 MANIFEST", "2.32 STALK", "7.52 INVESTIGATE", "10.03 SEARCH", "11.40 INSPECT", "14.97 SEARCH", "29.25 WITHDRAW", "31.37 DORMANT"]
+DONE errors=0
+
+d_restart gameplay checks
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+ready_ms 4010.668
+PASS new shift locked
+PASS evidence reset
+PASS no early repair
+START (64, 64)  nav_ms 55.868
+PASS doors and cargo online
+SPAWN (3.18, 0.0, -2.86) 1 (8.83, 0.0, 0.35)
+PASS exclusive physical body
+PASS warning grace
+CHASE (8.617517, 0.002665, -0.635714) ["0.00 MANIFEST", "2.32 STALK", "5.52 PURSUE", "6.32 CAPTURE"] player (8.83, 0.0, 0.35) exposure 2.9
+PASS unobstructed physical capture
+FAILURE ms 1144.508
+PASS failure focus and control lock
+PASS full scene restart
+
+detail_1280x720 gameplay checks
+PASS simulate OS mouse mode
+PASS simulate focus
+PASS simulate modal focus and capture
+ready_ms 4373.516
+PASS new shift locked
+PASS evidence reset
+PASS no early repair
+START (1280, 720) Intel(R) Iris(R) Xe Graphics nav_ms 60.032
+PASS doors and cargo online
+PASS comfort effects
+PASS captions and game gain
+PASS resume comfort
+PASS low clearance prevents standing
+PASS stand after clearance
+PASS lot pursuit in beam
+PASS rain
+PASS pause hostile
+PASS focus protection
+PASS quiet capture
+HISTORY ["0.00 MANIFEST", "0.00 INVESTIGATE", "0.42 PURSUE", "2.00 CAPTURE"]
+DONE errors=0
+
+ds_full gameplay checks
+PASS letter
+PASS power and letter handoff
+DIRECTOR ["beam", "presence", "echo"]
+SPAWN (3.18, 0.0, -2.86) 1 (8.94, 0.0, 0.37)
+PASS exclusive physical body
+PASS warning grace
+CHASE (8.633024, 0.002665, -0.591264) ["0.00 MANIFEST", "2.32 STALK", "5.52 PURSUE", "6.32 CAPTURE"] player (8.94, 0.0, 0.37) exposure 2.9
+PASS unobstructed physical capture
+FAILURE ms 1147.683
+PASS failure focus and control lock
+RETRY ms 66.933
+PASS single retry
+PASS checkpoint circuits and lock
+PASS evidence items clues unchanged
+PASS safe movement restored
+PASS grace and knowledge reset
+PASS retired key and repair preserved
+PASS sprint (8.83, 0.0, -2.62)
+PASS sprint (6.3, 0.0, -3.27)
+PASS sprint (6.3, 0.0, -6.45)
+PASS route (5.63, 0.0, -7.06)
+ENTRY (5.633461, 0.001094, -7.069999) ["0.00 MANIFEST", "2.32 STALK"] (5.845053, 0.002666, -2.800009)
+PASS lift
+INSIDE (5.63, 0.0, -8.52) expected (5.63, 0.0, -8.52) 1.38333333333333
+PASS seated and shutter closed
+ESCAPE (-0.154068, 0.002666, -3.199996) ["0.00 MANIFEST", "2.32 STALK", "9.60 SEARCH", "27.18 WITHDRAW", "29.30 DORMANT"]
+PASS withdraw and restore director
+PASS exit and controls
+PASS forecourt destination
+PASS route (-5.85, 0.0, 3.0)
+PASS route (-5.85, 0.0, -1.98)
+PASS route (-5.85, 0.0, -3.35)
+PASS route (-4.0, 0.0, -3.35)
+PASS end without looking for actor
+HISTORY ["0.00 MANIFEST", "2.32 STALK", "9.60 SEARCH", "27.18 WITHDRAW", "29.30 DORMANT"]
+DONE errors=0
+
+Movie Maker captures · 1280 × 720 H.264/AAC · FFmpeg output measurements
+Levels left at game gain. Online loudness preset warnings expected.
+letter.mp4
+wrote reviews\northline_survival\letter.mp4 (127.000s, 1280x720, h264)
+loudness measured without export correction: -23.8 LUFS / -6.0 dBTP (target -14 LUFS / -1 dBTP)
+final_chase.mp4
+wrote reviews\northline_survival\final_chase.mp4 (35.867s, 1280x720, h264)
+loudness measured without export correction: -24.9 LUFS / -9.5 dBTP (target -14 LUFS / -1 dBTP)
+hide.mp4
+wrote reviews\northline_survival\hide.mp4 (33.067s, 1280x720, h264)
+loudness measured without export correction: -29.1 LUFS / -7.1 dBTP (target -14 LUFS / -1 dBTP)
+final_retry.mp4
+wrote reviews\northline_survival\final_retry.mp4 (44.600s, 1280x720, h264)
+loudness measured without export correction: -29.3 LUFS / -4.3 dBTP (target -14 LUFS / -1 dBTP)
+seen.mp4
+wrote reviews\northline_survival\seen.mp4 (6.533s, 1280x720, h264)
+loudness measured without export correction: -26.6 LUFS / -8.0 dBTP (target -14 LUFS / -1 dBTP)

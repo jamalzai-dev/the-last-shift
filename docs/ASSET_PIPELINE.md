@@ -1,5 +1,9 @@
 # Blender to Godot
 
+## Milestone D · Floor data and shutters
+
+After changing collision, run Godot 4.8 Stable with `--headless --path . --script res://tools/survival_bake.gd` from the root. This deliberately replaces scenes/levels/northline_floor.res. Validate with tools/survival_routes.gd and test the affected door or aisle. The runtime reads the compressed graph once. The station kit builds both shutters. Gait modifies the sampled skeleton only. Preserve all V2 production sources. [Procedure](HIDING_AND_SURVIVAL.md).
+
 ## Milestone A · Offline sources
 
 Use Blender 5.3.1 with a fresh directory. The [fleet generator](../tools/blender/northline_fleet.py) checks GLB export options and writes five separate blend and GLB pairs, with planar UVs and component pivots. Compare the printed triangle counts against the [report](NORTHLINE_EXPANSION.md). Keep reviewed blends in `art_source/original/fleet` and copy runtime GLBs into `assets/models/fleet` with their reviewed Godot presets.

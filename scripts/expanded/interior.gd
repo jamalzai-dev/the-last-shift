@@ -211,7 +211,9 @@ func _storage(k: Kit,racks: Array) -> void:
 	k.flush()
 
 func _staff(k: Kit) -> void:
-	for i in 4:
+	# The survival scene replaces the first two solid props with one usable locker.
+	var first := 2 if k.parent.get_parent().has_node("Survival") else 0
+	for i in range(first,4):
 		var x := 5.37+i*.55
 		k.box(Vector3(x,.97,-8.78),Vector3(.54,1.94,.568),"trim",true)
 		k.box(Vector3(x,.99,-8.482),Vector3(.506,1.826,.036),"cladding")

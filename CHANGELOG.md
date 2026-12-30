@@ -1,5 +1,11 @@
 # Changelog
 
+## Milestone D · Approved for private development
+
+- Checkpointed approved C locally at bb5f7aeeeac54b256a64cf32a491a9b0c3396959. Kept C as F5.
+- Added a separate F6 survival encounter after the restored letter, five navigable door connections, physical sight and hearing, low movement, sprint recovery, two shutter hides, capture, retry and F1 comfort settings.
+- Verified a complete automated route through failure and recovery. [Report](docs/HIDING_AND_SURVIVAL.md). Creator approved D overall. Promoted survival to F5 and retained C for F6.
+
 ## Unreleased · Milestone C closure
 
 - Promoted creator-approved B (17/17) in local commit 99c50bf. The creator subsequently passed 20/20 C tests and approved C for F5.

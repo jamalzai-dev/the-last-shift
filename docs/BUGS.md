@@ -1,5 +1,9 @@
 # Bugs
 
+## Milestone D · Review notes
+
+Fixed oscillation at an open stockroom door by keeping the current crossing during changes of attention. Rechecked physical passage. Limited standing clearance to the newly occupied capsule volume and tested overhead rejection and recovery. Keep manual checks open for arm contact, foot drift, dark vent visibility, clipped close views, waiting while the Visitor remains visible and isolated long frames. The upper crash bank remains outside the pursuit graph. Windows release verification lacks export_presets.cfg and the 4.8.stable x64 release template. [Evidence and limits](HIDING_AND_SURVIVAL.md).
+
 ## Milestone C · Approved with limitations
 
 During review the turn placement intersected shelving and validation rejected it. A separate camera position overlapped checkout geometry. Both test positions moved to clear floor. The actual runtime retains rejection, without a forced backup spawn.

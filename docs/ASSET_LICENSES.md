@@ -1,5 +1,9 @@
 # Asset licenses
 
+## Milestone D · Private review
+
+No paid or external asset additions. The station kit shutter geometry, sampled collision resource, route diagram, scripts and review outputs were produced for this project. The existing V2 rig, station surfaces, Bebas Neue and Source Sans 3 files, concrete and wet footsteps, ward bracket, inhale, joint and impact clips, vehicle hatch latch, door and station recordings retain their source entries and restrictions. Videos contain the existing in-game mix and may include the approved generated phone voice. No new music. Keep the private, personal, non-commercial restriction. Generated output and reference redistribution rights remain unverified. No distribution clearance is implied.
+
 ## Milestone C · Private review only
 
 Cost **$0**. No new external recordings, music, models, texture packs or licensing grants. The generated-output and reference rights restrictions on Visitor V2 also apply to the new poses, captures and films.

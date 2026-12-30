@@ -1,5 +1,11 @@
 # The Last Shift
 
+## Milestone D · Approved F5 build
+
+Open [northline_survival_review.tscn](scenes/levels/northline_survival_review.tscn) in Godot 4.8 Stable and press **F5**. C remains available by F6 in northline_horror_review.tscn. Follow the normal shift through power restoration, then read and close the paper behind the checkout vent. Hold Shift to sprint, Ctrl to crouch and press E at a shutter to enter or leave. F1 opens Comfort. Lose the Visitor, return to the Pantry window and follow the objective to the stockroom doors. F8 stops play.
+
+[Playtest and engineering report](docs/HIDING_AND_SURVIVAL.md) · [Spoilers, video and route map](reviews/northline_survival/README.md)
+
 ## Milestone C · Approved default
 
 The creator passed 20/20 manual tests. Open project.godot in Godot 4.8 Stable and press **F5** for [the approved horror shift](scenes/levels/northline_horror_review.tscn). F8 stops play. Follow the same duties, key investigation and restoration. After the letter visit the front glass by Pantry, then the stockroom doors. The story can finish without a sighting. Leave the seed at zero for the first run.

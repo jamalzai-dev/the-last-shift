@@ -1,5 +1,15 @@
 # Progress
 
+## Milestone D · Closed
+
+- [x] Closed C at bb5f7aeeeac54b256a64cf32a491a9b0c3396959 after the creator's 20/20. C remains available by F6.
+- [x] Implemented [Task 014 survival](HIDING_AND_SURVIVAL.md) in the separate F6 scene. Verified navigation, detection, witnessed and unwitnessed hiding, capture, retry, escape, re-entry and normal completion. The graphical story run passed 360 checks and averaged 60.02 FPS. [Evidence](../reviews/northline_survival/README.md).
+- [~] Frame spikes, geometry clearance at tight turns and subjective tuning remain under review.
+- [!] Windows export lacks project preset and matching release template.
+- [x] Creator approved Task 014 overall. No itemized manual results supplied. Promoted D to F5. In-session recovery, upper bank limits, animation clearance, face and hair detail, journal spikes and private asset restrictions carry forward.
+
+- [x] Staged runtime passed isolated clean import, controller parse, 120 frames headless and graphical, nine benchmark checks (2,080 frames at 60.04 FPS) and 29 navigation checks. Updated C harness to check its fallback and D default.
+
 ## Milestone C · Closed
 
 - [x] Promoted B at 99c50bf9045ba5cfc5558c1477625dc11662fd74. The earlier private scenes remain available.

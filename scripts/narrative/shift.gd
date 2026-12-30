@@ -7,6 +7,7 @@ const Document := Text.Document
 const Clue := Text.Clue
 
 @onready var investigation: Node = get_node_or_null("../Investigation")
+@onready var survival: Node = get_node_or_null("../Survival")
 var inventory := KeyInventory.new()
 var directions: Dictionary = {}
 var knocks_at := Vector3(-2.6, 1.5, 4.65)
@@ -112,12 +113,15 @@ func _enter(next: Text.Step, completed := "", notify := true) -> void:
 
 
 func task_title(task: Text.Step) -> String:
+	if survival and survival.active and task==Step.WINDOW: return tr("Lose the Visitor")
 	if investigation:
 		return investigation.title(task)
 	return tr(Text.TASKS[task][0])
 
 
 func current_instruction() -> String:
+	if survival and survival.active:
+		return tr("Shift to run. Break sight, then keep quiet.")
 	if investigation:
 		var override: String = investigation.instruction()
 		if override:

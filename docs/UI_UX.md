@@ -1,5 +1,9 @@
 # UI and controls
 
+## Milestone D · Comfort and failure
+
+F1 pauses the candidate during play. Reduced flashing, quieter scares, reduced camera motion, dialogue subtitles and game gain save on close to `user://northline_comfort.cfg`. Esc resumes. Reduced flashing applies to director effects. Existing crash lamps can still pulse. The objective and short cues introduce Shift, Ctrl and E. Retry from checkpoint gets first focus after capture. Restart shift reloads the active scene. Keyboard and mouse share native focus and activation. [Review](HIDING_AND_SURVIVAL.md).
+
 ## Milestone C · Comfort in the review scene
 
 Select **Encounters** in the F6 scene and open **Comfort** in the Inspector before playing. **Reduced Flashing** suppresses the lamp dip and limits receiver distortion. **Quiet Stings** attenuates the recognition transient by 10 dB. These are local review-scene settings. Existing camera, subtitle, audio bus and input settings are preserved.

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/northline_horror_review.tscn" id="Station"]
+[ext_resource type="Script" path="res://scripts/survival/survival.gd" id="Game"]
+
+[node name="GasStation" instance=ExtResource("Station")]
+
+[node name="Survival" type="Node3D" parent="."]
+script = ExtResource("Game")
+
+[node name="Body" type="CharacterBody3D" parent="Survival"]
+collision_layer = 8
+collision_mask = 1
+floor_snap_length = 0.22
+safe_margin = 0.003

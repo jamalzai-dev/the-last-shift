@@ -1,5 +1,9 @@
 # Architecture
 
+## Milestone D · Physical encounter
+
+The survival scene inherits the approved director scene. Survival listens to Shift.objective_changed, holds exclusive use of Encounters/Visitor during WINDOW, then hands route checks back after withdrawal. Hunter owns knowledge, Motor owns the colliding body, Routes reads the baked floor, Gait samples the existing skeleton and Hiding controls the two shutters. Checkpoint restores the solved live shift. Overlay owns pause, preferences and failure controls. Player motion stays in player_controller.gd. [Timing and dependencies](HIDING_AND_SURVIVAL.md).
+
 ## Milestone C · One actor and one scheduler
 
 The [F5 scene](../scenes/levels/northline_horror_review.tscn) inherits B and overrides only Encounters. Its subclass retains the original camera, actor and goal rectangles, bypasses the legacy ready callback and replaces physics processing. Shift remains the sole owner of story transitions.

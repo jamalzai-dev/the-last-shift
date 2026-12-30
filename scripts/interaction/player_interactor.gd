@@ -32,7 +32,11 @@ func _ready() -> void:
 
 
 func accepts_gameplay_input() -> bool:
-	return gameplay_input_enabled and camera.current and get_window().has_focus() \
+	return gameplay_input_enabled and has_control_focus()
+
+
+func has_control_focus() -> bool:
+	return camera.current and get_window().has_focus() \
 		and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and player.can_process()
 
 

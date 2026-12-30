@@ -1,5 +1,9 @@
 # Game design
 
+## Milestone D · When it stays
+
+The single physical encounter starts as the restored vent letter closes. Earlier observers and apparitions remain harmless. Make distance, turn a corner, lower your stance and listen. A rushed locker entry in clear sight can lead to discovery. Ordinary cover and outdoor evasion also work. The player returns to the Pantry window and the original chapter limit after withdrawal. [Rules and creator checks](HIDING_AND_SURVIVAL.md).
+
 ## Milestone C · Eli Ward
 
 The visitor is the missing attendant. An approaching motorist who could see the lights is now close enough to breathe behind the clerk. His echo at the car moves toward the station. His words can leak through the restored TV. The game leaves that connection for the player to make.

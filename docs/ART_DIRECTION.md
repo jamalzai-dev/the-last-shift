@@ -1,5 +1,9 @@
 # Art direction
 
+## Milestone D · Sustained movement
+
+Keep the approved V2 silhouette. The hostile walk uses a lower arm line, asymmetric head motion and travel-driven contacts. A steel blue staff shutter and rust receiving shutter use contrasting pull plates and dark viewing slats. Failure fades to ink with ivory lettering and an amber focus frame. [In-engine review](../reviews/northline_survival/README.md). Check near-camera cropping and hand clearance in motion.
+
 ## Milestone C · An interrupted routine
 
 Keep Eli Ward recognizable by the bent torso, angled wrists and uneven silhouette. At distance let the arms fall. At a shelf reveal a sliver of face through the gap. Leave a beat of stillness before a close neck movement. Use occlusion, storm contrast or a single local dip to remove him. Keep hands attached to the same skin. No additional monster model, flash overlay, screen shake or shadow light.

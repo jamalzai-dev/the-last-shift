@@ -1,5 +1,9 @@
 # Performance baseline
 
+## Milestone D · F6 Iris Xe measurements
+
+At 1280 × 720, Mobile D3D12, fresh C and D 2,080-frame sweeps both averaged 60.04 FPS. The loaded rendering snapshot changed from 691.77 to 699.98 MiB. The full D run averaged 60.02 FPS, p95 17.20 ms, p99 17.76 ms and maximum 43.15 ms. The highest frame exceeded the budget despite stable averages. See [per-state and route measurements](HIDING_AND_SURVIVAL.md) and [logs](../reviews/northline_survival/verification.txt).
+
 ## Milestone C · Iris Xe
 
 [Method, comparisons and limitations](HORROR_ENCOUNTER_DIRECTOR.md#performance) · [Frame samples](../reviews/northline_horror/verification.txt). Matching B/C camera sweeps at 1280 × 720 on Mobile / D3D12 averaged 60.04 / 60.06 FPS. Setup was 1,675 / 1,733 ms. Both render-memory snapshots were 691.77 MiB. First J windows peaked at 17.24 / 17.08 ms.

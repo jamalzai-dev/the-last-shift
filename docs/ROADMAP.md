@@ -1,5 +1,9 @@
 # Roadmap
 
+## Current gate · Task 014
+
+Task 014 approved overall and promoted to F5. Develop the ending, saves, menus and private Windows candidate separately in Milestone E.
+
 ## Milestone C · Psychological encounters
 
 - [x] Built the [director candidate](HORROR_ENCOUNTER_DIRECTOR.md) on approved B.
