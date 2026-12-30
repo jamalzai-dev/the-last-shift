@@ -1,5 +1,11 @@
 # Architecture
 
+## Milestone C · One actor and one scheduler
+
+The [F5 scene](../scenes/levels/northline_horror_review.tscn) inherits B and overrides only Encounters. Its subclass retains the original camera, actor and goal rectangles, bypasses the legacy ready callback and replaces physics processing. Shift remains the sole owner of story transitions.
+
+[Director](../scripts/horror/director.gd) owns active state. Library supplies rules. Pacing owns a seeded generator, history and movement gate. Sight checks solids, glazing, pose envelopes and beam. Poses samples the existing 40-joint rig. Effects owns one Horror emitter and temporary local overrides. No additional character, render target or global manager. [Runtime details](HORROR_ENCOUNTER_DIRECTOR.md).
+
 ## Milestone B · Optional investigation
 
 [Progression review](../scenes/levels/northline_progression_review.tscn) inherits the expanded A scene. Shift detects the Investigation sibling, delegates call and access events, and keeps one task timer, inventory, document collection, input gate and encounter handoff. The candidate records visited objectives so out-of-order discovery never awards unseen steps. The approved scenes use the original branch.

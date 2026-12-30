@@ -30,7 +30,7 @@ func _flip() -> void:
 func switch(on: bool) -> void:
 	set_process(on)
 	screen.set_shader_parameter("power",float(on))
-	if on and AudioServer.get_driver_name() != "Dummy":
+	if on and (AudioServer.get_driver_name() != "Dummy" or not Engine.get_write_movie_path().is_empty()):
 		play()
 	else:
 		stop()

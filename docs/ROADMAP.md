@@ -1,5 +1,10 @@
 # Roadmap
 
+## Milestone C · Psychological encounters
+
+- [x] Built the [director candidate](HORROR_ENCOUNTER_DIRECTOR.md) on approved B.
+- [x] Passed 20/20 creator tests. Promoted C to F5. Task 014 resumes separately in Milestone D.
+
 ## Milestone B · Closed
 
 - [x] Creator passed all 17 manual checks. Promoted [The return slip](NORTHLINE_PROGRESSION.md) to F5.

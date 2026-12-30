@@ -1,5 +1,11 @@
 # UI and controls
 
+## Milestone C · Comfort in the review scene
+
+Select **Encounters** in the F6 scene and open **Comfort** in the Inspector before playing. **Reduced Flashing** suppresses the lamp dip and limits receiver distortion. **Quiet Stings** attenuates the recognition transient by 10 dB. These are local review-scene settings. Existing camera, subtitle, audio bus and input settings are preserved.
+
+The receiver fragment uses the existing caption panel. Reading, code entry, the journal and loss of gameplay focus cancel an apparition. The forecourt and stockroom objectives still describe where to go. A sighting is never a required action. [Review](HORROR_ENCOUNTER_DIRECTOR.md).
+
 ## Milestone B · Approved F5
 
 The receiver has timed subtitles including sound cues. Space or Enter hangs up. Tab and J track the current lead. E opens a compartment, a second E examines it and closing the record returns the panel. The key gets pickup feedback and its own Items entry. The existing journal supports three items, sixteen documents and the visited task history. Reopen Dashcam audio for playback and transcript. Closing it stops audio and returns focus.

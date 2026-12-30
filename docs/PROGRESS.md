@@ -1,12 +1,22 @@
 # Progress
 
+## Milestone C · Closed
+
+- [x] Promoted B at 99c50bf9045ba5cfc5558c1477625dc11662fd74. The earlier private scenes remain available.
+- [x] Built the separate [Encounter Director](HORROR_ENCOUNTER_DIRECTOR.md) with twelve events, measured V2 envelopes, spatial audio, comfort controls, protection and independent destination checks.
+- [x] Verified the exploratory route (359 checks), short route (354), controlled showcase (132), three stress laps (252), logic variants (118) and early-key and restart cases (76). Fresh import and both 120-frame headless starts passed.
+- [x] Measured 60.04 FPS over 11,411 exploration frames and 59.96 FPS across the stress pass on Iris Xe. [Review outputs](../reviews/northline_horror/README.md).
+- [x] Creator passed 20/20 manual tests, approving atmosphere, variation, timing, character presentation, performance and narrative functionality. Promoted C to F5. B remains available by F6.
+- [x] Verified the staged runtime in isolation. Fresh import, controller parse, headless and graphical 120-frame launches and nine benchmark checks passed. The matched 2,080-frame sweep averaged 60.04 FPS.
+- [~] Inspector comfort options, residual journal hitch, occasional long frames and environmental polish remain. Windows export untested. Generated-output and reference rights remain unverified.
+
 ## Milestone B · Closed
 
 - [x] The creator passed 17/17 manual acceptance tests and approved the call, blackout, investigation, vehicles, key recovery, restoration, functionality and performance. Retain the accepted synthetic telephone take.
 - [x] Promoted [the progression scene](NORTHLINE_PROGRESSION.md) to F5. A remains available by F6 at checkpoint 7c57fbbd8bd60d35a8fa09dafcdc2325863d5215.
 - [x] Checked the staged project in isolation. Fresh import, controller parse, 120-frame headless and graphical startup and nine benchmark checks passed. Measured 60.04 FPS in 2,080 frames.
 - [x] Earlier automated review passed 356 graphical shift, 73 alternate-path and 52 interface checks per size. Recorded 59.99 FPS over 8,395 frames on Iris Xe. [Review](../reviews/northline_progression/README.md).
-- [ ] The creator found the three Visitor beats predictable and too visible. Address encounter pacing separately. Task 014 remains deferred.
+- [x] Recorded feedback on predictability and visibility as the brief for C.
 
 ## Milestone A · NORTHLINE environment closed
 

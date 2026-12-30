@@ -1,5 +1,11 @@
 # Art direction
 
+## Milestone C · An interrupted routine
+
+Keep Eli Ward recognizable by the bent torso, angled wrists and uneven silhouette. At distance let the arms fall. At a shelf reveal a sliver of face through the gap. Leave a beat of stillness before a close neck movement. Use occlusion, storm contrast or a single local dip to remove him. Keep hands attached to the same skin. No additional monster model, flash overlay, screen shake or shadow light.
+
+Review [door glass](../reviews/northline_horror/glass.png), [the wreck](../reviews/northline_horror/echo.png) and [the close turn](../reviews/northline_horror/turn.png) at player height. The creator decides whether the duration reads as threatening.
+
 ## Milestone A · Working station
 
 Use the [capture set](../reviews/northline_expanded/README.md) to judge the separation between cool grocery lights, the warm staff room, dark receiving bays and the rain. White type, petrol blue and a thin vermilion stripe identify the open station. The wreck’s amber pulse belongs to the car alone. Check near-camera packaging, vehicle seams, soil edges and distant conifers during final polish. The creator positively reviewed this layout.

@@ -1,5 +1,11 @@
 # Bugs
 
+## Milestone C · Approved with limitations
+
+During review the turn placement intersected shelving and validation rejected it. A separate camera position overlapped checkout geometry. Both test positions moved to clear floor. The actual runtime retains rejection, without a forced backup spawn.
+
+Retained after approval — the 35-degree beam, rain, dark clothing and fast motion can make glimpses hard to recognize. Exact off-screen timing depends on the route. A stockroom window sighting needs both leaves closed. Hand-authored collision proxies approximate visible detail. [Evidence and limitations](HORROR_ENCOUNTER_DIRECTOR.md).
+
 ## Milestone B · Closure
 
 Resolved during development — four imported pump screens and the handset had emissive materials outside the switched groups. The candidate now disables these per instance during the cut and restores prior overrides. Normal and alternate paths passed [verification](../reviews/northline_progression/verification.txt).

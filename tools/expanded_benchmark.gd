@@ -13,6 +13,8 @@ func run() -> void:
 		station_path = "res://scenes/levels/northline_expanded_review.tscn"
 	if "progression" in OS.get_cmdline_user_args():
 		station_path = "res://scenes/levels/northline_progression_review.tscn"
+	if "horror" in OS.get_cmdline_user_args():
+		station_path = "res://scenes/levels/northline_horror_review.tscn"
 	print(root.size, " ", RenderingServer.get_video_adapter_name(), " ", station_path)
 	start_time = Time.get_ticks_usec()
 	setup(true)

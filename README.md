@@ -1,8 +1,14 @@
 # The Last Shift
 
-## Milestone B · Approved F5 game
+## Milestone C · Approved default
 
-Open **project.godot** in Godot 4.8 Stable and press **F5** to run [the approved shift](scenes/levels/northline_progression_review.tscn). F8 stops play. The creator passed 17/17 manual checks. Read the clipboard at checkout. Follow the duties, listen through the call and try the exterior ELECTRICAL handle. E interacts, F toggles light, Tab recalls the task and J opens the journal. Space hangs up.
+The creator passed 20/20 manual tests. Open project.godot in Godot 4.8 Stable and press **F5** for [the approved horror shift](scenes/levels/northline_horror_review.tscn). F8 stops play. Follow the same duties, key investigation and restoration. After the letter visit the front glass by Pantry, then the stockroom doors. The story can finish without a sighting. Leave the seed at zero for the first run.
+
+Under Encounters, Comfort offers Reduced Flashing and Quiet Stings. No gameplay key changes. [Director, controls and results](docs/HORROR_ENCOUNTER_DIRECTOR.md) · [Spoiler gallery](reviews/northline_horror/README.md)
+
+## Milestone B · Approved fallback
+
+Open [the B scene](scenes/levels/northline_progression_review.tscn) and press **F6**. F8 stops play. The creator passed 17/17 manual checks. Read the clipboard at checkout. Follow the duties, listen through the call and try the exterior ELECTRICAL handle. E interacts, F toggles light, Tab recalls the task and J opens the journal. Space hangs up.
 
 [Playtest and spoilers](docs/NORTHLINE_PROGRESSION.md) · [Gameplay evidence](reviews/northline_progression/README.md)
 

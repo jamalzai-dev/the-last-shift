@@ -32,7 +32,7 @@ func boot() -> void:
 func run() -> void:
 	root.unfocusable = true
 	station_path = "res://scenes/levels/northline_progression_review.tscn"
-	check(station_path == ProjectSettings.get_setting("application/run/main_scene"), "approved progression is F5")
+	check(ResourceLoader.exists(station_path), "approved progression fallback")
 	await boot()
 	if "edges" in OS.get_cmdline_user_args():
 		await edges()
@@ -355,6 +355,9 @@ func repair() -> void:
 	await press(KEY_E)
 	check(ui.note.visible and Doc.MESSAGE in shift.documents,"letter")
 	await press(KEY_ESCAPE)
+	verify_handoff()
+
+func verify_handoff() -> void:
 	check(shift.step==Step.WINDOW and visitor.visible and shift.inventory.items().size()==3,"Visitor V2 handoff")
 
 func conclusion() -> void:

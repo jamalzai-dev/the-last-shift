@@ -30,8 +30,8 @@ var _storm := 0.0
 
 
 func _ready() -> void:
-	# A silent server has no listener and need not decode continuous streams.
-	if AudioServer.get_driver_name() == "Dummy":
+	# Movie Maker mixes to disk through the dummy driver. Skip only silent test runs.
+	if AudioServer.get_driver_name() == "Dummy" and Engine.get_write_movie_path().is_empty():
 		set_physics_process(false)
 		return
 	# Observe the same lights and switches used by station.set_power and manual E.

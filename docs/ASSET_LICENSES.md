@@ -1,5 +1,18 @@
 # Asset licenses
 
+## Milestone C · Private review only
+
+Cost **$0**. No new external recordings, music, models, texture packs or licensing grants. The generated-output and reference rights restrictions on Visitor V2 also apply to the new poses, captures and films.
+
+| Files | Origin | Treatment |
+| --- | --- | --- |
+| assets/audio/ward/inhale.wav, joint.wav, treads.wav, bracket.wav, hiss.wav, line.wav and impact.wav | Original local procedural sound design in [ward_foley.py](../tools/ward_foley.py) | Python and NumPy generate filtered noise, impulses and damped metal resonances at 24 kHz mono. No third-party samples. |
+| assets/audio/ward/carrier.wav | Excerpt from B’s approved private synthetic night_call.wav | The lights line at 4.37 s with receiver noise, 2.95 s total. Same restrictions as B. No new voice or impersonation. |
+| scripts/horror/poses.gd | Authored skeletal offsets over the private V2 runtime actions | Existing rigged Blender file, skin, GLB and textures unchanged. |
+| reviews/northline_horror | Actual Godot camera, station effects and V2 performance | Private review only. No public redistribution clearance. |
+
+Rebuild audio into a **new** directory using Python 3.12 with NumPy and the existing B WAV, for example `python tools/ward_foley.py build/ward_rebuild`.
+
 ## Milestone B · Private review only
 
 Additional spend **$0**. Keep project and review media private. Existing generated-output, reference and Visitor V2 redistribution restrictions continue. No public distribution clearance is asserted.

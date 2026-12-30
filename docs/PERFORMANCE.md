@@ -1,5 +1,11 @@
 # Performance baseline
 
+## Milestone C · Iris Xe
+
+[Method, comparisons and limitations](HORROR_ENCOUNTER_DIRECTOR.md#performance) · [Frame samples](../reviews/northline_horror/verification.txt). Matching B/C camera sweeps at 1280 × 720 on Mobile / D3D12 averaged 60.04 / 60.06 FPS. Setup was 1,675 / 1,733 ms. Both render-memory snapshots were 691.77 MiB. First J windows peaked at 17.24 / 17.08 ms.
+
+C exploration ran for 190.06 seconds, 60.04 FPS, 17.01 / 17.18 / 28.12 ms p95 / p99 / maximum. Median render CPU / GPU were 0.96 / 9.48 ms. Three staged laps averaged 59.96 FPS. Their first twenty frames with an active actor peaked at 16.93 ms. The turn interval remains the weakest case at 59.10 FPS and 30.64 ms maximum. Capture, setup and desktop acceptance are separate from these measurements.
+
 ## Milestone B · Iris Xe review
 
 [Matched sweep and story measurements](NORTHLINE_PROGRESSION.md) · [Per-view data](../reviews/northline_progression/verification.txt). Windows Mobile / D3D12 at 1280 × 720, existing VSync. A and B averaged 59.83 and 60.04 FPS in the same 2,080-frame sweep. Initial setup rose from 1.65 to 1.88 s. The first journal window peaked at 17.35 and 16.92 ms. Render memory snapshots were 698.5 and 691.8 MiB.

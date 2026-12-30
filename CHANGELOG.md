@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Milestone C closure
+
+- Promoted creator-approved B (17/17) in local commit 99c50bf. The creator subsequently passed 20/20 C tests and approved C for F5.
+- Added an inherited F6 scene with twelve encounter definitions, movement and story gates, single-actor presentation, spatial effects and two comfort settings.
+- Reused V2’s rig and adapted existing clips. Added mesh, placement, gameplay, capture and timing tools. [Review report](docs/HORROR_ENCOUNTER_DIRECTOR.md).
+
 ## Unreleased · Milestone B closed
 
 - Built an [inherited F6 shift](docs/NORTHLINE_PROGRESSION.md) on local A checkpoint 7c57fbb. Added the captioned call, one-shot outage, restricted electrical access, staff records, four vehicle searches, crash evidence and ELEC-02.

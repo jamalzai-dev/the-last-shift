@@ -121,7 +121,8 @@ func instruction() -> String:
 
 func _speak(file: String) -> void:
 	voice.stop()
-	if voice_enabled and AudioServer.get_driver_name() != "Dummy" and ResourceLoader.exists(SOUNDS + file):
+	var output := AudioServer.get_driver_name() != "Dummy" or not Engine.get_write_movie_path().is_empty()
+	if voice_enabled and output and ResourceLoader.exists(SOUNDS + file):
 		voice.stream = load(SOUNDS + file)
 		if voice.stream:
 			voice.play()

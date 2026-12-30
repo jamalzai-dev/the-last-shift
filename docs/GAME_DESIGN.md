@@ -1,5 +1,11 @@
 # Game design
 
+## Milestone C · Eli Ward
+
+The visitor is the missing attendant. An approaching motorist who could see the lights is now close enough to breathe behind the clerk. His echo at the car moves toward the station. His words can leak through the restored TV. The game leaves that connection for the player to make.
+
+Let the ordinary shift establish a routine. Protect the phone, storm after the cut, evidence and power recovery. Encourage a second look through gaps, glass and peripheral movement. A missed cue expires quietly. No damage, camera steering, chase, collision or supernatural use of the torch as a weapon. [Rules and migration](HORROR_ENCOUNTER_DIRECTOR.md).
+
 ## Milestone B · The return slip · Approved F5
 
 The clerk hears someone approaching through the rain. He can already see the lights and asks that they stay on. When the line drops, the shop falls dark. A blank return signature connects a former night attendant to a missing spare. The player can follow the staff records, search four parked vehicles or go directly to the roadside. A damaged recording repeats the caller’s words.

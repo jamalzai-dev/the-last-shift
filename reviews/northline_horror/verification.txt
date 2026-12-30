@@ -1,0 +1,492 @@
+NORTHLINE / PRIVATE · C REVIEW
+Godot 4.8 Stable 6b1d9928d · Mobile / D3D12 · Windows · Iris Xe · 1280 × 720 except size checks
+B checkpoint 99c50bf9045ba5cfc5558c1477625dc11662fd74. Creator manual results B 17/17. No C creator result.
+Selected final runs. Pass is the number of PASS lines. Zero asserts means engine startup, import or parser check.
+Issues count engine warnings, errors and test failures. Development corrections described in the report.
+reg_ suites target earlier builds from the isolated B checkpoint. fresh_ and final_ use a separate clean copy of the C working runtime.
+The clean C copy includes B on F5. All 38 changed and new runtime and tool files matched the tested copy.
+The inputs, camera turns, focus and standing points are simulated in test instances only. No exported Windows binary tested.
+
+import exit 0 issues 0 pass 0
+controller exit 0 issues 0 pass 0
+head exit 0 issues 0 pass 0
+graphic exit 0 issues 0 pass 0
+b_bench exit 0 issues 0 pass 9
+b_story exit 0 issues 0 pass 357
+b_edges exit 0 issues 0 pass 74
+reg_expanded_route exit 0 issues 0 pass 87
+reg_station_review exit 0 issues 0 pass 167
+reg_puzzle_review exit 0 issues 0 pass 78
+reg_journal_review exit 0 issues 0 pass 60
+reg_audio_review exit 0 issues 0 pass 84
+reg_shift_review exit 0 issues 0 pass 142
+reg_expanded_shift exit 0 issues 0 pass 139
+reg_visitor_review exit 0 issues 0 pass 71
+reg_v1 exit 0 issues 0 pass 62
+story31 exit 0 issues 0 pass 354
+reg_v2 exit 0 issues 0 pass 68
+reg_ui_review_960x540 exit 0 issues 0 pass 48
+reg_progression_ui_960x540 exit 0 issues 0 pass 46
+reg_ui_review_1280x720 exit 0 issues 0 pass 48
+reg_progression_ui_1280x720 exit 0 issues 0 pass 46
+explore exit 0 issues 0 pass 345
+reg_ui_review_1920x1080 exit 0 issues 0 pass 48
+reg_progression_ui_1920x1080 exit 0 issues 0 pass 46
+c_bench exit 0 issues 0 pass 9
+long exit 0 issues 0 pass 252
+c_story exit 0 issues 0 pass 359
+fresh_import exit 0 issues 0 pass 0
+fresh_player exit 0 issues 0 pass 0
+fresh_b exit 0 issues 0 pass 0
+fresh_c exit 0 issues 0 pass 0
+final_checks exit 0 issues 0 pass 118
+cut exit 0 issues 0 pass 132
+final_edges exit 0 issues 0 pass 76
+roaming exit 0 issues 0 pass 351
+caption_960x540 exit 0 issues 0 pass 25
+caption_1280x720 exit 0 issues 0 pass 25
+caption_1920x1080 exit 0 issues 0 pass 25
+final_F5 exit 0 issues 0 pass 0
+final_F6 exit 0 issues 0 pass 0
+final_fit exit 0 issues 0 pass 12
+final_marks exit 0 issues 0 pass 6
+fresh_b_full exit 0 issues 0 pass 357
+
+Camera sweeps. DATA view FPS p95_ms p99_ms max_ms median_render_CPU_ms median_render_GPU_ms median_draws median_primitives
+Story and stress. SAMPLE label n FPS p95_ms p99_ms max_ms. Visible counts submitted actors including unseen waits, not recognition.
+
+b_bench
+load+setup_ms 1675.083
+static_MB 191.291757583618 render_MB 691.765625
+DATA shop 60.08 17.51 19.20 19.22 1.12 11.66 209 107981
+DATA journal0 60.19 17.08 17.24 17.24 0.79 7.64 66 46461
+DATA journal1 60.06 16.90 17.18 17.18 0.80 7.68 66 46461
+DATA stock 60.04 16.99 17.25 17.87 0.89 8.68 121 70133
+DATA staff 60.03 16.96 17.08 17.09 1.01 8.61 131 125913
+DATA service 60.03 16.97 17.13 17.14 1.04 11.31 113 85097
+DATA breaker 60.03 16.96 17.28 17.28 0.98 10.04 53 62807
+DATA rain 60.04 16.88 17.14 17.19 1.48 13.13 450 221532
+DATA parking 60.04 16.97 17.19 17.30 1.10 11.18 187 162019
+DATA road 60.03 16.96 17.06 17.16 1.16 10.72 226 172593
+DATA wreck 60.03 17.00 17.19 17.19 0.98 10.96 91 133859
+DATA beam 60.03 16.90 17.06 17.06 1.04 12.30 138 115377
+elapsed_s 34.643796 frames 2080
+restart_ms 1127.247
+
+c_bench
+load+setup_ms 1733.194
+static_MB 191.947499275208 render_MB 691.765625
+DATA shop 60.30 17.00 17.14 17.45 1.07 9.08 209 107981
+DATA journal0 60.11 16.97 17.08 17.08 0.89 7.52 66 46461
+DATA journal1 60.06 16.84 17.06 17.06 0.74 7.46 66 46461
+DATA stock 60.04 17.00 17.16 17.24 0.83 8.70 121 70133
+DATA staff 60.04 16.96 17.22 17.22 0.97 8.65 131 125913
+DATA service 60.03 16.97 17.15 17.34 1.01 11.17 113 85085
+DATA breaker 60.04 17.04 17.13 17.18 0.92 10.03 53 62807
+DATA rain 60.04 16.91 17.04 17.20 1.42 12.52 449 221274
+DATA parking 60.04 16.92 16.98 17.02 1.00 11.03 187 161919
+DATA road 60.03 17.00 17.18 18.00 1.16 9.82 225 172593
+DATA wreck 60.03 16.97 17.14 17.15 1.04 11.22 91 133859
+DATA beam 60.04 16.91 17.08 17.13 1.03 12.61 138 115377
+elapsed_s 34.63216 frames 2080
+restart_ms 1031.741
+
+b_story
+ready_ms 1975.701
+Route frames=8394 seconds=139.862807 fps=60.0159554927281 p95=16.967 p99=17.438 max=40.531 CPU=0.97100001573563 GPU=10.0139999389648
+ready_ms 1398.648
+DONE errors=0
+
+c_story
+ready_ms 1984.299
+MEM 192.482093811035 691.765625
+LONG dark inside 28.121 0
+WARD 53.27 HUNT forecourt PRESENT beam Island hunch seen=-1.000 hold=0.000 cooldown=5.1 manifest
+FIRST 0 16.938
+FIRST 1 16.547
+FIRST 2 16.627
+FIRST 3 16.678
+FIRST 4 16.626
+FIRST 5 16.624
+FIRST 6 16.618
+FIRST 7 16.646
+FIRST 8 16.706
+FIRST 9 16.722
+FIRST 10 16.7
+FIRST 11 16.623
+FIRST 12 16.801
+FIRST 13 16.396
+FIRST 14 16.68
+FIRST 15 16.924
+FIRST 16 16.569
+FIRST 17 16.453
+FIRST 18 16.803
+FIRST 19 16.658
+WARD 54.47 HUNT staff COOLDOWN beam Island hunch seen=-1.000 hold=0.000 cooldown=14.5 cancel player moved history=["beam"]
+WARD 69.03 HUNT parking PRESENT turn parking rear snap seen=-1.000 hold=0.000 cooldown=3.9 manifest
+WARD 69.72 HUNT parking DETECTED turn parking rear snap seen=0.683 hold=0.000 cooldown=3.2 recognized 2
+WARD 70.03 HUNT parking COOLDOWN turn parking rear snap seen=0.683 hold=0.317 cooldown=28.5 complete cut history=["beam", "turn"]
+WARD 98.62 HUNT crash PRESENT presence Bank sound seen=-1.000 hold=0.000 cooldown=4.4 manifest
+WARD 99.73 HUNT crash COOLDOWN presence Bank sound seen=-1.000 hold=0.000 cooldown=11.0 cancel modal history=["beam", "turn", "presence"]
+WARD 130.38 BRING parking PRESENT beam Emergency hunch seen=-1.000 hold=0.000 cooldown=4.4 manifest
+WARD 131.55 BRING parking DETECTED beam Emergency hunch seen=1.167 hold=0.000 cooldown=3.2 recognized 10
+WARD 132.22 BRING parking COOLDOWN beam Emergency hunch seen=1.167 hold=0.500 cooldown=17.8 complete fade history=["beam", "turn", "presence", "beam"]
+WARD 171.83 RETURN windows PRESENT window Entry tilt seen=-1.000 hold=0.000 cooldown=3.0 manifest
+WARD 176.13 LIMIT aisles COOLDOWN window Entry tilt seen=-1.000 hold=0.000 cooldown=11.7 cancel story change history=["beam", "turn", "presence", "beam", "window"]
+UNFORCED 92 ["beam", "turn", "presence", "beam", "window"] major 1
+Route frames=11411 seconds=190.064842 fps=60.0374055502595 p95=17.01 p99=17.179 max=28.121 CPU=0.95700001716614 GPU=9.48400020599365
+SAMPLE open inside 404 60.0370773534646 17.072 17.324 20.971
+SAMPLE protected inside 2633 60.036371141791 16.993 17.148 26.741
+SAMPLE dark inside 1015 60.0381653448708 17.023 17.159 28.121
+SAMPLE dark outside 4296 60.0374118604048 17.014 17.216 24.044
+SAMPLE visible 501 60.0402737213309 16.953 17.154 17.249
+SAMPLE key outside 1972 60.0366004061908 17.013 17.158 22.888
+SAMPLE key inside 431 60.0398965809299 16.983 17.128 17.178
+SAMPLE protected outside 17 60.0838346210124 16.986 16.986 16.986
+SAMPLE after inside 643 60.0401792988372 17.014 17.154 18.881
+ready_ms 1332.401
+DONE errors=0
+
+long
+ready_ms 1971.453
+MEM 192.479167938232 691.765625
+EDIT turn 34
+FIRST 0 16.925
+FIRST 1 16.474
+FIRST 2 16.448
+FIRST 3 16.84
+FIRST 4 16.589
+FIRST 5 16.864
+FIRST 6 16.75
+FIRST 7 16.588
+FIRST 8 16.643
+FIRST 9 16.633
+FIRST 10 16.675
+FIRST 11 16.567
+FIRST 12 16.82
+FIRST 13 16.324
+FIRST 14 16.72
+FIRST 15 16.932
+FIRST 16 16.246
+FIRST 17 16.806
+FIRST 18 16.928
+FIRST 19 16.584
+EDIT shelf 155
+EDIT window 312
+EDIT beam 502
+LONG beam 27.651 4
+EDIT cars 671
+EDIT highway 828
+LONG glass 28.258 6
+EDIT glass 1036
+EDIT echo 1192
+EDIT companion 1361
+EDIT broadcast 1491
+EDIT presence 1747
+EDIT second 1954
+EDIT turn 2128
+LONG turn 30.636 4
+EDIT shelf 2256
+EDIT window 2415
+EDIT beam 2605
+EDIT cars 2774
+EDIT highway 2930
+EDIT glass 3138
+EDIT echo 3294
+EDIT companion 3463
+EDIT broadcast 3593
+EDIT presence 3849
+EDIT second 4056
+EDIT turn 4230
+EDIT shelf 4358
+EDIT window 4517
+EDIT beam 4707
+EDIT cars 4876
+EDIT highway 5032
+EDIT glass 5240
+EDIT echo 5396
+EDIT companion 5565
+EDIT broadcast 5695
+EDIT presence 5951
+EDIT second 6158
+Route frames=6297 seconds=105.01764 fps=59.9613550637778 p95=17.011 p99=18.787 max=30.636 CPU=0.95800000429153 GPU=10.4449996948242
+SAMPLE turn 377 59.0965315979122 19.607 21.62 30.636
+SAMPLE visible 2504 59.9191526953221 17.016 19.413 30.636
+SAMPLE shelf 474 59.7839981444258 17.112 21.585 23.385
+SAMPLE window 570 60.0340171699396 16.953 17.131 18.241
+SAMPLE beam 507 60.0321829335727 17.045 17.182 27.651
+SAMPLE cars 469 60.0438973379941 16.961 17.066 17.2
+SAMPLE highway 624 60.0349414904656 17.03 17.198 17.399
+SAMPLE glass 468 60.041289933231 17.033 18.18 28.258
+SAMPLE echo 507 60.0356448319671 16.99 17.225 23.213
+SAMPLE companion 390 60.0353746900096 16.99 17.119 17.214
+SAMPLE broadcast 768 60.0380678874199 16.989 17.257 20.515
+SAMPLE presence 570 60.0397779328746 16.957 17.247 23.053
+SAMPLE second 573 60.0418784243125 16.974 17.225 21.371
+ready_ms 1399.002
+DONE errors=0
+
+story31
+ready_ms 2235.714
+WARD 47.77 PROBE electrical PRESENT second Emergency tilt seen=-1.000 hold=0.000 cooldown=3.3 manifest
+WARD 49.77 HUNT electrical COOLDOWN second Emergency tilt seen=-1.000 hold=0.000 cooldown=17.9 cancel story change history=["second"]
+WARD 67.82 HUNT parking PRESENT cars Van cross seen=-1.000 hold=0.000 cooldown=5.2 manifest
+WARD 68.12 HUNT parking COOLDOWN cars Van cross seen=-1.000 hold=0.000 cooldown=22.2 cancel modal history=["second", "cars"]
+WARD 111.47 RETURN windows PRESENT shelf AisleEnd hand seen=-1.000 hold=0.000 cooldown=5.1 manifest
+WARD 115.77 LIMIT aisles COOLDOWN shelf AisleEnd hand seen=-1.000 hold=0.000 cooldown=14.3 cancel story change history=["second", "cars", "shelf"]
+UNFORCED 31 ["second", "cars", "shelf"] major 0
+ready_ms 1599.216
+DONE errors=0
+
+explore
+ready_ms 1929.131
+WARD 53.27 HUNT forecourt PRESENT beam Island hunch seen=-1.000 hold=0.000 cooldown=5.1 manifest
+WARD 54.47 HUNT staff COOLDOWN beam Island hunch seen=-1.000 hold=0.000 cooldown=14.5 cancel player moved history=["beam"]
+WARD 69.03 HUNT parking PRESENT turn parking rear snap seen=-1.000 hold=0.000 cooldown=3.9 manifest
+WARD 72.42 HUNT parking COOLDOWN turn parking rear snap seen=-1.000 hold=0.000 cooldown=28.5 cancel player moved history=["beam", "turn"]
+WARD 100.98 HUNT crash PRESENT echo Drain cross seen=-1.000 hold=0.000 cooldown=4.4 manifest
+WARD 101.90 HUNT crash DETECTED echo Drain cross seen=0.917 hold=0.000 cooldown=3.5 recognized 7
+WARD 102.42 HUNT crash COOLDOWN echo Drain cross seen=0.917 hold=0.517 cooldown=25.4 complete occluded history=["beam", "turn", "echo"]
+WARD 128.05 BRING parking PRESENT presence Ramp sound seen=-1.000 hold=0.000 cooldown=4.2 manifest
+WARD 129.92 BRING parking COOLDOWN presence Ramp sound seen=-1.000 hold=0.000 cooldown=10.7 complete played history=["beam", "turn", "echo", "presence"]
+WARD 140.93 BRING parking PRESENT second Electrical signature seen=-1.000 hold=0.000 cooldown=4.1 manifest
+WARD 141.42 BRING parking DETECTED second Electrical signature seen=0.483 hold=0.000 cooldown=3.6 recognized 5
+WARD 142.37 BRING parking COOLDOWN second Electrical signature seen=0.483 hold=0.600 cooldown=19.4 complete dip history=["beam", "turn", "echo", "presence", "second"]
+UNFORCED 92 ["beam", "turn", "echo", "presence", "second"] major 1
+ready_ms 1131.257
+DONE errors=0
+
+final_checks
+ready_ms 2150.031
+PASS new shift locked
+PASS evidence reset
+PASS no early repair
+PASS no legacy scheduling
+PASS definitions and doors
+PASS quiet routine
+PASS protect ANSWER
+PASS protect LISTEN
+PASS protect RESET
+PASS protect RESTORED
+PASS protect FOOTSTEPS
+PASS protect LIMIT
+PASS turn standing clearance
+PASS whole body behind camera
+PASS capsule rejected
+PASS shelf rejection
+PASS door swing
+PASS car rejection
+PASS no floating
+PASS solid side wall
+PASS stocked shelf blocks
+PASS hood blocks
+PASS storefront glass
+PASS storefront sill
+PASS porthole
+PASS opaque leaf
+PASS no pop-in
+PASS rear wait
+PASS unseen timeout without sting
+PASS major cooldown
+PASS no teleport
+PASS fast turn
+PASS recognized rapidly and reduced sting
+PASS major hold range
+PASS budget spent
+PASS walk away
+PASS moved away
+PASS beam standing clearance
+PASS dark waiting
+PASS beam required
+PASS face in cone
+PASS off axis
+PASS out of range
+PASS shelving shadows
+PASS beam reaction
+PASS beam retired
+PASS second dark waiting
+PASS flashlight off fallback
+PASS glass standing clearance
+PASS closed port
+PASS clear door on open
+PASS window standing clearance
+PASS window standby
+PASS journal cancellation
+PASS presence standing clearance
+PASS false presence
+PASS pause stops sound
+PASS broadcast standing clearance
+PASS reduced broadcast
+PASS restrained interference
+PASS dialogue restores receiver
+PASS second standing clearance
+PASS empty location must have been seen
+PASS reduced dip
+PASS local dip
+PASS cancel restores light
+PASS critical cancel
+PASS puzzle suppression
+PASS focus case
+PASS lost focus
+PASS inspection case
+PASS paper protects
+PASS idle silence
+PASS bounded intensity
+SEED 31 ["presence", "turn", "window", "broadcast", "presence", "shelf"]
+SEED 31 ["presence", "turn", "window", "broadcast", "presence", "shelf"]
+SEED 92 ["turn", "presence", "window", "shelf", "broadcast", "presence", "shelf"]
+PASS seeded replay
+PASS varied seed
+PASS bounded diagnostics
+PASS restart mid-manifestation
+ready_ms 1475.899
+PASS fresh director
+DONE errors=0
+
+final_edges
+ready_ms 2147.402
+PASS locked from start
+PASS key in reach
+PASS key retired
+PASS no duplicate
+PASS early key waits
+PASS early key and skip
+PASS no optional clues required
+ready_ms 1439.314
+PASS caption without playback
+PASS step PROBE actual PROBE
+PASS return instruction
+PASS skip door probe and all evidence
+ready_ms 1363.087
+ready_ms 1365.077
+ready_ms 1395.777
+ready_ms 1359.311
+ready_ms 1914.415
+ready_ms 1401.482
+ready_ms 1344.629
+DONE errors=0
+
+final_fit
+BOUNDS signature (-0.724635, -0.0, -0.231) (0.521067, 1.944443, 0.728907)
+BOUNDS observer (-0.483093, -0.0, -0.231) (0.51207, 1.860982, 0.631195)
+BOUNDS hunch (-0.483093, -0.0, -0.231) (0.521067, 1.851377, 0.758562)
+BOUNDS tilt (-0.724635, -0.0, -0.231) (0.51207, 1.745319, 0.728907)
+BOUNDS peek (-0.506321, -0.0, -0.231) (0.671713, 1.997364, 0.729432)
+BOUNDS hand (-0.791531, -0.0, -0.231) (0.51207, 1.768204, 0.729838)
+BOUNDS cross (-0.516331, -0.00131, -0.293859) (0.512249, 1.861153, 0.638294)
+BOUNDS snap (-0.724635, -0.0, -0.231) (0.521067, 1.944443, 0.730055)
+
+final_marks
+ready_ms 1624.218
+MARK Blind (1.05, 0.0, 1.25) valid 7 last
+MARK AisleEnd (2.2, 0.0, 5.86) valid 8 last
+MARK Behind (-3.55, 0.0, 3.74) valid 0 last solid or compartment
+MARK Refrigeration (-8.18, 0.0, 1.6) valid 3 last solid or compartment
+MARK Window (3.17, 0.0, 10.68) valid 7 last
+MARK Checkout (6.38, 0.0, 0.29) valid 1 last solid or compartment
+MARK Screen (8.49, 0.0, 1.01) valid 0 last solid or compartment
+MARK Porthole (-4.48, 0.0, -6.6) valid 6 last
+MARK Warehouse (1.0, 0.0, -9.0) valid 4 last solid or compartment
+MARK Desk (7.82, 0.0, -7.27) valid 6 last
+MARK Emergency (11.96, 0.0, -6.25) valid 6 last door sweep
+MARK Electrical (11.82, 0.0, -11.7) valid 3 last door sweep
+MARK Van (21.1, 0.0, -7.25) valid 8 last
+MARK Waste (12.64, 0.0, -1.76) valid 3 last solid or compartment
+MARK Highway (-19.0, 0.0, 32.0) valid 8 last
+MARK Bank (21.0, 0.0, 18.32) valid 8 last
+MARK Pantry (-5.85, 0.0, 1.15) valid 6 last
+MARK Dairy (-1.25, 0.0, 1.2) valid 6 last
+MARK Gap (-3.55, 0.0, -3.18) valid 2 last
+MARK Till (6.25, 0.0, 3.16) valid 7 last
+MARK Depot (-3.45, 0.0, -6.68) valid 7 last
+MARK Entry (-5.85, 0.0, 13.84) valid 8 last
+MARK Far (-2.6, 0.0, 18.6) valid 8 last
+MARK Island (3.0, 0.0, 20.0) valid 8 last
+MARK Crossing (19.45, 0.0, -3.12) valid 8 last
+MARK Mirror (25.14, 0.0, -0.23) valid 8 last
+MARK Drain (17.1, 0.0, 18.2) valid 8 last
+MARK Verge (11.0, 0.0, 31.5) valid 8 last
+MARK Rail (24.3, 0.0, 32.8) valid 8 last
+MARK Rear (-3.41, 0.0, -10.3) valid 8 last
+MARK Ramp (20.0, 0.0, 7.8) valid 8 last
+MARK Office (8.2, 0.0, -6.8) valid 5 last
+MARK Roadside (24.5, 0.0, 17.9) valid 8 last
+MARK Counter (6.5, 0.0, -2.4) valid 8 last
+
+cut
+ready_ms 2183.021
+EDIT turn 23
+WARD 1.03 RETURN windows PRESENT turn Behind snap seen=-1.000 hold=0.000 cooldown=23.0 manifest
+WARD 1.53 RETURN windows DETECTED turn Behind snap seen=0.500 hold=0.000 cooldown=22.5 recognized 4
+WARD 1.85 RETURN windows COOLDOWN turn Behind snap seen=0.500 hold=0.317 cooldown=40.5 complete cut history=["turn"]
+EDIT shelf 88
+WARD 3.20 RETURN aisles PRESENT shelf Pantry peek seen=-1.000 hold=0.000 cooldown=39.1 manifest
+WARD 3.85 RETURN aisles DETECTED shelf Pantry peek seen=0.650 hold=0.000 cooldown=38.5 recognized 5
+WARD 4.53 RETURN aisles COOLDOWN shelf Pantry peek seen=0.650 hold=0.517 cooldown=37.8 complete withdraw history=["turn", "shelf"]
+EDIT window 168
+WARD 5.87 RETURN windows PRESENT window Entry tilt seen=-1.000 hold=0.000 cooldown=36.4 manifest
+WARD 6.50 RETURN windows DETECTED window Entry tilt seen=0.633 hold=0.000 cooldown=35.8 recognized 10
+WARD 7.72 RETURN windows COOLDOWN window Entry tilt seen=0.633 hold=1.050 cooldown=34.6 complete fade history=["turn", "shelf", "window"]
+EDIT beam 264
+WARD 9.07 HUNT stock PRESENT beam Rear hunch seen=-1.000 hold=0.000 cooldown=33.2 manifest
+WARD 9.90 HUNT stock DETECTED beam Rear hunch seen=0.833 hold=0.000 cooldown=32.4 recognized 10
+WARD 10.57 HUNT stock COOLDOWN beam Rear hunch seen=0.833 hold=0.500 cooldown=31.7 complete fade history=["turn", "shelf", "window", "beam"]
+EDIT cars 349
+WARD 11.90 HUNT exit PRESENT cars Crossing hand seen=-1.000 hold=0.000 cooldown=30.4 manifest
+WARD 12.53 HUNT exit DETECTED cars Crossing hand seen=0.633 hold=0.000 cooldown=29.8 recognized 5
+WARD 13.18 HUNT exit COOLDOWN cars Crossing hand seen=0.633 hold=0.650 cooldown=29.1 complete cover history=["turn", "shelf", "window", "beam", "cars"]
+EDIT highway 428
+WARD 14.53 HUNT highway PRESENT highway Highway observer seen=-1.000 hold=0.000 cooldown=27.8 manifest
+WARD 15.18 HUNT highway DETECTED highway Highway observer seen=0.650 hold=0.000 cooldown=27.1 recognized 10
+WARD 16.68 HUNT highway COOLDOWN highway Highway observer seen=0.650 hold=1.333 cooldown=25.6 complete fade history=["turn", "shelf", "window", "beam", "cars", "highway"]
+EDIT glass 533
+WARD 18.03 RETURN aisles PRESENT glass Depot tilt seen=-1.000 hold=0.000 cooldown=24.3 manifest
+WARD 18.67 RETURN aisles DETECTED glass Depot tilt seen=0.633 hold=0.000 cooldown=23.6 recognized 6
+WARD 19.32 RETURN aisles COOLDOWN glass Depot tilt seen=0.633 hold=0.650 cooldown=23.0 complete cut history=["turn", "shelf", "window", "beam", "cars", "highway", "glass"]
+EDIT echo 612
+WARD 20.67 HUNT crash PRESENT echo Bank cross seen=-1.000 hold=0.000 cooldown=21.6 manifest
+WARD 21.30 HUNT crash DETECTED echo Bank cross seen=0.633 hold=0.000 cooldown=21.0 recognized 10
+WARD 22.17 HUNT crash COOLDOWN echo Bank cross seen=0.633 hold=0.700 cooldown=20.1 complete fade history=["turn", "shelf", "window", "beam", "cars", "highway", "glass", "echo"]
+EDIT companion 697
+WARD 23.50 BRING electrical PRESENT companion Electrical hunch seen=-1.000 hold=0.000 cooldown=18.8 manifest
+WARD 24.00 BRING electrical DETECTED companion Electrical hunch seen=0.500 hold=0.000 cooldown=18.3 recognized 4
+WARD 24.35 BRING electrical COOLDOWN companion Electrical hunch seen=0.500 hold=0.350 cooldown=26.8 complete cut history=["turn", "shelf", "window", "beam", "cars", "highway", "glass", "echo", "companion"]
+EDIT broadcast 763
+WARD 25.70 RETURN checkout PRESENT broadcast Screen signal seen=-1.000 hold=0.000 cooldown=25.5 manifest
+WARD 28.67 RETURN checkout COOLDOWN broadcast Screen signal seen=-1.000 hold=0.000 cooldown=22.5 complete played history=["turn", "shelf", "window", "beam", "cars", "highway", "glass", "echo", "companion", "broadcast"]
+EDIT presence 892
+WARD 30.00 RETURN checkout PRESENT presence Checkout sound seen=-1.000 hold=0.000 cooldown=21.2 manifest
+WARD 31.87 RETURN checkout COOLDOWN presence Checkout sound seen=-1.000 hold=0.000 cooldown=19.3 complete played history=["turn", "shelf", "window", "beam", "cars", "highway", "glass", "echo", "companion", "broadcast", "presence"]
+EDIT second 996
+WARD 33.47 RETURN windows PRESENT second Pantry signature seen=-1.000 hold=0.000 cooldown=17.7 manifest
+WARD 34.10 RETURN windows DETECTED second Pantry signature seen=0.633 hold=0.000 cooldown=17.1 recognized 10
+WARD 35.05 RETURN windows COOLDOWN second Pantry signature seen=0.633 hold=0.600 cooldown=22.7 complete dip history=["turn", "shelf", "window", "beam", "cars", "highway", "glass", "echo", "companion", "broadcast", "presence", "second"]
+ready_ms 1498.735
+DONE errors=0
+1098 frames at 30 FPS (movie length: 00:00:36:18), recorded in 00:00:33 (109% of real-time speed).
+
+roaming
+ready_ms 2559.363
+WARD 53.30 HUNT forecourt PRESENT beam Island hunch seen=-1.000 hold=0.000 cooldown=5.1 manifest
+WARD 54.50 HUNT staff COOLDOWN beam Island hunch seen=-1.000 hold=0.000 cooldown=14.5 cancel player moved history=["beam"]
+WARD 69.10 HUNT parking PRESENT turn parking rear snap seen=-1.000 hold=0.000 cooldown=3.9 manifest
+WARD 69.78 HUNT parking DETECTED turn parking rear snap seen=0.683 hold=0.000 cooldown=3.2 recognized 2
+WARD 70.10 HUNT parking COOLDOWN turn parking rear snap seen=0.683 hold=0.317 cooldown=28.5 complete cut history=["beam", "turn"]
+WARD 98.68 HUNT crash PRESENT presence Bank sound seen=-1.000 hold=0.000 cooldown=4.4 manifest
+WARD 99.73 HUNT crash COOLDOWN presence Bank sound seen=-1.000 hold=0.000 cooldown=11.0 cancel modal history=["beam", "turn", "presence"]
+WARD 130.38 BRING parking PRESENT beam Emergency hunch seen=-1.000 hold=0.000 cooldown=4.4 manifest
+WARD 131.55 BRING parking DETECTED beam Emergency hunch seen=1.167 hold=0.000 cooldown=3.2 recognized 10
+WARD 132.22 BRING parking COOLDOWN beam Emergency hunch seen=1.167 hold=0.500 cooldown=17.8 complete fade history=["beam", "turn", "presence", "beam"]
+WARD 171.83 RETURN windows PRESENT window Entry tilt seen=-1.000 hold=0.000 cooldown=3.0 manifest
+WARD 176.13 LIMIT aisles COOLDOWN window Entry tilt seen=-1.000 hold=0.000 cooldown=11.7 cancel story change history=["beam", "turn", "presence", "beam", "window"]
+UNFORCED 92 ["beam", "turn", "presence", "beam", "window"] major 1
+ready_ms 1346.512
+DONE errors=0
+4595 frames at 24 FPS (movie length: 00:03:11:11), recorded in 00:02:09 (148% of real-time speed).
+
+Final Godot Movie Maker outputs · stereo AAC, H.264, original levels retained.
+No platform publish. Loudness target for the encoder preset was intentionally not applied. Six-frame review sheets inspected for both.
+wrote reviews\northline_horror\showcase.mp4 (36.600s, 1280x720, h264)
+loudness measured without export correction: -28.7 LUFS / -12.6 dBTP (target -14 LUFS / -1 dBTP)
+wrote reviews\northline_horror\shift.mp4 (191.458s, 1280x720, h264)
+loudness measured without export correction: -24.5 LUFS / -6.1 dBTP (target -14 LUFS / -1 dBTP)
