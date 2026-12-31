@@ -1,5 +1,9 @@
 # Asset licenses
 
+## Milestone E · Private candidate
+
+No new third-party game content or spending. The menu photograph is the project's rendered canopy view. The N icon, return slip, station detailing, revised sedans and movement adjustments are project work. The telephone fragments use the same approved OpenAI Sound performance. No new music. Godot 4.8 stable Windows x64 uses the official Godot release template, see Notices/Godot.txt in the package for the MIT license and engine component notices. The development budget remains $0. Keep this candidate and all review media private and non-commercial. Visitor V2 generated-output and source reference rights remain unverified.
+
 ## Milestone D · Private review
 
 No paid or external asset additions. The station kit shutter geometry, sampled collision resource, route diagram, scripts and review outputs were produced for this project. The existing V2 rig, station surfaces, Bebas Neue and Source Sans 3 files, concrete and wet footsteps, ward bracket, inhale, joint and impact clips, vehicle hatch latch, door and station recordings retain their source entries and restrictions. Videos contain the existing in-game mix and may include the approved generated phone voice. No new music. Keep the private, personal, non-commercial restriction. Generated output and reference redistribution rights remain unverified. No distribution clearance is implied.

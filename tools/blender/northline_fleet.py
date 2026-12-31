@@ -5,6 +5,7 @@ import bpy, bmesh
 from mathutils import Vector as V, Matrix
 from math import sin, cos, pi
 
+finish = '--finish' in sys.argv
 dest = Path(sys.argv[-1])
 dest.mkdir(parents=True, exist_ok=False)
 opts = dict(export_format='GLB', export_yup=True, export_apply=True, export_animations=False)
@@ -125,6 +126,7 @@ def wheel(x,z,r,sign):
         tube((x+.155*sign,y+.032*sin(a),z+.032*cos(a)),(x+.162*sign,y+.032*sin(a),z+.032*cos(a)),.007,black,6)
 
 def vehicle(name,colour,L,W,H,front,back,axle,r):
+    if finish and name not in ('saloon','wreck'):return
     start()
     crash=name=='wreck'
     van=name=='courier'
@@ -133,6 +135,9 @@ def vehicle(name,colour,L,W,H,front,back,axle,r):
     paint=material(name+' mica',colour,.24,.39)
     belt=.93 if sedan or name=='hatch' else 1.1
     sill=.24 if not truck else .35
+    if finish:
+        paint.node_tree.nodes.get('Principled BSDF').inputs['Coat Weight'].default_value=.35
+        glass.node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value=.32
     # Separate arches, tapered waist and rolled shoulder.
     box((0,sill+.102,0),(W*1.47,.205,L*1.92),dark)
     for side in [-1,1]:
@@ -141,6 +146,8 @@ def vehicle(name,colour,L,W,H,front,back,axle,r):
         zs=[-L,-L+.13,-L+.3,L-.3,L-.13,L]
         for z in [axle,-axle]:
             zs.extend(z+(r+.055)*cos(i*pi/16) for i in range(17))
+        if finish:
+            zs.extend(side_z*(L-.05*i) for i in range(1,11) for side_z in (-1,1))
         rings=[]
         for z in sorted(set(zs)):
             dz=abs(abs(z)-axle)
@@ -152,7 +159,12 @@ def vehicle(name,colour,L,W,H,front,back,axle,r):
                 x-=.085
             # Leave an actual opening in the damaged driver's flank.
             if crash and side==1 and -.32<z<.88:high=low+.13
-            rings.append([(side*(x+dx),y,z) for dx,y in [(-.19,low),(-.04,low),(0,low+.06),(.01,high-.08),(-.035,high),(-.19,high)]])
+            section=[(-.19,low),(-.04,low),(0,low+.06),(.01,high-.08),(-.035,high),(-.19,high)]
+            if finish:
+                section=[(-.19,low),(-.04,low),(-.014,low+.025),(0,low+.06),
+                         (.012,high-.096),(.007,high-.056),(-.007,high-.024),
+                         (-.031,high-.006),(-.063,high+.005),(-.19,high)]
+            rings.append([(side*(x+dx),y,z) for dx,y in section])
         if crash and side==1:
             rings=[row for row in rings if not -.32<row[0][2]<.88]
             j=next(i for i,row in enumerate(rings) if row[0][2]>.88)
@@ -240,7 +252,29 @@ def vehicle(name,colour,L,W,H,front,back,axle,r):
             tube(crack(0),crack(.37),.006,white,5)
             tube(crack(.37),crack(1),.004,white,5)
             tube(crack(.61),V(crack(.61))+V((.054,-.026,.033)),.0025,white,5)
-    loft([[(-w,H-.045,z),(-w,H,z),(-w*.7,H+.045,z),(w*.7,H+.045,z),(w,H,z),(w,H-.045,z)] for w,z in [(W-.16,b-.03),(W-.14,(a+b)/2),(W-.16,a+.04)]],paint)
+    if finish:
+        roof=[]
+        for i in range(9):
+            t=i/8
+            w=W-.16+.026*sin(t*pi)
+            z=b-.03+(a-b+.07)*t
+            h=H+.026*sin(t*pi)
+            roof.append([(u*w,h+dy,z) for u,dy in [
+                (-1,-.049),(-1,-.01),(-.98,.014),(-.92,.032),(-.71,.047),
+                (0,.056),(.71,.047),(.92,.032),(.98,.014),(1,-.01),(1,-.049)]])
+        loft(roof,paint)
+        for side in [-1,1]:
+            tube((side*(W-.16),H-.036,b),(side*(W-.16),H-.036,a),.019,trim)
+            tube((side*(W-.05),belt+.017,back+.05),(side*(W-.05),belt+.017,-.32),.013,metal)
+            tube((side*(W-.047),belt,back+.19),(side*(W-.17),H-.03,b+.16),.024,black)
+            box((side*.405,.794,-.137),(.466,.372,.024),dark,.12)
+            for offset in [-.097,.097]:
+                tube((side*.405+offset,1.02,-.258),(side*.405+offset,1.16,-.285),.011,metal)
+        if crash:
+            for i in range(8):
+                u=i/7
+                tube((.25+u*.51,belt+.012,front+.17),(.28+u*.54,belt+.04+.11*sin(i),front+.39),.012,trim,6)
+    else:loft([[(-w,H-.045,z),(-w,H,z),(-w*.7,H+.045,z),(w*.7,H+.045,z),(w,H,z),(w,H-.045,z)] for w,z in [(W-.16,b-.03),(W-.14,(a+b)/2),(W-.16,a+.04)]],paint)
     for side in [-1,1]:
         if not truck and not van:
             loft([[(side*(W-.036+e),belt,-.325),(side*(W-.036+e),belt,back),
@@ -299,8 +333,14 @@ def vehicle(name,colour,L,W,H,front,back,axle,r):
         box((0,.413,back-.316),(.472,.124,.046),plate)
         box((0,1.298,back-.159),(.029,1.677,.036),black)
     elif truck:box((0,belt-.035,-L+.065),(1.81,.17,.131),paint)
+    elif finish:
+        loft([[(w*(W-.04-.076*t*t),belt+dy-.071*t*t,back-(L+back)*t) for w,dy in
+               [(-1,-.091),(-1,-.032),(-.957,.008),(-.78,.023),(0,.029),
+                (.78,.023),(.957,.008),(1,-.032),(1,-.091)]] for t in (0,.33,.68,.92,1)],paint)
+        box((0,belt-.104,-L-.008),(.322,.031,.026),trim)
     else:box((0,belt-.04,(back-L)/2),(W*1.9,.102,L+back),paint)
     commit('Trunk',(0,belt,back))
+    if finish:name+='_final'
     path=dest/(name+'.glb')
     bpy.ops.wm.save_as_mainfile(filepath=str(dest/(name+'.blend')))
     bpy.ops.export_scene.gltf(filepath=str(path),**opts)

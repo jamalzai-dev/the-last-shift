@@ -1,15 +1,15 @@
 extends RefCounted
 
-enum Chapter { ROUTINE, CALL, FAILURE }
-enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, PROBE, HUNT, BRING, OPEN, RESET, RESTORED, FOOTSTEPS, FIND, LOCKER, CODE, BOX, TOOL, MESSAGE, WINDOW, RETURN, LIMIT }
+enum Chapter { ROUTINE, CALL, FAILURE, DEPARTURE }
+enum Step { READ, COLLECT, STOCK, CHECK, LOG, WAIT, ANSWER, LISTEN, SILENCE, PROBE, HUNT, BRING, OPEN, RESET, RESTORED, FOOTSTEPS, FIND, LOCKER, CODE, BOX, TOOL, MESSAGE, WINDOW, RETURN, LIMIT, CALLBACK, LEAVE }
 
 enum Document { CHECKLIST, BACK, SIDE, MEMO, MAINTENANCE, MESSAGE,
-	HANDOVER, REGISTER, ROTA, CARGO, ROAD_BAG, SERVICE, BADGE, WALLET, RECORDING, TRACKS }
+	HANDOVER, REGISTER, ROTA, CARGO, ROAD_BAG, SERVICE, BADGE, WALLET, RECORDING, TRACKS, SLIP }
 enum Clue { KNOCK, WARNING, BLACKOUT, STEPS, PUMP, LOCKER }
 const DOCUMENTS := ["Closing checklist", "Delivery slip   /   Back shelf", "Delivery slip   /   Right shelf", "Staff memo",
 	"Maintenance note", "Handwritten message",
 	"Shift handover", "Key register", "June’s rota", "Van manifest", "Travel bag",
-	"Service ticket", "Staff ID", "Photograph", "Dashcam audio", "Boot prints"]
+	"Service ticket", "Staff ID", "Photograph", "Dashcam audio", "Boot prints", "Return slip"]
 const MAINTENANCE := "For the toolbox, use both digits on the yellow pump service tag, then this locker’s number. Keep the zero. The loose vent behind checkout needs fixing."
 const MESSAGE := "The phone rang again.\n\nThis time, I knew what it was going to say.\n\nSomething is wrong with this place.\n\nI need to get out."
 const MEMO := "The spare key is in the stockroom. Check the shelf above the delivery box on the right."
@@ -27,7 +27,7 @@ const OBJECTIVES := [Step.READ, Step.COLLECT, Step.STOCK, Step.CHECK, Step.LOG,
 const BACK_NOTE := "The driver had to turn back at the bridge. No more deliveries until the water goes down. Save a can for the morning crew."
 const SIDE_NOTE := "The bell outside is broken again. If the driver comes back for his papers, he’ll knock on the window by the pumps."
 
-const TITLES := ["I   CLOSING TIME", "II   THE CALL", "III   LIGHTS OUT"]
+const TITLES := ["I   CLOSING TIME", "II   THE CALL", "III   LIGHTS OUT", "IV   SIGNING OFF"]
 const TASKS := {
 	Step.PROBE: ["Investigate the Power Room", "Use F. Leave through STAFF or the front. Follow the parking wall to ELECTRICAL."],
 	Step.HUNT: ["Find the Power Room Key", "Go in through the front. Check the records in STAFF behind checkout."],
@@ -53,6 +53,8 @@ const TASKS := {
 	Step.MESSAGE: ["Find the hidden message", "Use the screwdriver on the loose wall vent behind checkout."],
 	Step.WINDOW: ["Check the forecourt", "Go to the front window beside aisle 01, Pantry."],
 	Step.RETURN: ["Check the stockroom", "Walk between Pantry and Grocery to the stockroom door."],
+	Step.CALLBACK: ["The phone is ringing again", "Answer the phone at checkout."],
+	Step.LEAVE: ["Abandon the shift", "Walk past the pumps to the yellow lines on the highway."],
 	Step.LIMIT: ["End of preview", "The next chapter is still in development."],
 }
 const BACK_LEFT := "Check the box on the shelf at the back of the stockroom."

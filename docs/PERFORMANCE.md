@@ -1,5 +1,9 @@
 # Performance baseline
 
+## Milestone E · Fresh comparison
+
+D and E each reached 60.04 FPS in the same 2,080-frame sweep. Loaded rendering memory rose from 699.98 to 706.79 MiB. Graphical route means were 60.03 FPS for both. Worst frames were 49.50 and 56.34 ms. These are separate from release timings and include different route lengths. Preserve the glyph warmup. E also submits the actual Journal once behind the loading still. The Windows release diagnostic averaged 59.87 FPS over 10,530 measured frames, p95 17.25 ms and maximum 60.06 ms. Fresh and restored first Journal intervals reached 17.47 and 27.01 ms in the follow-up. Four home/restore samples showed no node or rendering-memory growth. [Detailed timings, diagnostics and caveats](RELEASE_CANDIDATE.md).
+
 ## Milestone D · F6 Iris Xe measurements
 
 At 1280 × 720, Mobile D3D12, fresh C and D 2,080-frame sweeps both averaged 60.04 FPS. The loaded rendering snapshot changed from 691.77 to 699.98 MiB. The full D run averaged 60.02 FPS, p95 17.20 ms, p99 17.76 ms and maximum 43.15 ms. The highest frame exceeded the budget despite stable averages. See [per-state and route measurements](HIDING_AND_SURVIVAL.md) and [logs](../reviews/northline_survival/verification.txt).

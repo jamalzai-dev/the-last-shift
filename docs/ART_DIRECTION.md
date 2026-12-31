@@ -1,5 +1,9 @@
 # Art direction
 
+## Milestone E · Night shift
+
+Use the rendered station canopy and a dark left gradient behind menu type. Keep the desk, paper and amber rules consistent with the existing work orders. Mixed facings, carton markings and broken aisle lines distinguish the main paths. Revised roof, glass, shoulder and lid profiles are confined to the two E sedans. Keep the silhouette small in the final view. Review [actual game frames](../reviews/final_release_candidate/BASELINE.md) at play distance.
+
 ## Milestone D · Sustained movement
 
 Keep the approved V2 silhouette. The hostile walk uses a lower arm line, asymmetric head motion and travel-driven contacts. A steel blue staff shutter and rust receiving shutter use contrasting pull plates and dark viewing slats. Failure fades to ink with ivory lettering and an amber focus frame. [In-engine review](../reviews/northline_survival/README.md). Check near-camera cropping and hand clearance in motion.

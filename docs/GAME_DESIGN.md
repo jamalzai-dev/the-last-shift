@@ -1,5 +1,9 @@
 # Game design
 
+## Milestone E · End of shift
+
+Keep survival as the last threat. The Pantry window and stockroom return lead to a second ring at checkout. A slip in Lee’s handwriting places Eli’s missing key at the wreck and ties the call to the dashcam time. The highway ends the shift even if the player looks away. The player can turn back to see the same figure as the voice repeats. Continue retains the last departure for replay. [Private review](RELEASE_CANDIDATE.md).
+
 ## Milestone D · When it stays
 
 The single physical encounter starts as the restored vent letter closes. Earlier observers and apparitions remain harmless. Make distance, turn a corner, lower your stance and listen. A rushed locker entry in clear sight can lead to discovery. Ordinary cover and outdoor evasion also work. The player returns to the Pantry window and the original chapter limit after withdrawal. [Rules and creator checks](HIDING_AND_SURVIVAL.md).

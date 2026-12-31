@@ -188,7 +188,8 @@ func _fleet(site: Node3D) -> void:
 		car.rotation.y = angles[i]
 		zone.add_child(car)
 		var k := Kit.new(car,16)
-		var model: Node3D = load("res://assets/models/fleet/"+ids[i]+".glb").instantiate()
+		var variant := "_final" if site.has_node("Finale") and i in [2,4] else ""
+		var model: Node3D = load("res://assets/models/fleet/"+ids[i]+variant+".glb").instantiate()
 		model.name = "Vehicle"
 		car.add_child(model)
 		for mesh: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
@@ -239,6 +240,7 @@ func _hazards(zone: Node3D,car: Node3D) -> void:
 			lens.material_override = amber
 		k.lamp("Flash",Vector3(0,.77,2.46*s),3.39,1.85,"","ff7714").light_cull_mask = 48
 	var timer := Timer.new()
+	timer.name = "HazardTimer"
 	timer.wait_time = .54
 	timer.autostart = true
 	timer.timeout.connect(func()->void: hazard.visible = not hazard.visible)

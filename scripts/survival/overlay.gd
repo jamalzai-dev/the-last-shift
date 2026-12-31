@@ -90,7 +90,7 @@ func bind(host: Node3D) -> void:
 	message.add_theme_color_override("font_color",PAPER)
 	message.add_theme_color_override("font_outline_color",Color("0b1113e7"))
 	message.add_theme_constant_override("outline_size",5)
-	if FileAccess.file_exists(PREFS): prefs.load(PREFS)
+	if persistence and FileAccess.file_exists(PREFS): prefs.load(PREFS)
 	for opt in [flash,quiet,still,captions]:
 		opt.button_pressed = prefs.get_value("comfort",opt.name,opt.button_pressed)
 	volume.value = prefs.get_value("comfort","volume",100)

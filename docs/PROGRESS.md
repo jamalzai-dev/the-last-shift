@@ -1,5 +1,28 @@
 # Progress
 
+## Milestone F · Baseline preserved for creative review
+
+- [x] The creator finished the standalone game and approved Milestone E as the first complete playable production baseline. This was overall approval. No itemized creator results were supplied.
+- [x] Local annotated tag `v1.0.0-rc1` identifies the preservation commit after D. F5 opens northline_final_review.tscn. D, C and earlier scenes are available by F6. Use Continue to preserve an existing campaign.
+- [x] The original `builds/windows/release_candidate/` is unchanged. All 14 files matched the E ledger, totaling 198,037,009 bytes. [Build record](../reviews/final_release_candidate/BASELINE.md) · [Release details](RELEASE_CANDIDATE.md)
+- [x] Staged import and controller parse passed. F5 ran 120 frames headless and graphical on Iris Xe. Staged story 400, menu 21, preference reload 1, departure restore 9 and C fallback 96 assertions passed. D started for 120 frames. Workspace import, controller parse and 120-frame F5 also passed. Separate QA user data. No errors or warnings.
+- [x] [Creative review brief](CREATIVE_REVIEW.md) records the feedback. The creator values the technical foundation and wants a later review of design, story, tension, length, challenge and independent discovery. No creative changes started.
+- [ ] Await review input and further creator direction. Physical J and Tab are unconfirmed individually. Keep known Journal hitches, frame spikes, gait and hand clearance, face and hair limitations and the crash-bank refuge on record.
+- [!] Private personal use only. Visitor V2 output and source reference redistribution rights remain unverified. No uploads, push or distribution. Total cost $0.
+
+## Milestone E · Closed with creator approval
+
+- [x] E0 closed D locally at deabe7a80aa94128c0140b57e55fe57d066628d5. Verified Godot 4.8.stable.official.6b1d9928d, Blender 5.3.1, Git 2.55. D was the F5 entry during E review.
+- [x] Fresh D story passed 360 automated checks, 60.03 FPS, 49.50 ms peak. Official 4.8 standard archive selected Windows release entries passed ZIP CRC, version.txt and embedded revision checks.
+- [x] F6 front end, settings and campaign recovery. Eleven independent checkpoint reloads passed including outage, key, repair, pre-hostile, survival and departure. Seven corruption/rotation tests passed. High bank search now withdraws in a staged trial. Normal-speed shift/audio/station passed 142/84/167.
+- [x] UI fit corrections, refreshed sedans, full/short endings. Graphical story passed 399 checks at 60.03 FPS. First private release exported. Clean-folder EXE opened Settings and New Game, later relaunched into the existing departure checkpoint, paused and exited. Preserve that save and preferences.
+- [x] Out-of-order toolbox and repair checked in separate processes (12 and 10 assertions). Version 1 accepts earlier saves. Clean import, player and E parses, F5, three fallback startups and E startup passed. Exit now releases weather and world before shutdown.
+- [x] Release diagnostic passed 365 route checks and 11 relaunch checks, 59.87 FPS at 720p. Final ordinary EXE launched in a clean copy, restored the existing LEAVE save, paused, resumed, opened F1 and exited with confirmation. All 13 manifest hashes verified in both folders. Save, backup and preferences unchanged.
+- [x] Capture at an impossible travel interval interrupted the final line. Corrected only the test timing. Both directions passed 19 focused checks each. Recorded the 17.9 s departure. Four reload cycles settled at 2,026 live nodes, 19 at home and zero orphans.
+- [x] [Release report and exact playtest](RELEASE_CANDIDATE.md) · [Gallery](../reviews/final_release_candidate/BASELINE.md) · [Results](../reviews/final_release_candidate/verification.txt) · [Changed files](../reviews/final_release_candidate/files.txt). The unsigned Windows x64 build is in `builds/windows/release_candidate/` with 14 files totaling 198,037,009 bytes. The F5 entry now uses `scenes/levels/northline_final_review.tscn`. The package shares user://night.shift with F5. Use Continue first.
+- [x] The creator completed and approved the game overall after the conditional engineering pass. Automation delivered the same incorrect physical code for J and Tab. Correct physical events passed.
+- [!] Redistribution rights remain unverified. Keep private at $0. Preserve the 210 older files, 19 loose D outputs and unstaged J/Tab serialization. The creator authorized local promotion, checkpoint and tag in F. No remote push or distribution.
+
 ## Milestone D · Closed
 
 - [x] Closed C at bb5f7aeeeac54b256a64cf32a491a9b0c3396959 after the creator's 20/20. C remains available by F6.

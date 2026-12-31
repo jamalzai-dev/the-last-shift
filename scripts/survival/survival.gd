@@ -53,8 +53,11 @@ func _ready() -> void:
 	hunter.bind(self)
 	hiding.game = self
 	hiding.player = player
+	menu.persistence = not get_parent().has_node("Finale")
 	add_child(menu)
 	menu.bind(self)
+	if not menu.persistence:
+		menu.set_process_input(false)
 	add_child(breathing)
 	breathing.bus = &"Horror"
 	breathing.stream = preload("res://assets/audio/ward/inhale.wav")
@@ -186,6 +189,7 @@ func escape() -> void:
 	director.set_process_input(true)
 	director.set_physics_process(true)
 	shift._show_task("Footsteps fade")
+	if get_parent().has_node("Finale"): $"../Finale".save_point()
 	breathing.volume_db = -15
 	breathing.pitch_scale = .93
 	breathing.play()

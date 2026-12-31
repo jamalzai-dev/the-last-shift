@@ -1,5 +1,9 @@
 # Blender to Godot
 
+## Milestone E · Variants and packaging
+
+Use Blender in background mode with factory startup and `tools/blender/northline_fleet.py -- --finish <fresh-directory>` as the script and arguments. Keep the two `*_final.blend` sources under art_source/original/fleet and use the matching GLBs and Godot import metadata under assets/models/fleet. The approved meshes stay beside them. The front image is an in-game render and the icon is project artwork. Build via [private_windows.ps1](../tools/private_windows.ps1) from PowerShell 7 in the project root. The export script checks the approved F5 entry and sets version and icon in an isolated staging project. Preserve the existing RC1 folder and use a new destination for any later export. See [export and licensing](RELEASE_CANDIDATE.md).
+
 ## Milestone D · Floor data and shutters
 
 After changing collision, run Godot 4.8 Stable with `--headless --path . --script res://tools/survival_bake.gd` from the root. This deliberately replaces scenes/levels/northline_floor.res. Validate with tools/survival_routes.gd and test the affected door or aisle. The runtime reads the compressed graph once. The station kit builds both shutters. Gait modifies the sampled skeleton only. Preserve all V2 production sources. [Procedure](HIDING_AND_SURVIVAL.md).

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/northline_survival_review.tscn" id="Station"]
+[ext_resource type="Script" path="res://scripts/final/finale.gd" id="Story"]
+
+[node name="GasStation" instance=ExtResource("Station")]
+process_mode = 1
+
+[node name="Finale" type="Node" parent="."]
+script = ExtResource("Story")
+
+[node name="Ring" type="Timer" parent="Finale"]
+wait_time = 5.2

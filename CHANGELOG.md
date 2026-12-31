@@ -1,5 +1,16 @@
 # Changelog
 
+## Milestone F · Baseline preservation
+
+- Recorded overall creator approval after completion of the standalone game. Promoted E to F5, kept earlier scenes available by F6 and preserved the original Windows package at version 1.0.0-rc1.
+- Recorded [feedback for creative review](docs/CREATIVE_REVIEW.md). The Visitor, narrative, difficulty, guidance and campaign remain unchanged.
+
+## Milestone E · Creator-approved first complete game
+
+- Added a separate start screen, pause flow, independent preferences, checkpoint recovery, final call, highway departure and credits.
+- Revised merchandise, receiving, cars, storage compartments and Visitor movement. Added a finite search at the crash bank, steady hazards for reduced flashing, dialogue ducking and a loading-time Journal warmup.
+- Added Windows release staging, notices, verification, save and menu tests and a [creator handoff](docs/RELEASE_CANDIDATE.md). Clean-folder launch and Continue passed on the rebuilt EXE. Added [capture evidence](reviews/final_release_candidate/BASELINE.md) and isolated callback-to-credits checks. Physical J and Tab verification remains with the creator.
+
 ## Milestone D · Approved for private development
 
 - Checkpointed approved C locally at bb5f7aeeeac54b256a64cf32a491a9b0c3396959. Kept C as F5.

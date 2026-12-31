@@ -172,6 +172,10 @@ func _storage(k: Kit,racks: Array) -> void:
 						k.box(c,Vector3(.384,h,.486),"#ae8553" if j%3 else "#c39664")
 						k.box(c,Vector3(.39,h+.004,.046),"#947347")
 						k.box(c+Vector3(side*.196,.012,.107),Vector3(.009,.105,.154),"#f3e9ce")
+						if k.parent.get_parent().has_node("Finale"):
+							k.box(c+Vector3(side*.202,.046,.107),Vector3(.004,.017,.133),"red" if j%3==1 else "petrol")
+							for stripe in 5:
+								k.box(c+Vector3(side*.202,-.009,.078+stripe*.015),Vector3(.003,.032,.005+stripe%2*.005),"trim")
 		for y in [.38,1.48]:
 			k.rod(Vector3(x-.45,y,-7.2),Vector3(x+.45,y+.65,-7.2),.018,"steel")
 	for x in [-7.6,1.8]:
@@ -189,6 +193,11 @@ func _storage(k: Kit,racks: Array) -> void:
 				continue
 			k.box(Vector3(-5.8+.607*j,row+.179,-13.59),Vector3(.445,.294,.38),"#ae8553")
 			k.box(Vector3(-5.8+.607*j,row+.179,-13.59),Vector3(.054,.299,.386),"#947347")
+	if k.parent.get_parent().has_node("Finale"):
+		for x in [-4.9,-1.1]:
+			for i in range(14):
+				k.box(Vector3(x,.002,-5.68-.54*i),Vector3(.048,.002,.43 if i%4 else .205),"#bf8948")
+		k.label("KEEP AISLE CLEAR",Vector3(-4.8,2.23,-13.875),.078,0,"ddb669")
 	k.label("RECEIVING     /     04",Vector3(-4.8,2.48,-13.88),.18)
 	k.label("07    •    MAINTENANCE",Vector3(-2.4,2.1,-13.915),.094)
 	k.label("DELIVERIES",Vector3(4.72,2.33,-5.95),.098,-HALF)

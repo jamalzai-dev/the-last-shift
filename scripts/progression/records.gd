@@ -3,6 +3,9 @@ extends RefCounted
 const Doc := preload("res://scripts/narrative/shift_text.gd").Document
 # Heading, filing code, subject, status, body, signatory, stamp.
 const SHEETS := {
+	Doc.SLIP: ["Return slip", "NIGHTS    /    23:59:58", "Eli Ward   /   Former staff", "ELEC-02",
+		"Grey sedan off the highway. Found his key by the drain. He called to say he was almost here.\n\nThe phone is ringing again. I can hear my own pen.",
+		"— Lee, in my handwriting", "FILED"],
 	Doc.HANDOVER: ["Shift handover", "NIGHTS    /    23:45", "For the night clerk", "ACTION DUE",
 		"Eli Ward still has the spare electrical room key. He used to work nights here. He’s bringing it back tonight. Have him sign the register on the desk.",
 		"— Management", "STAFF"],

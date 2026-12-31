@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/final/front.gd" id="Front"]
+[ext_resource type="Theme" path="res://scenes/ui/gameplay_theme.tres" id="Theme"]
+[ext_resource type="Texture2D" path="res://assets/textures/after_hours.png" id="Photo"]
+[ext_resource type="AudioStream" path="res://assets/audio/rain.ogg" id="Storm"]
+
+[node name="AfterHours" type="Node"]
+process_mode = 3
+script = ExtResource("Front")
+
+[node name="Weather" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Storm")
+volume_db = -21.0
+bus = &"Ambience"
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 70
+
+[node name="Desk" type="Control" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("Theme")
+
+[node name="Station" type="TextureRect" parent="UI/Desk"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+stretch_mode = 6
+texture = ExtResource("Photo")
+
+[node name="Shade" type="TextureRect" parent="UI/Desk"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+
+[node name="Layout" type="VBoxContainer" parent="UI/Desk"]
+layout_mode = 1
+anchor_left = 0.08
+anchor_right = 0.08
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_right = 535.0
+grow_vertical = 2
+theme_override_constants/separation = 5

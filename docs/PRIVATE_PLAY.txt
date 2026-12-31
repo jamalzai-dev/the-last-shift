@@ -1,0 +1,26 @@
+THE LAST SHIFT    /    NORTHLINE    /    PRIVATE RC 1
+Windows 11 x64    ·    1280 × 720 recommended
+
+Keep the entire folder together. Run The Last Shift.exe. This build is
+unsigned. Windows may show an unknown publisher warning. Verify the
+included checksums against your own local build. No editor is needed.
+
+Use WASD and mouse to move and look. Hold Shift to run or Ctrl to
+crouch. E interacts or enters and leaves cover. F toggles the torch.
+J opens your journal. Tab recalls the task. Space hangs up. Esc backs
+out or pauses. F1 opens comfort settings. Use arrows and Enter or mouse.
+You can remap movement letters from Settings > Controls.
+
+Read the clipboard beside the phone. Keep the sound on if comfortable.
+After a scare, break sight and keep quiet. Once clear, follow your
+objectives all the way to the highway. Continue returns to a safe
+checkpoint. A completed shift keeps its departure checkpoint for replay.
+Starting a new game replaces progress after confirmation.
+
+Local data lives in %APPDATA%\Godot\app_userdata\The Last Shift
+night.shift is progress. Keep its .bak and .tmp companions together.
+after_hours.cfg stores settings. No online services are required.
+
+Private, personal, non-commercial review only. Do not redistribute.
+Visitor V2 output and reference rights remain unverified. See Notices
+for Godot, asset credits, voice, fonts and third-party license texts.

@@ -1,0 +1,174 @@
+The Last Shift  /  E work relative to deabe7a  /  no staging or commit
+
+Modified tracked files
+CHANGELOG.md
+README.md
+docs/ARCHITECTURE.md
+docs/ART_DIRECTION.md
+docs/ASSET_LICENSES.md
+docs/ASSET_PIPELINE.md
+docs/BUGS.md
+docs/DECISIONS.md
+docs/GAME_DESIGN.md
+docs/PERFORMANCE.md
+docs/PROGRESS.md
+docs/ROADMAP.md
+docs/UI_UX.md
+scripts/expanded/interior.gd
+scripts/expanded/outside.gd
+scripts/expanded/products.gd
+scripts/narrative/shift.gd
+scripts/narrative/shift_text.gd
+scripts/player/player_controller.gd
+scripts/progression/compartment.gd
+scripts/progression/investigation.gd
+scripts/progression/records.gd
+scripts/survival/gait.gd
+scripts/survival/hunter.gd
+scripts/survival/overlay.gd
+scripts/survival/survival.gd
+scripts/ui/journal.gd
+tools/blender/northline_fleet.py
+tools/expanded_benchmark.gd
+
+New source, assets, notices, tools and report
+art_source/original/fleet/saloon_final.blend
+art_source/original/fleet/wreck_final.blend
+assets/models/fleet/saloon_final.glb
+assets/models/fleet/saloon_final.glb.import
+assets/models/fleet/wreck_final.glb
+assets/models/fleet/wreck_final.glb.import
+assets/textures/after_hours.png
+assets/textures/after_hours.png.import
+assets/textures/northline.svg
+assets/textures/northline.svg.import
+docs/PRIVATE_PLAY.txt
+docs/RELEASE_CANDIDATE.md
+export_presets.cfg
+scenes/levels/northline_final_review.tscn
+scenes/levels/northline_shift.tscn
+scripts/final/campaign.gd
+scripts/final/campaign.gd.uid
+scripts/final/finale.gd
+scripts/final/finale.gd.uid
+scripts/final/front.gd
+scripts/final/front.gd.uid
+scripts/final/preferences.gd
+scripts/final/preferences.gd.uid
+tools/engine_notices.gd
+tools/final_menu.gd
+tools/final_review.gd
+tools/private_windows.ps1
+tools/release_probe.py
+
+Review evidence
+reviews/final_release_candidate/1280_Comfort.png
+reviews/final_release_candidate/1280_Controls.png
+reviews/final_release_candidate/1280_Picture.png
+reviews/final_release_candidate/1280_Sound.png
+reviews/final_release_candidate/1280_confirm.png
+reviews/final_release_candidate/1280_continue.png
+reviews/final_release_candidate/1280_continue_LEAVE.png
+reviews/final_release_candidate/1280_credits.png
+reviews/final_release_candidate/1280_menu.png
+reviews/final_release_candidate/1280_pause.png
+reviews/final_release_candidate/1280_restored_LEAVE.png
+reviews/final_release_candidate/1280_settings.png
+reviews/final_release_candidate/1600_Comfort.png
+reviews/final_release_candidate/1600_Controls.png
+reviews/final_release_candidate/1600_Picture.png
+reviews/final_release_candidate/1600_Sound.png
+reviews/final_release_candidate/1600_confirm.png
+reviews/final_release_candidate/1600_continue.png
+reviews/final_release_candidate/1600_credits.png
+reviews/final_release_candidate/1600_menu.png
+reviews/final_release_candidate/1600_pause.png
+reviews/final_release_candidate/1600_settings.png
+reviews/final_release_candidate/1920_Comfort.png
+reviews/final_release_candidate/1920_Controls.png
+reviews/final_release_candidate/1920_Picture.png
+reviews/final_release_candidate/1920_Sound.png
+reviews/final_release_candidate/1920_confirm.png
+reviews/final_release_candidate/1920_continue.png
+reviews/final_release_candidate/1920_credits.png
+reviews/final_release_candidate/1920_menu.png
+reviews/final_release_candidate/1920_pause.png
+reviews/final_release_candidate/1920_settings.png
+reviews/final_release_candidate/960_Comfort.png
+reviews/final_release_candidate/960_Controls.png
+reviews/final_release_candidate/960_Picture.png
+reviews/final_release_candidate/960_Sound.png
+reviews/final_release_candidate/960_confirm.png
+reviews/final_release_candidate/960_continue.png
+reviews/final_release_candidate/960_credits.png
+reviews/final_release_candidate/960_menu.png
+reviews/final_release_candidate/960_pause.png
+reviews/final_release_candidate/960_settings.png
+reviews/final_release_candidate/README.md
+reviews/final_release_candidate/arrival.png
+reviews/final_release_candidate/beam.png
+reviews/final_release_candidate/blackout.png
+reviews/final_release_candidate/caller.png
+reviews/final_release_candidate/capture.png
+reviews/final_release_candidate/counter.png
+reviews/final_release_candidate/crash.png
+reviews/final_release_candidate/dashcam.png
+reviews/final_release_candidate/departure.mp4
+reviews/final_release_candidate/ending.png
+reviews/final_release_candidate/escape.png
+reviews/final_release_candidate/failure.png
+reviews/final_release_candidate/forecourt.png
+reviews/final_release_candidate/hatch_open.png
+reviews/final_release_candidate/hiding.png
+reviews/final_release_candidate/highway.png
+reviews/final_release_candidate/indoor.png
+reviews/final_release_candidate/journal.png
+reviews/final_release_candidate/manifest.png
+reviews/final_release_candidate/mart.png
+reviews/final_release_candidate/missed.png
+reviews/final_release_candidate/outage.png
+reviews/final_release_candidate/parking.png
+reviews/final_release_candidate/pickup_open.png
+reviews/final_release_candidate/powered.png
+reviews/final_release_candidate/records.png
+reviews/final_release_candidate/release_credits.png
+reviews/final_release_candidate/release_ending.png
+reviews/final_release_candidate/release_game.png
+reviews/final_release_candidate/release_home.png
+reviews/final_release_candidate/release_sound.png
+reviews/final_release_candidate/restored_shop.png
+reviews/final_release_candidate/retry.png
+reviews/final_release_candidate/return_slip.png
+reviews/final_release_candidate/shelf.png
+reviews/final_release_candidate/staff.png
+reviews/final_release_candidate/stalk.png
+reviews/final_release_candidate/stockroom.png
+reviews/final_release_candidate/trunk_open.png
+reviews/final_release_candidate/verification.txt
+reviews/final_release_candidate/windows_comfort.jpg
+reviews/final_release_candidate/windows_exit.jpg
+reviews/final_release_candidate/windows_home.jpg
+reviews/final_release_candidate/windows_pause.jpg
+reviews/final_release_candidate/windows_restored.jpg
+reviews/final_release_candidate/wreck.png
+reviews/final_release_candidate/files.txt
+
+Preserved separately
+project.godot   Existing J and Tab serialization only, D stays the main scene.
+229 pre-existing loose files outside E. Not listed as milestone work.
+
+Ignored private package, byte counts
+builds/windows/release_candidate/Notices/Barlow-OFL.txt  4377
+builds/windows/release_candidate/Notices/BebasNeue-OFL.txt  4337
+builds/windows/release_candidate/Notices/Caveat-OFL.txt  4385
+builds/windows/release_candidate/Notices/CC-BY-3.0.txt  19467
+builds/windows/release_candidate/Notices/CC-BY-4.0.txt  18656
+builds/windows/release_candidate/Notices/CesiumMan.md  1146
+builds/windows/release_candidate/Notices/CesiumMark.txt  619
+builds/windows/release_candidate/Notices/Credits.md  25116
+builds/windows/release_candidate/Notices/Godot.txt  87062
+builds/windows/release_candidate/Notices/SourceSans3-LICENSE.md  4486
+builds/windows/release_candidate/Readme.txt  1394
+builds/windows/release_candidate/SHA256SUMS.txt  1148
+builds/windows/release_candidate/The Last Shift.exe  104423424
+builds/windows/release_candidate/The Last Shift.pck  93441392

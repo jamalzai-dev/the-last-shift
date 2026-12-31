@@ -169,7 +169,11 @@ func reach(destination: Text.Step) -> void:
 	if step == Step.WINDOW and destination == Step.WINDOW:
 		_enter(Step.RETURN)
 	elif step == Step.RETURN and destination == Step.RETURN:
-		_enter(Step.LIMIT)
+		if station.has_node("Finale"):
+			chapter = Chapter.DEPARTURE
+			_enter(Step.CALLBACK)
+		else:
+			_enter(Step.LIMIT)
 
 
 func _input(event: InputEvent) -> void:
@@ -271,6 +275,9 @@ func _close_note() -> void:
 		journal.return_to_documents()
 		return
 	_restore()
+	if step == Step.CALLBACK and Document.SLIP in documents:
+		_enter(Step.LEAVE, tr("I’m not waiting for him."))
+		return
 	if _reading == _back or _reading == _side:
 		_reading.enabled = false
 		if _side.enabled or _back.enabled:

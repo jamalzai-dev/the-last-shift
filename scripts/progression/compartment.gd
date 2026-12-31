@@ -118,6 +118,21 @@ func build(car: StaticBody3D, story: Node, doc: int) -> void:
 			for i in 5:
 				k.rod(Vector3(.06+i*.113,1.222,rear+.225),Vector3(.06+i*.113,1.222,rear+.55),.028,"steel")
 			k.solid(Vector3(0,1.18,rear+.04),Vector3(1.49,.45,.24))
+	if story.shift.station.has_node("Finale"):
+		match doc:
+			Doc.ROAD_BAG:
+				for side in [-1,1]:
+					k.rod(Vector3(.665*side,.636,rear+.15),Vector3(.665*side,.813,rear+.59),.014,"steel")
+					k.box(Vector3(.682*side,.7,rear+.34),Vector3(.082,.16,.52),"trim")
+				k.rod(Vector3(-.47,.85,rear+.25),Vector3(.01,.85,rear+.25),.012,"steel")
+				k.box(Vector3(-.23,.889,rear+.345),Vector3(.116,.006,.009),"petrol",false,.24)
+			Doc.CARGO:
+				for j in 3:
+					k.box(Vector3(-.53+j*.53,.82,rear+.021),Vector3(.134,.086,.008),"#ede6ca")
+					k.box(Vector3(-.53+j*.53,.84,rear+.015),Vector3(.115,.02,.008),"red")
+			Doc.SERVICE:
+				for i in 5:
+					k.rod(Vector3(.06+i*.113,1.222,rear+.225),Vector3(.06+i*.113,1.222,rear+.34),.041,"red" if i%2 else "safety")
 	rest = lid.rotation.x if hinge else (lid.scale.y if document == Doc.CARGO else lid.position.y)
 	handle.name = "Interactable"
 	handle.action_text = tr(verb)

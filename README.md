@@ -1,14 +1,25 @@
 # The Last Shift
 
-## Milestone D · Approved F5 build
+## First complete playable baseline · v1.0.0-rc1
 
-Open [northline_survival_review.tscn](scenes/levels/northline_survival_review.tscn) in Godot 4.8 Stable and press **F5**. C remains available by F6 in northline_horror_review.tscn. Follow the normal shift through power restoration, then read and close the paper behind the checkout vent. Hold Shift to sprint, Ctrl to crouch and press E at a shutter to enter or leave. F1 opens Comfort. Lose the Visitor, return to the Pantry window and follow the objective to the stockroom doors. F8 stops play.
+The creator completed the standalone game and approved it as the starting point for creative review. The budget remains $0. Keep the game and its evidence private.
+
+- **Godot 4.8 Stable** · Open project.godot and press **F5** for the [complete game](scenes/levels/northline_final_review.tscn). Use F8 to stop.
+- **Windows x64** · Launch `builds/windows/release_candidate/The Last Shift.exe` with all companion files in place. The original package is local and excluded from Git.
+- **Progress** · Both entries share one campaign and preferences. Use Continue to keep an existing shift. Confirming New game replaces it. Esc pauses, F1 opens Comfort, J opens the Journal and Tab recalls your task.
+- **Development history** · Run an earlier scene directly with **F6**. The following milestone sections describe their original checkpoints. Earlier references to F5 are historical.
+
+[Creative review brief](docs/CREATIVE_REVIEW.md) · [Release and controls](docs/RELEASE_CANDIDATE.md) · [Baseline evidence](reviews/final_release_candidate/BASELINE.md) · [Use restrictions](docs/ASSET_LICENSES.md)
+
+## Milestone D · Survival fallback
+
+Open [northline_survival_review.tscn](scenes/levels/northline_survival_review.tscn) in Godot 4.8 Stable and press **F6**. C remains available by F6 in northline_horror_review.tscn. Follow the normal shift through power restoration, then read and close the paper behind the checkout vent. Hold Shift to sprint, Ctrl to crouch and press E at a shutter to enter or leave. F1 opens Comfort. Lose the Visitor, return to the Pantry window and follow the objective to the stockroom doors. F8 stops play.
 
 [Playtest and engineering report](docs/HIDING_AND_SURVIVAL.md) · [Spoilers, video and route map](reviews/northline_survival/README.md)
 
-## Milestone C · Approved default
+## Milestone C · Horror fallback
 
-The creator passed 20/20 manual tests. Open project.godot in Godot 4.8 Stable and press **F5** for [the approved horror shift](scenes/levels/northline_horror_review.tscn). F8 stops play. Follow the same duties, key investigation and restoration. After the letter visit the front glass by Pantry, then the stockroom doors. The story can finish without a sighting. Leave the seed at zero for the first run.
+The creator passed 20/20 manual tests. Open [the approved horror shift](scenes/levels/northline_horror_review.tscn) and press **F6**. F8 stops play. Follow the same duties, key investigation and restoration. After the letter visit the front glass by Pantry, then the stockroom doors. The story can finish without a sighting. Leave the seed at zero for the first run.
 
 Under Encounters, Comfort offers Reduced Flashing and Quiet Stings. No gameplay key changes. [Director, controls and results](docs/HORROR_ENCOUNTER_DIRECTOR.md) · [Spoiler gallery](reviews/northline_horror/README.md)
 

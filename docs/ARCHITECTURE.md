@@ -1,5 +1,13 @@
 # Architecture
 
+## Milestone E · Entry and recovery
+
+The approved F5 entry and the private Windows RC1 share the same scene and user data. F6 on northline_survival_review.tscn still runs the earlier D shift.
+
+`northline_final_review.tscn` owns menu, weather, focus, transition and preferences. Its controller loads one pausable `northline_shift.tscn` inheriting the D station. Finale connects after station readiness, saves at objective changes, handles the callback and emits completion. The parent releases the world on deferred completion. D retains its comfort overlay. E reuses its failure view and routes settings through Front.
+
+Campaign validates a versioned dictionary before writing and again before replacement. Restore reconstructs pickups, locks, supply and evidence without replaying pickup effects. The power flag handles solving 027 from memory. Final objectives and the optional sighting are independent. See [checkpoint semantics and tests](RELEASE_CANDIDATE.md).
+
 ## Milestone D · Physical encounter
 
 The survival scene inherits the approved director scene. Survival listens to Shift.objective_changed, holds exclusive use of Encounters/Visitor during WINDOW, then hands route checks back after withdrawal. Hunter owns knowledge, Motor owns the colliding body, Routes reads the baked floor, Gait samples the existing skeleton and Hiding controls the two shutters. Checkpoint restores the solved live shift. Overlay owns pause, preferences and failure controls. Player motion stays in player_controller.gd. [Timing and dependencies](HIDING_AND_SURVIVAL.md).

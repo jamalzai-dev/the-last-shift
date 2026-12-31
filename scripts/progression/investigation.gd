@@ -67,7 +67,7 @@ func bind(controller: Node) -> void:
 func leaving(previous: Text.Step, next: Text.Step) -> void:
 	if previous == next or previous in finished:
 		return
-	if previous in Text.OBJECTIVES or previous in [Step.PROBE, Step.HUNT, Step.BRING]:
+	if previous in Text.OBJECTIVES or previous in [Step.PROBE, Step.HUNT, Step.BRING, Step.CALLBACK]:
 		finished.append(previous)
 
 
@@ -160,12 +160,16 @@ func disconnect_call() -> void:
 		shift.clues.append(Clue.WARNING)
 	shift.clues.append(Clue.BLACKOUT)
 	_sound(preload("res://assets/audio/investigation/relay.wav"))
+	darken()
+	shift._enter(Step.BRING if has_key() else Step.PROBE, tr("Line disconnected"))
+
+
+func darken() -> void:
 	for fixture in fixtures:
 		var unlit := fixture.get_active_material(0).duplicate() as StandardMaterial3D
 		unlit.emission_enabled = false
 		fixture.set_surface_override_material(0,unlit)
 	shift.station.cut_supply()
-	shift._enter(Step.BRING if has_key() else Step.PROBE, tr("Line disconnected"))
 
 
 func has_key() -> bool:

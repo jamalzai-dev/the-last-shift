@@ -32,6 +32,7 @@ var checking: Node3D
 var inspected := false
 var history: Array[String] = []
 var retreat := 0
+var high_ground_time := 0.0
 var failed_goal := Vector3.INF
 var avoid_until := 0.0
 var cost_us := 0
@@ -105,6 +106,18 @@ func exposure() -> float:
 
 func sense(delta: float) -> void:
 	if state==Mode.INSPECT and known and known==player.shelter and wait>1.35: return
+	# The bank is steeper than the sampled ground. Investigate the last approach,
+	# then finish a single search instead of repeatedly targeting the slope.
+	if game.get_parent().has_node("Finale") and player.position.x>26.2 and player.position.y>.18 and player.position.z>12 and player.position.z<30:
+		high_ground_time += delta
+		if high_ground_time>=3.0:
+			if state in [Mode.PURSUE,Mode.INVESTIGATE,Mode.STALK]:
+				search(body.position)
+			heard = Vector3.INF
+			attention = 0
+			return
+	else:
+		high_ground_time = 0.0
 	var evidence := exposure()
 	var seen := evidence>0
 	if seen and now<avoid_until and player.position.distance_to(failed_goal)<1.4 and body.position.distance_to(player.position)>game.reach:
@@ -156,6 +169,7 @@ func change(next: Mode) -> void:
 
 func begin(at: Vector3, retry: bool) -> void:
 	now = 0
+	high_ground_time = 0
 	avoid_until = 0
 	attention = 0
 	lost = 0

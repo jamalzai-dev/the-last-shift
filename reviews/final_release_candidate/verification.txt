@@ -1,0 +1,362 @@
+THE LAST SHIFT   /   PRIVATE RC 1   /   LOCAL VERIFICATION
+Windows 11 x64   |   Godot 4.8.stable.official.6b1d9928d   |   D3D12 Mobile   |   Intel Iris Xe
+Creator acceptance pending. Counts are per run. Overlapping tests are not summed.
+An empty assertion column means startup, import or parser output only.
+Log excerpts below omit local paths and runtime object IDs where practical.
+
+Run                                        PASS  FAIL  errors  warnings
+import                                        -     0       0         0
+parse                                         -     0       0         0
+head                                          -     0       0         0
+start                                         -     0       0         0
+nav                                          29     0       0         0
+bench                                         9     0       0         0
+dstory                                      360     0       0         0
+rcimport                                      -     0       0         0
+check_player_controller                       -     0       0         0
+check_campaign                                -     0       0         0
+check_finale                                  -     0       0         0
+check_front                                   -     0       0         0
+check_preferences                             -     0       0         0
+check_final_menu                              -     0       0         0
+check_final_review                            -     0       0         0
+f5                                            -     0       0         0
+northline_final_review                        -     0       0         0
+test_room                                     -     0       0         0
+utility_room                                  -     0       0         0
+asset_showcase                                -     0       0         0
+normal_station_review                       167     0       0         0
+normal_shift_review                         142     0       0         0
+normal_audio_review                          84     0       0         0
+vis                                          71     0       0         0
+reg_expanded_route                           87     0       0         0
+reg_progression_review_edges                 74     0       0         1
+reg_puzzle_review                            78     0       0         1
+journal_desktop                             182     0       0         0
+reg_ward_review                              95     0       0         0
+reg_ward_review_tests                       119     0       0         0
+reg_ward_review_edges                        77     0       0         0
+reg_survival_review_sense                    28     0       0         1
+reg_survival_review_seen                     13     0       0         1
+reg_survival_review_stock                     9     0       0         0
+reg_survival_review_chase                    12     0       0         0
+reg_survival_review_twice                    31     0       0         1
+finish_bank                                   8     0       0         0
+bench_e                                       9     0       0         0
+timed                                       399     0       0         0
+finish_short                                201     0       0         1
+load_menu                                    21     0       0         0
+load_prefs                                    1     0       0         0
+safe                                          7     0       0         0
+sequence                                     12     0       0         0
+early                                        10     0       0         0
+load_PROBE                                    9     0       0         0
+load_BRING                                    9     0       0         0
+load_FIND                                     9     0       0         0
+load_CODE                                     9     0       0         0
+load_TOOL                                     9     0       0         0
+load_OPEN                                     9     0       0         0
+load_MESSAGE                                  9     0       0         0
+load_WINDOW                                   9     0       0         0
+load_RETURN                                   9     0       0         0
+load_CALLBACK                                 9     0       0         0
+load_LEAVE                                    9     0       0         0
+size_final_menu_960x540                      31     0       0         0
+size_final_menu_1280x720                     31     0       0         0
+size_final_menu_1920x1080                    31     0       0         0
+size_final_menu_1600x900                     31     0       0         0
+menu_wide                                    31     0       0         0
+size_ui_review_960x540                       50     0       0         0
+size_ui_review_1280x720                      50     0       0         0
+size_ui_review_1920x1080                     50     0       0         0
+slip_960x540                                 47     0       0         0
+slip_1280x720                                47     0       0         0
+slip_1920x1080                               47     0       0         0
+journal                                      11     0       0         0
+restored                                     11     0       0         0
+menu_fresh                                   21     0       0         0
+menu_restored                                15     0       0         0
+fresh_journal                                21     0       0         0
+restore_journal                               9     0       0         0
+fleet_views                                  24     0       0         0
+footage                                       7     0       0         0
+lastcheck                                    19     0       0         0
+awaycheck                                    19     0       0         0
+cleanroute                                  365     0       0         0
+again                                        11     0       0         0
+
+Superseded trials
+reg_audio_review                             81     3       0         0
+reg_shift_review                            141     1       0         0
+reg_station_review                          167     0       1         2
+reg_visitor_review                           69     2       0         1
+reg_journal_review                           60     0       1         1
+route                                       237   128       0         0
+route_frames                                420     1       0         0
+
+Notes
+All warnings in the main table are accelerated Jolt job pressure. Normal gameplay timing is separate.
+Earlier accelerated station/shift/audio/Visitor tests and a Journal teardown diagnostic are superseded by normal_* / vis / journal_desktop.
+route was the first diagnostic. An early objective timeout cascaded into outage checks. cleanroute waited for natural disconnection.
+route_frames captured gameplay, including hiding. An instant test relocation overlapped callback and ending audio. lastcheck and awaycheck verified both directions after the test timing adjustment.
+Experimental or obsolete captures and setup attempts are not acceptance results.
+
+Direct desktop   /   unmodified EXE + PCK
+Fresh directory, verified contents. Home showed the existing departure checkpoint. Enter restored checkout with Abandon the shift.
+Esc pause, mouse Resume, F1 Comfort, Windows close confirmation and confirmed exit observed. Game window closed.
+SHA-256 of the active save, backup and preferences matched their pre-run values. No personal data copied to the evidence directory.
+Manual keyboard check outstanding. Below, internal control uses correct physical codes. Desktop control uses automation.
+
+Internal control
+Test key 4194306 physical=4194306 J=false Tab=true gate=true mode=2
+Journal false notice true
+Test key 74 physical=74 J=true Tab=false gate=true mode=2
+Journal true notice false
+Test key 74 physical=74 J=true Tab=false gate=false mode=0
+Journal false notice true
+Desktop control
+Test key 74 physical=4194313 J=false Tab=false gate=true mode=2
+Journal false notice false
+Test key 4194306 physical=4194313 J=false Tab=false gate=true mode=2
+Journal false notice false
+
+bench
+load+setup_ms 2598.406
+static_MB 207.162426948547 render_MB 699.9765625
+DATA shop 60.03 17.04 18.32 18.66 1.98 10.68 220 108415
+DATA journal0 60.11 17.26 21.78 21.78 1.83 7.87 67 46463
+DATA journal1 60.11 16.95 17.20 17.20 1.78 8.03 67 46463
+DATA stock 60.05 17.03 17.34 17.34 1.70 8.89 122 70231
+DATA staff 60.03 17.02 17.20 17.36 2.06 8.81 132 125855
+DATA service 60.04 16.90 17.11 17.13 2.27 10.95 115 85039
+DATA breaker 60.04 17.05 17.19 17.20 1.99 10.21 54 62809
+DATA rain 60.04 17.01 17.29 17.48 3.34 12.95 464 221744
+DATA parking 60.04 16.92 17.08 17.40 2.40 11.30 188 162021
+DATA road 60.03 17.03 17.33 17.85 2.70 11.04 226 172595
+DATA wreck 60.04 17.07 17.23 19.42 2.18 11.48 92 133861
+DATA beam 60.03 16.98 17.17 17.23 1.62 11.37 139 115379
+elapsed_s 34.644755 frames 2080
+restart_ms 1451.997
+
+bench_e
+load+setup_ms 3088.783
+static_MB 208.347289085388 render_MB 706.7890625
+DATA shop 60.03 17.04 17.20 17.36 2.03 10.15 233 120507
+DATA journal0 60.74 16.87 17.00 17.00 1.30 7.88 69 56231
+DATA journal1 60.06 16.76 16.93 16.93 0.93 7.81 69 56231
+DATA stock 60.04 16.95 17.11 17.11 1.57 8.91 125 79999
+DATA staff 60.05 16.91 17.18 17.21 1.90 9.01 134 126621
+DATA service 60.03 17.01 17.09 17.20 1.82 11.20 116 87985
+DATA breaker 60.03 17.00 17.37 17.45 1.74 10.15 54 62809
+DATA rain 60.04 16.97 17.13 17.15 3.23 12.51 477 231826
+DATA parking 60.05 17.02 17.19 17.23 2.21 11.46 190 166941
+DATA road 60.04 17.04 17.25 22.80 1.97 11.07 231 175371
+DATA wreck 60.02 17.06 17.70 19.45 1.99 11.06 94 136905
+DATA beam 60.04 17.10 17.31 17.99 2.03 12.01 139 115379
+elapsed_s 34.642214 frames 2080
+restart_ms 1562.208
+
+dstory
+START (1280, 720) Intel(R) Iris(R) Xe Graphics nav_ms 36.26
+DSTAT total 10206 60.03 17.02 17.32 49.50 2.29 10.94
+MEM peak_MB 742.4140625 static_MB 220.650061607361
+COST 1233538 / 2206 ticks, peak 5072 us. Routing 6781 / 8
+DONE errors=0
+
+timed
+PSYCHOLOGICAL ["beam", "presence", "echo"]
+DSTAT powered 2271 60.01 17.02 17.29 53.63 2.33 11.29
+DSTAT total 10897 60.03 17.04 17.47 56.34 2.15 10.96
+DSTAT blackout 4877 60.02 17.07 17.79 56.34 1.99 9.36
+DSTAT apparition 699 60.04 17.02 17.49 18.19 3.36 12.27
+DSTAT MANIFEST 205 60.04 16.98 18.18 31.31 2.49 9.75
+DSTAT STALK 296 60.03 17.00 17.18 17.98 2.55 12.38
+DSTAT PURSUE_shop 48 60.06 16.94 17.04 17.04 2.37 12.60
+DSTAT CAPTURE 69 60.04 16.91 17.52 17.52 2.33 12.99
+DSTAT failure 83 60.03 16.92 17.68 17.68 2.07 11.09
+DSTAT retry 71 60.04 16.97 17.19 17.19 1.98 9.95
+DSTAT enclosure 1515 60.04 17.00 17.21 18.63 2.54 11.58
+DSTAT escape 763 60.04 17.00 17.47 37.99 1.84 11.44
+MEM peak_MB 749.2265625 static_MB 223.072730064392
+COST 1117676 / 2206 nav 35.361
+DONE errors=0
+
+journal
+Sample 0 key_us=10770 canvas_pipelines=2 max_ms=24.752 frames=[24.752, 8.673, 16.58, 16.303, 16.999, 17.005]
+Sample 1 key_us=17716 canvas_pipelines=0 max_ms=38.652 frames=[38.652, 8.273, 8.658, 10.333, 16.579, 16.72]
+Sample 2 key_us=9725 canvas_pipelines=0 max_ms=20.246 frames=[20.246, 13.554, 16.274, 16.562, 16.821, 16.573]
+
+restored
+RESTORED JOURNAL 0 sync_us=7290 max_us=24660
+RESTORED JOURNAL 1 sync_us=7125 max_us=16899
+
+fresh_journal
+READY ms 3172.986
+JOURNAL 0 sync_us=4479 max_us=17469
+JOURNAL 1 sync_us=6144 max_us=20453
+
+restore_journal
+READY ms 3556.861
+JOURNAL 0 sync_us=16071 max_us=27009
+JOURNAL 1 sync_us=18000 max_us=29257
+
+menu_restored
+READY ms 3718.312
+JOURNAL 0 sync_us=18448 max_us=33012
+JOURNAL 1 sync_us=16450 max_us=30242
+FREE 0 286.390625 MiB, nodes 19 orphans 0.0
+READY ms 2512.424
+LIVE 0 718.078125 MiB, nodes 2026 orphans 0.0
+FREE 1 286.390625 MiB, nodes 19 orphans 0.0
+READY ms 2225.001
+LIVE 1 718.078125 MiB, nodes 2026 orphans 0.0
+FREE 2 286.390625 MiB, nodes 19 orphans 0.0
+READY ms 2413.419
+LIVE 2 718.078125 MiB, nodes 2026 orphans 0.0
+FREE 3 286.390625 MiB, nodes 19 orphans 0.0
+READY ms 2250.471
+LIVE 3 718.078125 MiB, nodes 2026 orphans 0.0
+DONE errors=0
+
+finish_bank
+ESCAPE (17.7327, 0.002666, 20.81932) ["0.00 MANIFEST", "0.35 PURSUE", "1.77 INVESTIGATE", "1.77 SEARCH", "25.72 WITHDRAW", "27.83 DORMANT"]
+PASS bank withdrawal
+DONE errors=0
+
+sequence
+PASS power before locker
+PASS early power fixture
+DONE errors=0
+
+early
+PASS found early
+PASS continue_early fits and focused
+PASS journal restore
+PASS unique pickups
+PASS tool and vent
+PASS safe spawn
+PASS electrical lock
+PASS circuits
+PASS encounter memory
+PASS power survives out-of-order restore
+DONE errors=0
+
+safe
+PASS rotate
+PASS reject version
+PASS reject conflicting key
+PASS recover backup
+PASS unrecoverable feedback
+PASS rebuild
+PASS recover interrupted write
+
+route
+FAIL step PROBE actual LISTEN
+DSTAT total 10808 59.64 17.03 20.46 913.21 1.98 8.67
+DONE errors=128
+
+cleanroute
+RELEASE true res://scenes/levels/northline_final_review.tscn Intel(R) Iris(R) Xe Graphics
+PASS main menu
+PASS native gameplay gate
+STATE (1280, 720) true 2 false
+PASS pause
+PASS resume
+PASS recall
+PASS step PROBE actual PROBE
+CALL remaining_ms 3787.221 line 8
+PASS disconnect cuts feed
+PASS journal hunt
+HISTORY ["beam", "turn"]
+PASS psychological encounters
+PASS unobstructed physical capture
+RETRY ms 66.802
+PASS single retry
+PASS checkpoint circuits and lock
+PASS grace and knowledge reset
+PASS unobstructed physical capture
+RETRY ms 67.104
+PASS single retry
+PASS checkpoint circuits and lock
+PASS grace and knowledge reset
+PASS seated and shutter closed
+PASS withdraw and restore director
+PASS stockroom
+DSTAT powered 2269 59.97 17.29 19.09 56.40 3.23 11.39
+DSTAT total 10530 59.87 17.25 19.91 60.06 2.68 9.94
+DSTAT outage 4800 59.75 17.32 22.48 60.06 2.12 8.55
+DSTAT apparition 111 60.06 17.07 17.19 18.22 4.78 11.10
+DSTAT MANIFEST 272 59.99 18.11 19.52 47.14 3.62 13.12
+DSTAT STALK 638 60.05 17.12 17.79 18.36 3.22 13.07
+DSTAT PURSUE_shop 95 60.04 17.18 17.61 17.61 3.13 11.70
+DSTAT CAPTURE 138 60.04 17.07 18.20 19.29 2.83 13.00
+DSTAT failure 166 60.06 17.10 17.26 19.77 2.76 10.47
+DSTAT retry 142 59.73 17.84 18.82 19.97 2.58 9.48
+DSTAT enclosure 1515 60.05 17.09 17.34 19.21 2.72 8.67
+DSTAT escape 384 59.65 17.25 34.43 51.45 3.18 13.00
+MEM peak_MB 759.890625 static_MB 0.0
+PASS departure
+PASS credits release world
+PASS return to menu
+DONE errors=0
+
+again
+RELEASE true res://scenes/levels/northline_final_review.tscn Intel(R) Iris(R) Xe Graphics
+PASS main menu
+PASS home
+PASS checkpoint survived exit
+PASS native gameplay gate
+PASS game
+PASS departure
+PASS ending
+PASS credits release world
+PASS credits
+PASS return to menu
+PASS new shift after ending
+DONE errors=0
+
+lastcheck
+PASS restored callback
+PASS checkout receiver stopped before highway
+PASS canopy and voice
+PASS credits transition
+DONE errors=0
+
+awaycheck
+PASS restored callback
+PASS checkout receiver stopped before highway
+PASS canopy and voice
+PASS missed
+PASS credits transition
+DONE errors=0
+
+footage
+PASS departure on foot
+DONE errors=0
+537 frames at 30 FPS (movie length: 00:00:17:27), recorded in 00:00:29 (58% of real-time speed).
+
+Release staging
+Import, release and license generation logs clear of ERROR and WARNING.
+456 stored pack entries. No test controls, raw Visitor input, driver, reviews, videos or Blender sources in the listing.
+148 GD, TSCN, GLB and TRES source matches across workspace and both staging copies.
+Release executable byte-identical to the diagnostic executable. Diagnostic PCK separate.
+
+SHA-256   /   release and clean copy
+186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f  Notices\Barlow-OFL.txt
+72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341  Notices\BebasNeue-OFL.txt
+1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b  Notices\Caveat-OFL.txt
+e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76  Notices\CC-BY-3.0.txt
+9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94  Notices\CC-BY-4.0.txt
+1bf7fa794013d2e0de8c244518936b04d95cba780f4510c8cceee4c23dbc04a8  Notices\CesiumMan.md
+0d16f69127d892bba611176b1d2a1e862f2ebb50d930c607c8f41dfcf03be2ff  Notices\CesiumMark.txt
+5bae9f4b95fe45a2238c31156659d556861d7f6494df44e3e743200cc7e4ffeb  Notices\Credits.md
+14c1586c1b95093d6c3440ada1d85dee45907fe883039e379c2a9eb73ee0a3db  Notices\Godot.txt
+56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328  Notices\SourceSans3-LICENSE.md
+a65afd3dbab2737fce6cc8f26300fd848e243cabd67bf34cc9c4f3a6aa131155  Readme.txt
+65dd3d346771e6f6dd548742673a061a9ab1cc884bfbac7f45e1934db64660b3  The Last Shift.exe
+fc972166cc5ac6fff6bec4031f59429280b0527475120b9c29671243f3a24e8b  The Last Shift.pck
+d712e76a7b3074c764ad9f4cb76cbf51ab22396b8c5cf4afb81310109ff82aef  SHA256SUMS.txt
+
+SHA-256   /   private review clip
+b4c7e094e2076cd8612e36e38f6c4a816dfbe5539e545d0ac59b785113f5bd16  departure.mp4
+537 frames, 17.900 s, H.264 1280x720 30 FPS with AAC stereo 48 kHz. Original level retained, -21.15 LUFS and -4.91 dBTP.

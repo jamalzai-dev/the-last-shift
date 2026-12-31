@@ -1,5 +1,9 @@
 # UI and controls
 
+## Milestone E · Approved baseline
+
+The initial focus is Continue for a valid campaign, New game otherwise. Esc closes the current paper or panel before pausing. F1 opens Comfort when player control is available. Use arrows, Enter or mouse. Left and right adjust values. The four movement directions accept unique physical letters except E, F and J. Rebinding is cancelable with Esc. Settings persist immediately. Confirmations default to Cancel. The final Journal uses a tighter document grid. See [playtest and limits](RELEASE_CANDIDATE.md).
+
 ## Milestone D · Comfort and failure
 
 F1 pauses the candidate during play. Reduced flashing, quieter scares, reduced camera motion, dialogue subtitles and game gain save on close to `user://northline_comfort.cfg`. Esc resumes. Reduced flashing applies to director effects. Existing crash lamps can still pulse. The objective and short cues introduce Shift, Ctrl and E. Retry from checkpoint gets first focus after capture. Restart shift reloads the active scene. Keyboard and mouse share native focus and activation. [Review](HIDING_AND_SURVIVAL.md).

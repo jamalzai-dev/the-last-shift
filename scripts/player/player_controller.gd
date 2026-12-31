@@ -16,6 +16,7 @@ var spent := false
 var recovery_delay := 0.0
 var shelter: Node3D
 var seating := false
+var look_only := false
 var look_center := 0.0
 var stand_probe := PhysicsShapeQueryParameters3D.new()
 @onready var survival: Node = get_node_or_null("../Survival")
@@ -98,7 +99,7 @@ func _physics_process(delta: float) -> void:
 		regain(delta)
 		return
 	var movement: Vector2 = Vector2.ZERO
-	if not controls_suspended and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if not controls_suspended and not look_only and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		movement = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	sprinting = not movement.is_zero_approx() and Input.is_action_pressed("sprint")
 

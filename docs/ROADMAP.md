@@ -1,8 +1,16 @@
 # Roadmap
 
-## Current gate · Task 014
+## Milestone F · Baseline preserved
 
-Task 014 approved overall and promoted to F5. Develop the ending, saves, menus and private Windows candidate separately in Milestone E.
+- [x] The creator completed and approved Milestone E as the first complete playable baseline. Version 1.0.0-rc1 is the reference for future comparisons. [Build record](RELEASE_CANDIDATE.md)
+- [x] The default F5 entry is the full game. The earlier D and C experiences remain available with F6.
+- [x] [Creative review](CREATIVE_REVIEW.md) records the creator’s assessment and distinguishes questions from confirmed observations.
+- [ ] Await further creator direction and future feedback. No scope for a second production era has been approved.
+- [!] Visitor V2 output and reference rights remain unresolved. No distribution.
+
+## Prior milestone history
+
+Task 014 was approved overall. Its local checkpoint is deabe7a. The following entries describe milestones at their original dates.
 
 ## Milestone C · Psychological encounters
 

@@ -1,5 +1,9 @@
 # Decisions
 
+## Milestone E · Private release
+
+During E review, D remained on F5. After standalone completion and approval, F promoted E to F5. The annotated local tag `v1.0.0-rc1` identifies the source baseline. Keep the original package outside Git, with its checksums in the [ledger](../reviews/final_release_candidate/verification.txt). Preserve one recoverable campaign with a final replay point, separate preferences and safe authored spawns. Preserve the approved caller. Do not require the player to turn around. Keep hostile navigation on measured ground and allow withdrawal when the player stays above the bank. Package only for local personal testing. [Rationale and measurements](RELEASE_CANDIDATE.md).
+
 ## Task 012
 
 Keep the existing phone, blackout and footsteps as the only scripted disturbances on this route. Let a player solve the lock by observation or memory. No clue flags, penalties or consumable keys gate the code. The shift still requires the locker and the message before the preview. Rereading papers never changes an earlier shift task.

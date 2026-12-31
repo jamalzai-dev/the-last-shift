@@ -90,6 +90,7 @@ func return_to_documents() -> void:
 
 func _select(section: Section) -> void:
 	_section = section
+	content.offset_top = 133 if _shift.step>=Text.Step.CALLBACK else 164
 	var dense: bool = section == Section.CLUES and _shift.clues.size() > 4
 	content.add_theme_constant_override("separation", 3 if dense else 7)
 	for button: Button in tabs.get_children():
@@ -189,12 +190,13 @@ func _documents() -> void:
 	if _shift.documents.size() > 6:
 		var grid := GridContainer.new()
 		grid.columns = 2
+		grid.add_theme_constant_override("v_separation",2)
 		content.add_child(grid)
 		list = grid
 	for doc: Text.Document in _shift.documents:
 		var button := _button(list, tr(Text.DOCUMENTS[doc]), 46 if _shift.documents.size() > 4 else 58)
 		if list != content:
-			button.custom_minimum_size = Vector2(350, 36)
+			button.custom_minimum_size = Vector2(350, 34 if _shift.documents.size()>16 else 36)
 		button.pressed.connect(_read.bind(doc, button))
 
 

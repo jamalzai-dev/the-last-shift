@@ -1,5 +1,9 @@
 # Bugs
 
+## Approved RC1 · Known limitations
+
+Resolved the missing Windows preset and template, missing persistent recovery, power ambiguity after an early code entry, dense end-page spacing, slip heading overlap and repeated targeting of the upper bank. A single withdrawal trial does not establish coverage of every slope. Review residual long frames, tight hand clearance, procedural foot drift and legibility in dark areas. The desktop tool injected the same physical code for J and Tab. Correct event data passed in Godot. The creator’s overall approval did not include individual physical keyboard results. A screenshot-only jump to the highway interrupted the final line. Retesting after allowing time for the walk passed in both directions. See [current severity list and verification details](RELEASE_CANDIDATE.md).
+
 ## Milestone D · Review notes
 
 Fixed oscillation at an open stockroom door by keeping the current crossing during changes of attention. Rechecked physical passage. Limited standing clearance to the newly occupied capsule volume and tested overhead rejection and recovery. Keep manual checks open for arm contact, foot drift, dark vent visibility, clipped close views, waiting while the Visitor remains visible and isolated long frames. The upper crash bank remains outside the pursuit graph. Windows release verification lacks export_presets.cfg and the 4.8.stable x64 release template. [Evidence and limits](HIDING_AND_SURVIVAL.md).

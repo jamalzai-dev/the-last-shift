@@ -6,6 +6,7 @@ var cache: Dictionary
 func _ready() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5147 + assortment
+	var mixed := get_parent().get_parent().has_node("Finale")
 	var groups := {}
 	for side: int in [-1,1]:
 		for row in 4:
@@ -17,11 +18,16 @@ func _ready() -> void:
 			for col in count:
 				if rng.randf() < (0.27 if row==0 else 0.1):
 					continue
+				# Keep the shelf price and package profile, mix flavours at the facing break.
+				var sku := product
+				if mixed and col>=4+(assortment+row)%3:
+					sku = (product & ~3) + (product+1+assortment%3)%4
+					if not groups.has(sku): groups[sku] = []
 				for rank in rng.randi_range(1,2):
 					var height := rng.randf_range(0.94,1.04)
 					var p := Vector3((col-(count-1)*0.5)*spacing,SHELVES[row],side*((0.39 if row==0 else 0.33)-rank*0.122))
 					var basis := Basis(Vector3.UP,(0.0 if side>0 else PI)+rng.randf_range(-0.11,0.11))
-					groups[product].append(Transform3D(basis.scaled(Vector3(1,height,1)),p))
+					groups[sku].append(Transform3D(basis.scaled(Vector3(1,height,1)),p))
 			_add_price(row,side,0.0 if side>0 else PI,product%4)
 	for id: int in groups:
 		if not cache.has(id):
